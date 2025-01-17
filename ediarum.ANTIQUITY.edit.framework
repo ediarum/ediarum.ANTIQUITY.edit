@@ -2912,7 +2912,7 @@ calendar="${ask('In der Quelle verwendeter Kalender', combobox, ('#Gregorian':'G
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="${framework}/resources/delete_seg.xsl"/>
+    &lt;xsl:import href="${baseFramework}/resources/delete_seg.xsl"/>
 &lt;/xsl:stylesheet></String>
 															</entry>
 															<entry>
@@ -4374,7 +4374,7 @@ self::*:table][1][self::*:row][namespace-uri()='http://www.tei-c.org/ns/1.0']</S
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="${framework}/resources/setCert.xsl"/>
+    &lt;xsl:import href="${baseFramework}/resources/setCert.xsl"/>
 &lt;/xsl:stylesheet></String>
 															</entry>
 															<entry>
@@ -4402,7 +4402,7 @@ self::*:table][1][self::*:row][namespace-uri()='http://www.tei-c.org/ns/1.0']</S
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="${framework}/resources/setCert.xsl"/>
+    &lt;xsl:import href="${baseFramework}/resources/setCert.xsl"/>
 &lt;/xsl:stylesheet></String>
 															</entry>
 															<entry>
@@ -7270,7 +7270,7 @@ or ancestor-or-self::notesStmt/note</String>
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="${framework}/resources/setCert.xsl"/>
+    &lt;xsl:import href="${baseFramework}/resources/setCert.xsl"/>
 &lt;/xsl:stylesheet></String>
 															</entry>
 															<entry>
@@ -7298,7 +7298,7 @@ or ancestor-or-self::notesStmt/note</String>
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="${framework}/resources/setCert.xsl"/>
+    &lt;xsl:import href="${baseFramework}/resources/setCert.xsl"/>
 &lt;/xsl:stylesheet></String>
 															</entry>
 															<entry>
@@ -8823,7 +8823,7 @@ ediarum_remove_empty_attributes</String>
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="${framework}/resources/remove_empty_attributes.xsl"/>
+    &lt;xsl:import href="${baseFramework}/resources/remove_empty_attributes.xsl"/>
 &lt;/xsl:stylesheet></String>
 															</entry>
 															<entry>
@@ -9708,7 +9708,7 @@ revisionDesc[2]</String>
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="${framework}/resources/delete_attrValue.xsl"/>
+    &lt;xsl:import href="${baseFramework}/resources/delete_attrValue.xsl"/>
 &lt;/xsl:stylesheet></String>
 															</entry>
 															<entry>
@@ -9736,7 +9736,7 @@ revisionDesc[2]</String>
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="${framework}/resources/delete_attrValue.xsl"/>
+    &lt;xsl:import href="${baseFramework}/resources/delete_attrValue.xsl"/>
 &lt;/xsl:stylesheet></String>
 															</entry>
 															<entry>
@@ -9764,7 +9764,7 @@ revisionDesc[2]</String>
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="${framework}/resources/delete_attrValue.xsl"/>
+    &lt;xsl:import href="${baseFramework}/resources/delete_attrValue.xsl"/>
 &lt;/xsl:stylesheet></String>
 															</entry>
 															<entry>
@@ -9792,7 +9792,7 @@ revisionDesc[2]</String>
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="${framework}/resources/delete_attrValue.xsl"/>
+    &lt;xsl:import href="${baseFramework}/resources/delete_attrValue.xsl"/>
 &lt;/xsl:stylesheet></String>
 															</entry>
 															<entry>
@@ -9820,7 +9820,7 @@ revisionDesc[2]</String>
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="${framework}/resources/delete_attrValue.xsl"/>
+    &lt;xsl:import href="${baseFramework}/resources/delete_attrValue.xsl"/>
 &lt;/xsl:stylesheet></String>
 															</entry>
 															<entry>
@@ -11004,7 +11004,7 @@ not(//listWit[@n='textWitnesses']/listWit[@xml:id])</String>
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="${framework}/resources/tokenWitnessGroup.xsl"/>
+    &lt;xsl:import href="${baseFramework}/resources/tokenWitnessGroup.xsl"/>
 &lt;/xsl:stylesheet>
 
 
