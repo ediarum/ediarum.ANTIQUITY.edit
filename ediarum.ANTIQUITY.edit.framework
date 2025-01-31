@@ -10930,7 +10930,7 @@ ANT_moveCaret</String>
 															<entry>
 																<String>fragment</String>
 																<String>&lt;choice xmlns="http://www.tei-c.org/ns/1.0">
-  &lt;abbr>${caret}&lt;/abbr>
+  &lt;abbr type="suspension">${caret}&lt;/abbr>
 &lt;/choice></String>
 															</entry>
 														</serializableOrderedMap>
