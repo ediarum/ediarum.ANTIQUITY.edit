@@ -788,7 +788,8 @@ quote choice orig,
 text choice sic,
 text choice orig,
 quote choice abbr,
-text choice abbr {
+text choice abbr,
+text abbr{
     background-color: #FFDDDD;
     -oxy-display-tags: none;
 }
