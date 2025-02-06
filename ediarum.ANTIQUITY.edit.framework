@@ -21362,6 +21362,52 @@ ANT_moveCaret</String>
 											<Boolean>false</Boolean>
 										</field>
 									</action>
+									<action>
+										<field name="id">
+											<String>ANT_hi[majuscule]</String>
+										</field>
+										<field name="name">
+											<String>Majuskeln</String>
+										</field>
+										<field name="description">
+											<String>Durch Verwendung von Großbuchstaben hervorgehobener Text (z.B. Lemmata in Kommentaren)</String>
+										</field>
+										<field name="largeIconPath">
+											<String>${framework}/icons/majuskel_24.png</String>
+										</field>
+										<field name="smallIconPath">
+											<String>${framework}/icons/majuskel_16.png</String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>oxy:allows-child-element("hi") and //TEI[@telota:doctype="transcription"]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;hi rend="majuscule" xmlns="http://www.tei-c.org/ns/1.0">&lt;/hi></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
 								</action-array>
 							</field>
 							<field name="menubarDescriptor">
@@ -21986,6 +22032,11 @@ ANT_moveCaret</String>
 											<toolbarItem>
 												<field name="actionID">
 													<String>ANT_hi[overline]</String>
+												</field>
+											</toolbarItem>
+											<toolbarItem>
+												<field name="actionID">
+													<String>ANT_hi[majuscule]</String>
 												</field>
 											</toolbarItem>
 											<toolbarItem>

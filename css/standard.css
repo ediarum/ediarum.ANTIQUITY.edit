@@ -720,6 +720,12 @@ retrace {
     -oxy-placeholder-content: "[Überschreiben bzw. Nachzeichnen des ursprünglichen Textes]";
 }
 
+text hi[rend="majuscule"] {
+    text-transform: uppercase;
+    -oxy-display-tags: none;
+    -oxy-placeholder-content: "[Majuskel]"
+}
+
 quote hi[rend="overline"],
 text hi[rend="overline"] {
     text-decoration: overline;
