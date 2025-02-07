@@ -1255,49 +1255,63 @@ seg,quote,sic,witStart,witEnd,lacunaStart,lacunaEnd,app,rdg,lem,said,supplied,su
 }
 
 
+/* Bibel- und anderen Zitaten (und Anspielungen) */
+TEI[telota|doctype="edition"] quote,
+TEI[telota|doctype="edition"] cit ref,
+TEI[telota|doctype="edition"] cit quote,
+TEI[telota|doctype="edition"] seg[type="psq"],
+TEI[telota|doctype="edition"] seg[type="allusion"],
+TEI[telota|doctype="edition"] seg[type="similar"],
+TEI[telota|doctype="edition"] seg[type="source"]
+{
+    background-color:yellow;
+    padding-left: 10px; 
+    padding-right: 10px; 
+    padding-bottom: 6px;
+}
+
 /* Zitat */
 
 TEI[telota|doctype="edition"] quote{
-    background-color:yellow;
-    padding-left: 10px; 
-    padding-right: 10px; 
-    padding-bottom: 6px; 
     -oxy-placeholder-content:"[Zitat eintragen]"   
 }
 
+/*Explizites Zitat*/
+
+TEI[telota|doctype="edition"] cit ref{
+    background-color:gold;
+    padding-left: 10px; 
+    padding-right: 10px; 
+    padding-bottom: 6px;
+    -oxy-placeholder-content:"[Autor/anführende Phrase des expliziten Zitates]"
+}
+
+TEI[telota|doctype="edition"] cit quote{
+    -oxy-placeholder-content:"[Explizites Zitat]"!important;
+}
 
 /* Pseudo-Zitat */
 
-seg[type="psq"]{
-    background-color:yellow;
-    padding-left: 10px; 
-    padding-right: 10px; 
-    padding-bottom: 6px; 
+TEI[telota|doctype="edition"] seg[type="psq"]{
     -oxy-placeholder-content:"[Pseudo-Zitat eintragen]"
 }
+
+/* Einschub im Zitat */
+TEI[telota|doctype="edition"] seg[type="insertion"]{
+    background-color:white!important;
+}
+
 /* Anspielung */
 
-seg[type="allusion"]{
-    background-color:yellow;
-    padding-left: 10px; 
-    padding-right: 10px; 
-    padding-bottom: 6px; 
+TEI[telota|doctype="edition"] seg[type="allusion"]{
     -oxy-placeholder-content:"[Text der Anspielung eintragen]"
 }
 
-seg[type="similar"]{
-    background-color:yellow;
-    padding-left: 10px; 
-    padding-right: 10px; 
-    padding-bottom: 6px; 
+TEI[telota|doctype="edition"] seg[type="similar"]{
     -oxy-placeholder-content:"[Text der Simile eintragen]"
 }
 
-seg[type="source"]{
-    background-color:yellow;
-    padding-left: 10px; 
-    padding-right: 10px; 
-    padding-bottom: 6px; 
+TEI[telota|doctype="edition"] seg[type="source"]{
     -oxy-placeholder-content:"[Text der Quelle eintragen]"
 }
 

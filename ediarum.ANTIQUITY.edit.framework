@@ -10498,6 +10498,30 @@ ANT_remove_attributes</String>
 														<String>ro.sync.ecss.extensions.commons.operations.MoveCaretOperation</String>
 													</field>
 												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>self::ref</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>position</String>
+																<String>Inside, at the beginning</String>
+															</entry>
+															<entry>
+																<String>selection</String>
+																<String>None</String>
+															</entry>
+															<entry>
+																<String>xpathLocation</String>
+																<String>following-sibling::quote</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.MoveCaretOperation</String>
+													</field>
+												</actionMode>
 											</actionMode-array>
 										</field>
 										<field name="enabledInReadOnlyContext">
@@ -13411,7 +13435,7 @@ revisionDesc[2]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;quote xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Typ des Zitats',combobox,('marked':'markiertes Zitat';'unmarked':'nicht-markiertes Zitat';'paraphrase':'paraphrasierendes Zitat';'lemma':'Lemma-Zitat';),'marked')}"/></String>
+																<String>&lt;quote xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Typ des Zitats',combobox,('marked':'markiertes Zitat';'unmarked':'nicht-markiertes Zitat';'paraphrasis':'paraphrasierendes Zitat';'lemma':'Lemma-Zitat';),'marked')}"/></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -17467,8 +17491,7 @@ ANT_lem[@copyOf]</String>
 																<String>actionIDs</String>
 																<String>ANT_rdg[@type=conjecture]_1
 ANT_rdg_pers/source/wit
-ANT_@[remove]
-</String>
+ANT_@[remove]</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -18038,9 +18061,7 @@ ANT_@[remove]
 																<String>actionIDs</String>
 																<String>ANT_rdg[@type=addition]_1
 ANT_rdg_pers/source/wit
-ANT_@[remove]
-
-</String>
+ANT_@[remove]</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -21408,6 +21429,299 @@ ANT_moveCaret</String>
 											<Boolean>false</Boolean>
 										</field>
 									</action>
+									<action>
+										<field name="id">
+											<String>ANT_sp</String>
+										</field>
+										<field name="name">
+											<String>Dialog</String>
+										</field>
+										<field name="description">
+											<String>Dialoge auszeichnen</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::p</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>elementLocation</String>
+																<String>ancestor-or-self::p</String>
+															</entry>
+															<entry>
+																<String>elementName</String>
+																<String>sp</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.RenameElementOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::p</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;sp xmlns="http://www.tei-c.org/ns/1.0">{ancestor-or-self::p}&lt;/sp></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_cit-ref-quote_1</String>
+										</field>
+										<field name="name">
+											<String>Explizites Zitat 1</String>
+										</field>
+										<field name="description">
+											<String>Teil einer multipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String></String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;cit xmlns="http://www.tei-c.org/ns/1.0">&lt;ref decls="#biblical" cRef="${ask('Bibelstelle in der Form Bibelausgabe:Buch:Kapitel:Vers eintragen, z.B. LXX:Jr:5:4', generic, '')}">${selection}&lt;/ref>&lt;quote>${selection}&lt;/quote>&lt;/cit></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_cit-ref-quote_2</String>
+										</field>
+										<field name="name">
+											<String>Explizites Zitat 2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer multipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>self::ref</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>elementLocation</String>
+																<String>.</String>
+															</entry>
+															<entry>
+																<String>fragment</String>
+																<String>${ask('Autor/anführende Phrase des expliziten Zitates', generic, '${selection}')}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ReplaceElementContentOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>self::quote</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>elementLocation</String>
+																<String>.</String>
+															</entry>
+															<entry>
+																<String>fragment</String>
+																<String>${ask('Explizites Zitat', generic, '${xpath_eval(./text())}')}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ReplaceElementContentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_cit-ref-quote_all</String>
+										</field>
+										<field name="name">
+											<String>Explizites Zitat</String>
+										</field>
+										<field name="description">
+											<String></String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String></String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>actionIDs</String>
+																<String>ANT_cit-ref-quote_1
+ANT_cit-ref-quote_2
+ANT_moveCaret
+ANT_cit-ref-quote_2</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_seg[@type=insertion]</String>
+										</field>
+										<field name="name">
+											<String>Einschub im Zitat</String>
+										</field>
+										<field name="description">
+											<String>Ausgewählter Text wird als Einschub im Zitat (wie z.B. „sagte“) markiert</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>oxy:allows-child-element("seg")  and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>element</String>
+																<String>&lt;seg xmlns="http://www.tei-c.org/ns/1.0" type="insertion"/></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ToggleSurroundWithElementOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>oxy:allows-child-element("seg")  and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;seg xmlns="http://www.tei-c.org/ns/1.0" type="insertion"/></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
 								</action-array>
 							</field>
 							<field name="menubarDescriptor">
@@ -22702,6 +23016,11 @@ ANT_moveCaret</String>
 															</toolbarItem>
 															<toolbarItem>
 																<field name="actionID">
+																	<String>ANT_cit-ref-quote_all</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
 																	<String>ANT_seg[@type=allusion]</String>
 																</field>
 															</toolbarItem>
@@ -22710,6 +23029,13 @@ ANT_moveCaret</String>
 																	<String>ANT_seg[@type=psq]</String>
 																</field>
 															</toolbarItem>
+															<toolbarSeparator/>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_seg[@type=insertion]</String>
+																</field>
+															</toolbarItem>
+															<toolbarSeparator/>
 															<toolbarItem>
 																<field name="actionID">
 																	<String>ANT_seg[@type=similar]</String>
@@ -22728,6 +23054,11 @@ ANT_moveCaret</String>
 														</toolbarEntry-array>
 													</field>
 												</toolbar>
+												<toolbarItem>
+													<field name="actionID">
+														<String>ANT_sp</String>
+													</field>
+												</toolbarItem>
 											</toolbarEntry-array>
 										</field>
 									</toolbar>

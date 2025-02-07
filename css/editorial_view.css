@@ -450,3 +450,50 @@ person note ref[target]:after{
     content: " ("oxy_textfield(edit, "target",color, "black",columns, 10)")"
 }
 
+
+
+
+TEI[telota|doctype="edition"] quote:after{
+    content: " (" 
+        oxy_popup(
+            edit, "@type", 
+            values, "marked, unmarked, paraphrasis, lemma", 
+            labels, "markiertes Zitat, nicht-markiertes Zitat, paraphrasierendes Zitat, Lemma-Zitat",
+            resultSeparator, " ", 
+            columns, 8, 
+            selectionMode, "single",
+            fontInherit, false,
+            color, black)") ";
+}
+
+
+TEI[telota|doctype="edition"] seg[type="psq"]:after,
+TEI[telota|doctype="edition"] seg[type="allusion"]:after,
+TEI[telota|doctype="edition"] seg[type="similar"]:after,
+TEI[telota|doctype="edition"] seg[type="source"]:after{
+        content: " (" 
+        oxy_popup(
+            edit, "@type", 
+            values, "psq, allusion, similar, source", 
+            labels, "Pseudo-Zitat, Anspielung, Simile, Quelle",
+            resultSeparator, " ", 
+            columns, 6, 
+            selectionMode, "single",
+            fontInherit, false,
+            color, black)") ";    
+}
+
+
+TEI[telota|doctype="edition"] cit ref,
+TEI[telota|doctype="edition"] cit quote
+
+{
+    background-color:yellow;
+    padding-left: 10px; 
+    padding-right: 10px; 
+    padding-bottom: 6px;
+}
+
+
+
+
