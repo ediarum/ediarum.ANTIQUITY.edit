@@ -1109,15 +1109,14 @@ div[type='textpart'][subtype='commented']:before{
     content: "Kommentar " attr(n);
 }
 
-
-
-
-div[type='transcription'] div[type='textpart']:after{
+TEI[telota|doctype='transcription'] div[type='textpart']:after{
     content: oxy_editor(type, button, actionID, ANT_writingSession_transcription, transparent, true, color, black, text-align, right)" ";
+    display:block;
 }
 
-div[type='edition'] div[type='textpart']:after{
+TEI[telota|doctype='edition'] div[type='textpart']:after{
     content: oxy_editor(type, button, actionID, ANT_writingSession_edition_all, transparent, true, color, black, text-align, right)" ";
+    display:block;
 }
 
 
@@ -1220,6 +1219,7 @@ abbr[type='nomSac'] hi[rendition='#ol']{
 }
 
 /* Handschriftenwechsel */
+/* Die Fehlermeldung ist normal und kann ignoriert werden */
 handShift{
     -oxy-display-tags: none;
     /*content: attr(scribeRef) " ";*/
@@ -1339,6 +1339,18 @@ sic:empty{
 sic:not(:empty):before,sic:not(:empty):after{
     content:"\02020";  
     font-size: 130%;
+}
+
+
+/* Dialoge */
+
+sp speaker{
+    -oxy-placeholder-content:"[sprechende Person in einem Dialog]";
+}
+
+sp p{
+    -oxy-placeholder-content:"[gesprochener Dialog]";
+    display:inline-block;
 }
 
 /* Nachweis von Textzeugen */

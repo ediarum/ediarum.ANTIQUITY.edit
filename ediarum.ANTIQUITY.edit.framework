@@ -21437,7 +21437,7 @@ ANT_moveCaret</String>
 											<String>Dialog</String>
 										</field>
 										<field name="description">
-											<String>Dialoge auszeichnen</String>
+											<String>Teil einer multipleAction</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -21455,33 +21455,13 @@ ANT_moveCaret</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::p</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>elementLocation</String>
-																<String>ancestor-or-self::p</String>
-															</entry>
-															<entry>
-																<String>elementName</String>
-																<String>sp</String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.RenameElementOperation</String>
-													</field>
-												</actionMode>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::p</String>
+														<String>//TEI[@telota:doctype='edition']</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;sp xmlns="http://www.tei-c.org/ns/1.0">{ancestor-or-self::p}&lt;/sp></String>
+																<String>&lt;sp xmlns="http://www.tei-c.org/ns/1.0">&lt;/sp></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -21527,7 +21507,7 @@ ANT_moveCaret</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;cit xmlns="http://www.tei-c.org/ns/1.0">&lt;ref decls="#biblical" cRef="${ask('Bibelstelle in der Form Bibelausgabe:Buch:Kapitel:Vers eintragen, z.B. LXX:Jr:5:4', generic, '')}">${selection}&lt;/ref>&lt;quote>${selection}&lt;/quote>&lt;/cit></String>
+																<String>&lt;cit xmlns="http://www.tei-c.org/ns/1.0">&lt;ref decls="#biblical" cRef="${ask('Bibelstelle in der Form Bibelausgabe:Buch:Kapitel:Vers eintragen, z.B. LXX:Jr:5:4', generic, '')}">${selection}&lt;/ref>&lt;quote type="marked">${selection}&lt;/quote>&lt;/cit></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -21637,7 +21617,7 @@ ANT_moveCaret</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String></String>
+														<String>oxy:allows-child-element("cit") and //TEI[@telota:doctype='edition']</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -21714,6 +21694,107 @@ ANT_cit-ref-quote_2</String>
 													</field>
 													<field name="operationID">
 														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_speaker</String>
+										</field>
+										<field name="name">
+											<String>Dialog: Sprecher</String>
+										</field>
+										<field name="description">
+											<String>Teil einer multipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::sp</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;speaker xmlns="http://www.tei-c.org/ns/1.0">&lt;/speaker></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>ancestor-or-self::sp</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as first child</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_sp_all</String>
+										</field>
+										<field name="name">
+											<String>Dialog</String>
+										</field>
+										<field name="description">
+											<String>Dialoge auszeichnen</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>//TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>actionIDs</String>
+																<String>ANT_sp
+ANT_speaker</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
 													</field>
 												</actionMode>
 											</actionMode-array>
@@ -23056,7 +23137,7 @@ ANT_cit-ref-quote_2</String>
 												</toolbar>
 												<toolbarItem>
 													<field name="actionID">
-														<String>ANT_sp</String>
+														<String>ANT_sp_all</String>
 													</field>
 												</toolbarItem>
 											</toolbarEntry-array>
