@@ -20239,6 +20239,38 @@ ${ask('Ende: Folia bzw. Seiten der Handschrift')}</String>
 												</actionMode>
 												<actionMode>
 													<field name="xpathCondition">
+														<String>not(//sourceDesc//listBibl) and //sourceDesc//listPerson and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;listPerson xmlns="http://www.tei-c.org/ns/1.0">
+  &lt;person  xml:id="${ask('Bearbeitungskürzel des:der Konjektor:in (bestehend aus dem jeweiligen Anfangsbuchstaben des Vor- und Nachnamens)', generic, '', @person-id)}">
+    &lt;persName>
+      &lt;abbr type="siglum">${answer(@person-id)}&lt;/abbr>
+      &lt;forename>${ask('Vorname des:der Konjektor:in', generic, '')}&lt;/forename>
+      &lt;surname>${ask('Nachname des:der Konjektor:in', generic, '')}&lt;/surname>
+    &lt;/persName>
+  &lt;/person>
+&lt;/listPerson></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>//sourceDesc//listPerson</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>After</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
 														<String>not(//sourceDesc//listPerson) and //sourceDesc//listBibl and //TEI[@telota:doctype='edition']</String>
 													</field>
 													<field name="argValues">
@@ -20262,6 +20294,38 @@ ${ask('Ende: Folia bzw. Seiten der Handschrift')}</String>
 															<entry>
 																<String>insertPosition</String>
 																<String>After</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>not(//sourceDesc//listPerson and //sourceDesc//listBibl) and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;listPerson xmlns="http://www.tei-c.org/ns/1.0">
+  &lt;person  xml:id="${ask('Bearbeitungskürzel des:der Konjektor:in (bestehend aus dem jeweiligen Anfangsbuchstaben des Vor- und Nachnamens)', generic, '', @person-id)}">
+    &lt;persName>
+      &lt;abbr type="siglum">${answer(@person-id)}&lt;/abbr>
+      &lt;forename>${ask('Vorname des:der Konjektor:in', generic, '')}&lt;/forename>
+      &lt;surname>${ask('Nachname des:der Konjektor:in', generic, '')}&lt;/surname>
+    &lt;/persName>
+  &lt;/person>
+&lt;/listPerson></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>//sourceDesc</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as last child</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -23288,11 +23352,6 @@ ANT_revisionDesc_approved-helper</String>
 										</field>
 										<field name="toolbarEntriesDescriptorList">
 											<toolbarEntry-array>
-												<toolbarItem>
-													<field name="actionID">
-														<String>ANT_revisionDesc</String>
-													</field>
-												</toolbarItem>
 												<toolbar>
 													<field name="id">
 														<String>Variantenapparat (Metadaten)</String>
