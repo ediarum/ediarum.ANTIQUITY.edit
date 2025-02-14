@@ -488,12 +488,63 @@ listWit[n='textWitnesses'] listWit witness{
 }*/
 
 /* revisionDesc */
-
 revisionDesc {
--oxy-foldable : true ;
--oxy-folded : true ;
+    display: block;
+    margin: 1em 0 0.5em 0;
+    font-family : "BBAWfont-italic" ;
+    color : rgb(70 , 94 , 122);
+    -oxy-foldable : true ;
+    -oxy-folded : true ;
+    }
 
+revisionDesc:before {
+    content: "Bearbeitungshistorie";
+    }
+
+revisionDesc[status]:not([status="approved"]):before {
+        font-family: FontAwesome;
+        font-size:120%;
+        content: "Bearbeitungshistorie \26ab"
+        oxy_popup(
+            edit, "@status", 
+            values, "draft, unfinished, final, intern", 
+            labels, "Entwurf, Noch in Bearbeitung, Finale Version, interne Version",
+            resultSeparator, " ", 
+            columns, 15, 
+            selectionMode, "single",
+            fontInherit, false,
+            color, black) oxy_editor(type,button,actionID,ANT_revisionDesc\[who\]_all);
+    }
+
+
+revisionDesc[status="approved"]:before{
+        font-family: FontAwesome;
+        content: "\26ab Freigegebene, finale Version";
+    }
+
+revisionDesc[status='draft']:before{
+    color:red;
 }
+revisionDesc[status='unfinished']:before {
+    color:orange;
+    }
+
+revisionDesc[status='final']:before {
+    color:green;
+    }
+
+revisionDesc[status='approved']:before {
+    color:#0b620b;
+    }
+
+revisionDesc[status='intern']:before {
+    color:darkred;
+    }
+
+revisionDesc:after {
+        content: oxy_editor(type,button,actionID,ANT_revisionDesc);
+        display:block;
+    }
 
 revisionDesc change {
 display : block ;
@@ -525,44 +576,6 @@ line-height : 1.4 ;
 -oxy-show-placeholder : always ;
 -oxy-placeholder-content : "[Kommentar zur Änderung eingeben]" ;
 }
-
-
-revisionDesc[status='draft']:before {
-        content:
-        "Status: " url('gfx/status_draft.gif')
-    }
-    
-revisionDesc[status='final']:before {
-        content:
-        "Status: " url('gfx/status_final.gif')
-         }
- revisionDesc {
-        display: block;
-        margin: 1em 0 0.5em 0;
-         color : rgb(70 , 94 , 122) ;
-    }
- 
-revisionDesc:after {
-        content: oxy_editor(type,button,actionID,ANT_revisionDesc);
-    }
-
-
-revisionDesc listChange:before {
-                display: block;
-               margin: 1em 0 0.5em 0;
-               font-family : "BBAWfont-italic" ;     
-               
-               color : rgb(70 , 94 , 122) ;
-    	content: "Bearbeitungshistorie";
-    	margin: 0.5em 0 0 0;
-    	
-    }
-    
-revisionDesc listChange{  
-    -oxy-foldable: true;
-	-oxy-folded: true;
-	
-  }
 
 revisionDesc change {
     -oxy-show-placeholder: always;
@@ -1346,11 +1359,11 @@ sic:not(:empty):before,sic:not(:empty):after{
 
 sp speaker{
     -oxy-placeholder-content:"[sprechende Person in einem Dialog]";
+    font-weight:bold;
 }
 
 sp p{
-    -oxy-placeholder-content:"[gesprochener Dialog]";
-    display:inline-block;
+    -oxy-placeholder-content:"[Dialogtext]";
 }
 
 /* Nachweis von Textzeugen */
