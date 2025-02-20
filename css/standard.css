@@ -99,7 +99,8 @@ respStmt note:before{
     content: " (";
 
 }
-respStmt resp:after{
+respStmt resp:after,
+respStmt resp:before{
     content: " "
 }
 respStmt:after,
@@ -115,6 +116,11 @@ titleStmt persName forename {
 
 titleStmt surname:after {
     content:",";
+}
+
+persName[ref]:after{
+    content: " " url(gfx/link.png) ;
+    link: attr(ref)!important; 
 }
 
 editionStmt {
@@ -478,7 +484,6 @@ sourceDesc listPerson note{
 ref[target]{
     color: #465E7A;
     border-bottom: 1px dashed #00C6FF;
-    
 }
 
 
@@ -1419,16 +1424,18 @@ app[type="variants"] lem {
     background-color: LightYellow;
     border-style: dashed;
     border-color:gray;
-    border-width: 1px;     
+    border-width: 1px;
 }
 
-/*  
-app[type="variants"] lem:empty {
-    content: " [leere primäre Variante] ";
-    color: DimGray;
-    font-size: 81%; 
+text app[type="variants"] rdg, 
+text app[type="variants"] rdgGrp{
+    display:block;
 }
-*/
+
+text app[type="variants"] lem app,
+text app[type="variants"] rdg app{
+    margin-left:1em;
+} 
 
 app[type="variants"] rdg {
     background-color: LavenderBlush;

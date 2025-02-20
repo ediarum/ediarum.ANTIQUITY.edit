@@ -26,7 +26,7 @@ along with ediarum.ANTIQUITY.edit. If not, see <http://www.gnu.org/licenses/>.
 
 
 titleStmt title:after{
-    content: " ("oxy_textfield(edit, "xml:lang",color, "black",columns, 2)")";
+    content: " ("oxy_textfield(edit, "xml:lang",color, "black",columns, 3)")";
 }
 
 handDesc:before{
@@ -349,6 +349,11 @@ text hi[rend='ekthesis']:before{
             ;
 }
 
+
+persName[ref]:after{
+    content: " ("oxy_textfield(edit, "ref",color, "black",columns, 30) " )";
+}
+
 /*div[type='transcription']{
     display:block;
 }*/
@@ -373,7 +378,7 @@ text hi[rend='ekthesis']:before{
 
 /* ###################################################################
  * ###################################################################
-                    Editionstex
+                    Editionstext
  ###################################################################
  ################################################################### 
  *  */
