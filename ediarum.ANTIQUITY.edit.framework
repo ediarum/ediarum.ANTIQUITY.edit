@@ -8946,7 +8946,7 @@ var_tokenWitnessGroup</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>self::pb[not(@facs) and ancestor::div[@type='transcription'] and ancestor::TEI[@telota:doctype='transcription']]</String>
+														<String>self::pb[not(@facs) and ancestor::div[@type='edition'] and ancestor::TEI[@telota:doctype='transcription']]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -8970,7 +8970,7 @@ var_tokenWitnessGroup</String>
 												</actionMode>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>self::cb[not(@facs) and ancestor::div[@type='transcription'] and ancestor::TEI[@telota:doctype='transcription']]</String>
+														<String>self::cb[not(@facs) and ancestor::div[@type='edition'] and ancestor::TEI[@telota:doctype='transcription']]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -12361,13 +12361,13 @@ ANT_textClass_02</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::div[@type='transcription']</String>
+														<String>ancestor-or-self::div[@type='edition']</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
 															<entry>
 																<String>elementLocation</String>
-																<String>ancestor-or-self::div[@type='transcription']</String>
+																<String>ancestor-or-self::div[@type='edition']</String>
 															</entry>
 															<entry>
 																<String>name</String>
@@ -12509,7 +12509,7 @@ ANT_textClass_02</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::div[@type='transcription']</String>
+														<String>ancestor-or-self::div[@type='edition']</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
