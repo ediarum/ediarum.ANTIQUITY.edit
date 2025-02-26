@@ -1521,6 +1521,31 @@ app[type="variants"] rdg[resp]:after {
     font-size: 81%;
 }
 
+/* Kommentierung der Variante note & witDetail */
+
+witDetail{
+    -oxy-placeholder-content:"[Variante kommentieren]";
+    -oxy-show-placeholder:always;
+    font-family: "BBAWfont-italic";
+    color: #423E2C;
+    background-color: #D6D2C2;
+    display:block;
+}
+
+witDetail:before{
+    content:" ["attr(wit)"] ";
+    font-size: 81%;    
+}
+
+app[type="variants"] note{
+    -oxy-placeholder-content:"[Variantenapparat kommentieren]";
+    -oxy-show-placeholder:always;
+    font-family: "BBAWfont-italic";
+    color: #423E2C;
+    background-color: #D6D2C2;
+}
+
+
 /* Hinzufügung */
 
 rdg[type="addition"]{
