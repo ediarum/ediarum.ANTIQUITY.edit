@@ -1887,68 +1887,6 @@ calendar="${ask('In der Quelle verwendeter Kalender', combobox, ('#Gregorian':'G
 									</action>
 									<action>
 										<field name="id">
-											<String>ediarum_delete_comment</String>
-										</field>
-										<field name="name">
-											<String>Sachanmerkung löschen</String>
-										</field>
-										<field name="description">
-											<String>Löscht eine Sachanmerkung, belässt jedoch den Manuskripttext in der Datei</String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<null/>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::seg</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>caretPosition</String>
-																<String>After</String>
-															</entry>
-															<entry>
-																<String>script</String>
-																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
-&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-    version="2.0">
-    &lt;xsl:import href="${framework}/resources/delete_seg.xsl"/>
-&lt;/xsl:stylesheet></String>
-															</entry>
-															<entry>
-																<String>sourceLocation</String>
-																<String>ancestor-or-self::seg</String>
-															</entry>
-															<entry>
-																<String>targetLocation</String>
-																<String>ancestor-or-self::seg</String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.XSLTOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
 											<String>names_unwrap</String>
 										</field>
 										<field name="name">
@@ -2954,7 +2892,7 @@ self::*:table][1][self::*:row][namespace-uri()='http://www.tei-c.org/ns/1.0']</S
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="${framework}/resources/setCert.xsl"/>
+    &lt;xsl:import href="${framework(ediarum.ANTIQUITY.edit)}/resources/setCert.xsl"/>
 &lt;/xsl:stylesheet></String>
 															</entry>
 															<entry>
@@ -2982,7 +2920,7 @@ self::*:table][1][self::*:row][namespace-uri()='http://www.tei-c.org/ns/1.0']</S
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="${framework}/resources/setCert.xsl"/>
+    &lt;xsl:import href="${framework(ediarum.ANTIQUITY.edit)}/resources/setCert.xsl"/>
 &lt;/xsl:stylesheet></String>
 															</entry>
 															<entry>
@@ -5300,7 +5238,7 @@ or ancestor-or-self::notesStmt/note</String>
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="${framework}/resources/setCert.xsl"/>
+  &lt;xsl:import href="${framework(ediarum.ANTIQUITY.edit)}/resources/setCert.xsl"/>
 &lt;/xsl:stylesheet></String>
 															</entry>
 															<entry>
@@ -5328,7 +5266,7 @@ or ancestor-or-self::notesStmt/note</String>
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="${framework}/resources/setCert.xsl"/>
+    &lt;xsl:import href="${framework(ediarum.ANTIQUITY.edit)}/resources/setCert.xsl"/>
 &lt;/xsl:stylesheet></String>
 															</entry>
 															<entry>
@@ -6710,7 +6648,7 @@ gap_3</String>
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="${framework}/resources/remove_empty_attributes.xsl"/>
+  &lt;xsl:import href="${framework(ediarum.ANTIQUITY.edit)}/resources/remove_empty_attributes.xsl"/>
 &lt;/xsl:stylesheet></String>
 															</entry>
 															<entry>
@@ -7595,7 +7533,7 @@ revisionDesc[2]</String>
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="${framework}/resources/delete_attrValue.xsl"/>
+  &lt;xsl:import href="${framework(ediarum.ANTIQUITY.edit)}/resources/delete_attrValue.xsl"/>
 &lt;/xsl:stylesheet></String>
 															</entry>
 															<entry>
@@ -7623,7 +7561,7 @@ revisionDesc[2]</String>
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="${framework}/resources/delete_attrValue.xsl"/>
+  &lt;xsl:import href="${framework(ediarum.ANTIQUITY.edit)}/resources/delete_attrValue.xsl"/>
 &lt;/xsl:stylesheet></String>
 															</entry>
 															<entry>
@@ -7651,7 +7589,7 @@ revisionDesc[2]</String>
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="${framework}/resources/delete_attrValue.xsl"/>
+    &lt;xsl:import href="${framework(ediarum.ANTIQUITY.edit)}/resources/delete_attrValue.xsl"/>
 &lt;/xsl:stylesheet></String>
 															</entry>
 															<entry>
@@ -7679,7 +7617,7 @@ revisionDesc[2]</String>
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="${framework}/resources/delete_attrValue.xsl"/>
+    &lt;xsl:import href="${framework(ediarum.ANTIQUITY.edit)}/resources/delete_attrValue.xsl"/>
 &lt;/xsl:stylesheet></String>
 															</entry>
 															<entry>
@@ -7707,7 +7645,7 @@ revisionDesc[2]</String>
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="${framework}/resources/delete_attrValue.xsl"/>
+    &lt;xsl:import href="${framework(ediarum.ANTIQUITY.edit)}/resources/delete_attrValue.xsl"/>
 &lt;/xsl:stylesheet></String>
 															</entry>
 															<entry>
@@ -9285,7 +9223,7 @@ var_tokenWitnessGroup</String>
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="${baseFramework}/resources/count_handNote.xsl"/>
+  &lt;xsl:import href="${framework(ediarum.ANTIQUITY.edit)}/resources/count_handNote.xsl"/>    
 &lt;/xsl:stylesheet></String>
 															</entry>
 															<entry>
@@ -9317,7 +9255,7 @@ var_tokenWitnessGroup</String>
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="${baseFramework}/resources/count_handNote.xsl"/>
+    &lt;xsl:import href="${framework(ediarum.ANTIQUITY.edit)}/resources/count_handNote.xsl"/>
 &lt;/xsl:stylesheet></String>
 															</entry>
 															<entry>
@@ -12428,7 +12366,7 @@ ANT_textClass_02</String>
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="resources/copy_xml-lang.xsl"/>
+  &lt;xsl:import href="${framework(ediarum.ANTIQUITY.edit)}/resources/copy_xml-lang.xsl"/>
 &lt;/xsl:stylesheet></String>
 															</entry>
 															<entry>
@@ -12460,7 +12398,7 @@ ANT_textClass_02</String>
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="resources/copy_xml-lang.xsl"/>
+    &lt;xsl:import href="${framework(ediarum.ANTIQUITY.edit)}/resources/copy_xml-lang.xsl"/>
 &lt;/xsl:stylesheet></String>
 															</entry>
 															<entry>
@@ -12908,7 +12846,7 @@ ${ask('Endatum im Format JJJJ-MM-TT')}</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>URL</String>
-																<String>${frameworks}/ediarum.ANTIQUITY.edit/resources/textTypeClasses.xml</String>
+																<String>${framework(ediarum.ANTIQUITY.edit)}/resources/textTypeClasses.xml</String>
 															</entry>
 															<entry>
 																<String>element</String>
@@ -12995,7 +12933,7 @@ ${ask('Endatum im Format JJJJ-MM-TT')}</String>
 																<String>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     version="2.0">
-    &lt;xsl:import href="${baseFramework}/resources/tokenize_textClass.xsl"/>
+  &lt;xsl:import href="${framework(ediarum.ANTIQUITY.edit)}/resources/tokenize_textClass.xsl"/>
 &lt;/xsl:stylesheet></String>
 															</entry>
 															<entry>
