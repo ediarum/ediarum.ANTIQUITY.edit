@@ -11589,84 +11589,6 @@ ANT_moveCaret</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>ANT_persName</String>
-										</field>
-										<field name="name">
-											<String>Personenname</String>
-										</field>
-										<field name="description">
-											<String>Im Manuskript explizit erwähnte Person kennzeichnen</String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<null/>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::text and //TEI[@telota:doctype='edition']
-or ancestor-or-self::abstract and //TEI[@telota:doctype='edition']
-or ancestor-or-self::correspDesc/note and //TEI[@telota:doctype='edition']
-or ancestor-or-self::note[parent::notesStmt] and //TEI[@telota:doctype='edition']
-or ancestor-or-self::p[parent::physDesc] and //TEI[@telota:doctype='edition']</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>URL</String>
-																<String>${ediarum_project_domain}${ediarum_projects_directory}${ediarum_project_name}${ediarum_index_authors}</String>
-															</entry>
-															<entry>
-																<String>element</String>
-																<String>&lt;persName xmlns='http://www.tei-c.org/ns/1.0'  key='$ITEMS'>&lt;/persName></String>
-															</entry>
-															<entry>
-																<String>item rendering</String>
-																<String>$XPATH{/span}</String>
-															</entry>
-															<entry>
-																<String>item separator</String>
-																<String> </String>
-															</entry>
-															<entry>
-																<String>item variable</String>
-																<String>$XPATH{@xml:id}</String>
-															</entry>
-															<entry>
-																<String>multiple selection</String>
-																<String>true</String>
-															</entry>
-															<entry>
-																<String>namespaces</String>
-																<String>tei:http://www.tei-c.org/ns/1.0</String>
-															</entry>
-															<entry>
-																<String>node</String>
-																<String>//tei:item</String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>org.bbaw.telota.ediarum.RegisterSurroundWithElementOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
 											<String>ANT_langUsage</String>
 										</field>
 										<field name="name">
@@ -23650,7 +23572,12 @@ ANT_app_note_2</String>
 													<toolbarEntry-array>
 														<toolbarItem>
 															<field name="actionID">
-																<String>ANT_persName</String>
+																<String>persName</String>
+															</field>
+														</toolbarItem>
+														<toolbarItem>
+															<field name="actionID">
+																<String>placeName</String>
 															</field>
 														</toolbarItem>
 														<toolbarItem>
