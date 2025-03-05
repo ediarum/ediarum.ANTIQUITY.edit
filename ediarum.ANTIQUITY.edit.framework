@@ -17887,7 +17887,7 @@ ${ask('Ende: Folia bzw. Seiten der Handschrift')}</String>
 															</entry>
 															<entry>
 																<String>value</String>
-																<String>${ask('Dateiname der Transkription eingeben (z.B. pta0013.pta003.pta-MsVi.xml', generic, '')}</String>
+																<String>${ask('ID der Datei der Handschriftenbeschreibung (z.B. PTAMS00046', generic, '')}</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -20894,6 +20894,60 @@ ANT_app_note_2</String>
 											<Boolean>false</Boolean>
 										</field>
 									</action>
+									<action>
+										<field name="id">
+											<String>ANT_witness[@corresp]</String>
+										</field>
+										<field name="name">
+											<String>Verweis auf Transkription der Handschrift</String>
+										</field>
+										<field name="description">
+											<String>Verweis auf Transkription der Handschrift</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::witness</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>elementLocation</String>
+																<String>ancestor-or-self::witness</String>
+															</entry>
+															<entry>
+																<String>name</String>
+																<String>corresp</String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>${ask('Dateiname der Transkription eingeben (z.B. pta0013.pta003.pta-MsVi.xml', generic, '')}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
 								</action-array>
 							</field>
 							<field name="menubarDescriptor">
@@ -21267,6 +21321,11 @@ ANT_app_note_2</String>
 														<menuItem>
 															<field name="actionID">
 																<String>ANT_witness/name[@key]</String>
+															</field>
+														</menuItem>
+														<menuItem>
+															<field name="actionID">
+																<String>ANT_witness[@corresp]</String>
 															</field>
 														</menuItem>
 														<menuItem>
