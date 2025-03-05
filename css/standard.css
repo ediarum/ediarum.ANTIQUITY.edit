@@ -916,6 +916,20 @@ text hi[rendition="#aq"] {
     -oxy-display-tags: none;
 }
 
+/* Names */
+
+persName,
+orgName,
+placeName,
+bibl,
+rs[type='person'],
+rs[type='org'],
+rs[type='place'],
+rs[type='bibl'],
+rs[type='term'] {
+    color: #465E7A;
+    -oxy-display-tags: none;
+} 
 
 /* Bibelexegese */
 

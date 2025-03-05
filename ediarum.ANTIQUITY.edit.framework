@@ -9483,11 +9483,11 @@ ANT_moveCaret</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>URL</String>
-																<String>${ediarum_project_domain}${ediarum_projects_directory}${ediarum_project_name}${ediarum_index_authors}</String>
+																<String>${ediarum_project_domain}${ediarum_projects_directory}${ediarum_project_name}${ediarum_index_person}</String>
 															</entry>
 															<entry>
 																<String>attribute name</String>
-																<String>key</String>
+																<String>scribe</String>
 															</entry>
 															<entry>
 																<String>attribute value</String>
@@ -9531,7 +9531,7 @@ ANT_moveCaret</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>URL</String>
-																<String>${ediarum_project_domain}${ediarum_projects_directory}${ediarum_project_name}${ediarum_index_authors}</String>
+																<String>${ediarum_project_domain}${ediarum_projects_directory}${ediarum_project_name}${ediarum_index_person}</String>
 															</entry>
 															<entry>
 																<String>attribute name</String>
@@ -9569,46 +9569,6 @@ ANT_moveCaret</String>
 													</field>
 													<field name="operationID">
 														<String>org.bbaw.telota.ediarum.RegisterChangeAttributeOperation</String>
-													</field>
-												</actionMode>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::persName</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>URL</String>
-																<String>${ediarum_project_domain}${ediarum_projects_directory}${ediarum_project_name}${ediarum_index_person}</String>
-															</entry>
-															<entry>
-																<String>element</String>
-																<String>&lt;persName xmlns='http://www.tei-c.org/ns/1.0'  key='$ITEMS'>&lt;/persName></String>
-															</entry>
-															<entry>
-																<String>item rendering</String>
-																<String>$XPATH{/span}</String>
-															</entry>
-															<entry>
-																<String>item separator</String>
-																<String> </String>
-															</entry>
-															<entry>
-																<String>item variable</String>
-																<String>$XPATH{@xml:id}</String>
-															</entry>
-															<entry>
-																<String>namespaces</String>
-																<String>tei:http://www.tei-c.org/ns/1.0</String>
-															</entry>
-															<entry>
-																<String>node</String>
-																<String>//item</String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>org.bbaw.telota.ediarum.RegisterSurroundWithElementOperation</String>
 													</field>
 												</actionMode>
 											</actionMode-array>
@@ -17887,7 +17847,7 @@ ${ask('Ende: Folia bzw. Seiten der Handschrift')}</String>
 															</entry>
 															<entry>
 																<String>value</String>
-																<String>${ask('ID der Datei der Handschriftenbeschreibung (z.B. PTAMS00046', generic, '')}</String>
+																<String>${ask('ID der Datei der Handschriftenbeschreibung (z.B. PTAMS00046)', generic, '')}</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -20934,7 +20894,7 @@ ANT_app_note_2</String>
 															</entry>
 															<entry>
 																<String>value</String>
-																<String>${ask('Dateiname der Transkription eingeben (z.B. pta0013.pta003.pta-MsVi.xml', generic, '')}</String>
+																<String>${ask('Dateiname der Transkription eingeben (z.B. pta0013.pta003.pta-MsVi.xml)', generic, '')}</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -21293,6 +21253,11 @@ ANT_app_note_2</String>
 														<menuItem>
 															<field name="actionID">
 																<String>ANT_@ref</String>
+															</field>
+														</menuItem>
+														<menuItem>
+															<field name="actionID">
+																<String>ANT_author</String>
 															</field>
 														</menuItem>
 													</menuEntry-array>

@@ -401,7 +401,7 @@ listWit[xml|id]:before{
 }
 
 witness:before{
-    content: "Handschriftlicher Zeuge: "oxy_xpath(oxy_concat("string-join(child::abbr/string(), ' ')")) " \A ""xml:id (" oxy_textfield(edit, "xml:id",color, "black",columns, 10) "), Abschrift ("oxy_textfield(edit, "source",color, "black",columns, 10) "), Sigle: ";
+    content: "Handschriftlicher Zeuge: "oxy_xpath(oxy_concat("string-join(child::abbr/string(), ' ')")) " \A ""xml:id (" oxy_textfield(edit, "xml:id",color, "black",columns, 10) "), Abschrift ("oxy_textfield(edit, "source",color, "black",columns, 10) "), Transkriptionsdatei: ("oxy_textfield(edit, "source",color, "black",columns, 10) "), Sigle: ";
     font-style:italic;
     font-size:110%;
 }
@@ -412,7 +412,7 @@ witness name:before{
 }
 
 witness name[key]:after{
-    content: "\A Transkription der Handschrift: " 
+    content: "\A ID der Handschriftenbeschreibung: " 
     oxy_textfield(edit, "key",color, "black",columns, 15);
     font-style:italic;
 }
