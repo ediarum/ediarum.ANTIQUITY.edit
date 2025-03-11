@@ -2,20 +2,31 @@
 
 Version: 0.6.0
 
-© 2020-2024 by Berlin-Brandenburg Academey of Sciences and Humanities
+© 2020-2025 by Berlin-Brandenburg Academey of Sciences and Humanities
 
-https://www.ediarum.org, ediarum@bbaw.de
+Part of ediarum (https://www.ediarum.org, ediarum@bbaw.de)
 
-Developed by [TELOTA](https://www.bbaw.de/telota), a DH working group of the Berlin-Brandenburg Academey of Sciences and Humanities
+Developed by TELOTA (https://www.bbaw.de/telota, telota@bbaw.de), a DH working group of the Berlin-Brandenburg Academey of Sciences and Humanities.
 
-Authors:
+Ediarum Core Team:
 
 * Nadine Arndt
+* Martin Fechner
+* Jan Wierzoch
+
+Developer of ediarum.ANTIQUITY.edit:
+
+* Nadine Arndt
+* Johannes Ioannu
+* Steven Sobkowski
+
+Former Developers/Contributors:
+
+* Ursula Kundert
 * Elke Zinsmeister
 
 Contributors:
 
-* Ursula Kundert
 * Annette von Stockhausen
 
 ## Cite this software
