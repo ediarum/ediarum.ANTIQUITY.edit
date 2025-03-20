@@ -20239,84 +20239,6 @@ ANT_revisionDesc_approved-helper</String>
 											<String>Variante kommentieren 1</String>
 										</field>
 										<field name="description">
-											<String>Teil einer multipleAction: Fügt eine xml:id zu einem rdg-Element hinzu</String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<null/>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::rdg[not(@xml:id)]</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>elementLocation</String>
-																<String>ancestor-or-self::rdg[not(@xml:id)]</String>
-															</entry>
-															<entry>
-																<String>name</String>
-																<String>xml:id</String>
-															</entry>
-															<entry>
-																<String>value</String>
-																<String>v_${id}</String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
-													</field>
-												</actionMode>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::lem[not(@xml:id)]</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>elementLocation</String>
-																<String>ancestor-or-self::lem[not(@xml:id)]</String>
-															</entry>
-															<entry>
-																<String>name</String>
-																<String>xml:id</String>
-															</entry>
-															<entry>
-																<String>value</String>
-																<String>v_${id}</String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
-											<String>ANT_app_witDetail_2</String>
-										</field>
-										<field name="name">
-											<String>Variante kommentieren 2</String>
-										</field>
-										<field name="description">
 											<String>Teil einer multipleAction: Fügt ein witDetail zu einem rdg-Element hinzu</String>
 										</field>
 										<field name="largeIconPath">
@@ -20335,13 +20257,13 @@ ANT_revisionDesc_approved-helper</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::rdg[@xml:id]</String>
+														<String>ancestor-or-self::rdg</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;witDetail xmlns="http://www.tei-c.org/ns/1.0" target="#${xpath_eval(./@xml:id)}"/></String>
+																<String>&lt;witDetail xmlns="http://www.tei-c.org/ns/1.0"/></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -20359,13 +20281,13 @@ ANT_revisionDesc_approved-helper</String>
 												</actionMode>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::lem[@xml:id]</String>
+														<String>ancestor-or-self::lem</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;witDetail xmlns="http://www.tei-c.org/ns/1.0" target="#${xpath_eval(./@xml:id)}"/></String>
+																<String>&lt;witDetail xmlns="http://www.tei-c.org/ns/1.0"/></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -20389,10 +20311,10 @@ ANT_revisionDesc_approved-helper</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>ANT_app_witDetail_3</String>
+											<String>ANT_app_witDetail_2</String>
 										</field>
 										<field name="name">
-											<String>Variante kommentieren 3</String>
+											<String>Variante kommentieren 2</String>
 										</field>
 										<field name="description">
 											<String>Teil einer multipleAction: Fügt ein @wit zu witDetail hinzu</String>
@@ -20506,8 +20428,7 @@ ANT_revisionDesc_approved-helper</String>
 															<entry>
 																<String>actionIDs</String>
 																<String>ANT_app_witDetail_1
-ANT_app_witDetail_2
-ANT_app_witDetail_3</String>
+ANT_app_witDetail_2</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -20523,7 +20444,7 @@ ANT_app_witDetail_3</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>ANT_app_note_all</String>
+											<String>ANT_app_note</String>
 										</field>
 										<field name="name">
 											<String>Variantenapparat kommentieren</String>
@@ -20552,109 +20473,60 @@ ANT_app_witDetail_3</String>
 													<field name="argValues">
 														<serializableOrderedMap>
 															<entry>
-																<String>actionIDs</String>
-																<String>ANT_app_note_1
-ANT_app_note_2</String>
+																<String>URL</String>
+																<String>${currentFileURL}</String>
+															</entry>
+															<entry>
+																<String>element</String>
+																<String>&lt;note xmlns="http://www.tei-c.org/ns/1.0" resp="#$ITEMS"/></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>ancestor-or-self::app[@type="variants"][1]</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as last child</String>
+															</entry>
+															<entry>
+																<String>item rendering</String>
+																<String>$XPATH{.}</String>
+															</entry>
+															<entry>
+																<String>item separator</String>
+																<String> </String>
+															</entry>
+															<entry>
+																<String>item variable</String>
+																<String>$XPATH{@xml:id}</String>
+															</entry>
+															<entry>
+																<String>multiple selection</String>
+																<String>false</String>
+															</entry>
+															<entry>
+																<String>namespaces</String>
+																<String>tei:http://www.tei-c.org/ns/1.0</String>
+															</entry>
+															<entry>
+																<String>node</String>
+																<String>//tei:fileDesc/tei:titleStmt//tei:respStmt/tei:persName</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
 													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
+														<String>org.bbaw.telota.ediarum.RegisterInsertFragmentOperation</String>
 													</field>
 												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
-											<String>ANT_app_note_1</String>
-										</field>
-										<field name="name">
-											<String>Variantenapparat kommentieren 1</String>
-										</field>
-										<field name="description">
-											<String>Teil einer multipleAction: Fügt eine xml:id zu app zu, falls noch nicht vorhanden.</String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<null/>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::app[not(@xml:id) and @type="variants"]</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>elementLocation</String>
-																<String>ancestor-or-self::app</String>
-															</entry>
-															<entry>
-																<String>name</String>
-																<String>xml:id</String>
-															</entry>
-															<entry>
-																<String>value</String>
-																<String>v_${id}</String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
-											<String>ANT_app_note_2</String>
-										</field>
-										<field name="name">
-											<String>Variantenapparat kommentieren 2</String>
-										</field>
-										<field name="description">
-											<String>Teil einer multipleAction:Fügt ein note-Element zu app zu.</String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<null/>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::app[@type="variants"]</String>
+														<String>ancestor-or-self::app[@type="variants"][1][not(note)]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;note xmlns="http://www.tei-c.org/ns/1.0" target="#${xpath_eval(./ancestor-or-self::app/@xml:id)}"/></String>
+																<String>&lt;note xmlns="http://www.tei-c.org/ns/1.0"/></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -20906,6 +20778,88 @@ ANT_app_note_2</String>
 										</field>
 										<field name="enabledInReadOnlyContext">
 											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_revisionDesc[who]_1 - Kopie</String>
+										</field>
+										<field name="name">
+											<String>Bearbeitungshistorie: Wer?</String>
+										</field>
+										<field name="description">
+											<String>Teil einer multipleAction: Wer ist für die Änderung bzw. die Freigabe verantwortlich</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>//revisionDesc[@status="approved"]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>URL</String>
+																<String>${currentFileURL}</String>
+															</entry>
+															<entry>
+																<String>attribute name</String>
+																<String>who</String>
+															</entry>
+															<entry>
+																<String>attribute value</String>
+																<String>$ITEMS</String>
+															</entry>
+															<entry>
+																<String>item rendering</String>
+																<String>$XPATH{.}</String>
+															</entry>
+															<entry>
+																<String>item separator</String>
+																<String> </String>
+															</entry>
+															<entry>
+																<String>item variable</String>
+																<String>$XPATH{@xml:id}</String>
+															</entry>
+															<entry>
+																<String>multiple selection</String>
+																<String>false</String>
+															</entry>
+															<entry>
+																<String>namespaces</String>
+																<String>tei:http://www.tei-c.org/ns/1.0</String>
+															</entry>
+															<entry>
+																<String>node</String>
+																<String>//tei:fileDesc/tei:titleStmt//tei:respStmt/tei:persName</String>
+															</entry>
+															<entry>
+																<String>xpath to element of the attribute</String>
+																<String>//revisionDesc[@status="approved"]</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>org.bbaw.telota.ediarum.RegisterChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>true</Boolean>
 										</field>
 									</action>
 								</action-array>
@@ -22235,12 +22189,12 @@ ANT_app_note_2</String>
 														<toolbarEntry-array>
 															<toolbarItem>
 																<field name="actionID">
-																	<String>ANT_app_note_all</String>
+																	<String>ANT_app_witDetail_all</String>
 																</field>
 															</toolbarItem>
 															<toolbarItem>
 																<field name="actionID">
-																	<String>ANT_app_witDetail_all</String>
+																	<String>ANT_app_note</String>
 																</field>
 															</toolbarItem>
 														</toolbarEntry-array>
