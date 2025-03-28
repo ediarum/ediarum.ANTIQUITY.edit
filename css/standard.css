@@ -1288,6 +1288,10 @@ seg,quote,sic,witStart,witEnd,lacunaStart,lacunaEnd,app,rdg,lem,said,supplied,su
 
 
 /* Bibel- und anderen Zitaten (und Anspielungen) */
+TEI[telota|doctype="edition"] cit{
+    background-color: #CBCF8F;
+}
+
 TEI[telota|doctype="edition"] quote,
 TEI[telota|doctype="edition"] cit ref,
 TEI[telota|doctype="edition"] cit quote,
