@@ -1049,7 +1049,7 @@ div head title{
     display: block;
 }
 
-div[type='transcription']:not([xml|lang]):before{
+div:not([xml|lang]):before{
     content: "Schreibsprache: " oxy_editor(type,button,actionID,ANT_div_xml-lang);;
     color:gray;
     background-color:#abbcff
@@ -1057,19 +1057,19 @@ div[type='transcription']:not([xml|lang]):before{
 
 /* ANT_div/@xml:lang */
 
-div[type='transcription'][xml|lang]:before{
+div[xml|lang]:before{
     content: "Schreibsprache: " attr(xml|lang);
     color:gray;
     font-size: 75%;
 }
 
-div[type='transcription'][xml|lang="syc"]{
+div[xml|lang="syc"]{
 	direction: rtl;
     display: block;
     font-family: "Estrangelo Edessa";
 }
 
-div[type='transcription']{
+div{
     display: block;
     font-family: "brill";
 }
@@ -1087,11 +1087,11 @@ div[type='textpart'][subtype='fragment']:before{
     content: "Fragment " attr(n);
 }
 
-div[type='transcription'] div[type='textpart'][subtype='commented']:before{
+div div[type='textpart'][subtype='commented']:before{
     content: "Kommentar " attr(n);
 }
 
-div[type='transcription'] div[type='textpart'][subtype='commentary']:before{
+div div[type='textpart'][subtype='commentary']:before{
     content: "vergleichbarer Text " attr(n);
 }
 

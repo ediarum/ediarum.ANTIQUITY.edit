@@ -10211,13 +10211,13 @@ ANT_textClass_02</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::div[@type='edition']</String>
+														<String>ancestor-or-self::div[parent::body]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
 															<entry>
 																<String>elementLocation</String>
-																<String>ancestor-or-self::div[@type='edition']</String>
+																<String>ancestor-or-self::div</String>
 															</entry>
 															<entry>
 																<String>name</String>
@@ -10359,7 +10359,7 @@ ANT_textClass_02</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::div[@type='edition']</String>
+														<String>ancestor-or-self::div[parent::body]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -20723,7 +20723,7 @@ ANT_app_witDetail_2</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String></String>
+														<String>oxy:allows-child-element("app") and //TEI[@telota:doctype='edition'] </String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
