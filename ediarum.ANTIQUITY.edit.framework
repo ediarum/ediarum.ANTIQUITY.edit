@@ -20723,7 +20723,7 @@ ANT_app_witDetail_2</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>oxy:allows-child-element("app") and //TEI[@telota:doctype='edition'] </String>
+														<String>oxy:allows-child-element("app") and //TEI[@telota:doctype='edition'] and not(ancestor-or-self::cit)</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
