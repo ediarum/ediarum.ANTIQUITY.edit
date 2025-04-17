@@ -15437,7 +15437,7 @@ ${id}</String>
 											<String>identische Korrektur</String>
 										</field>
 										<field name="description">
-											<String>Erstellt bei Identität der Korrektur durch einen Schreiber mit einer anderen Variante einen Varianteneintrag für die Korrektur und verknpüft die beiden Einträge</String>
+											<String>Erstellt bei Identität der Korrektur durch einen Schreiber mit einer anderen Variante einen Varianteneintrag für die Korrektur und verknüpft die beiden Einträge</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -21659,8 +21659,7 @@ ANT_@cRef-Stellenangabe</String>
 															<entry>
 																<String>actionIDs</String>
 																<String>ANT_quote
-ANT_quote_add_ref
-ANT_@cRef_all</String>
+ANT_quote_add_ref</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -21676,7 +21675,7 @@ ANT_@cRef_all</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_add_app_at_cursor</String>
+											<String>ANT_overlap_add_app_at_cursor</String>
 										</field>
 										<field name="name">
 											<String>Apparat an gewünschter Stelle einfügen</String>
@@ -21726,7 +21725,7 @@ ANT_@cRef_all</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_add_app_choice</String>
+											<String>ANT_overlap_add_app_with_dialog</String>
 										</field>
 										<field name="name">
 											<String>Apparat nach gewünschtem Element einfügen (Dialog)</String>
@@ -21805,13 +21804,13 @@ ANT_@cRef_all</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_add_app_with_choice</String>
+											<String>ANT_overlap_add_app_selection</String>
 										</field>
 										<field name="name">
-											<String>Apparat nach gewünschtem Element fortsetzen</String>
+											<String>Folgeapparat setzen (mit Auswahl)</String>
 										</field>
 										<field name="description">
-											<String>Splittet einen Apparat auf und setzt einen neuen nach dem ausgewählten Element</String>
+											<String>Setzt einen Apparat hinter einem ausgewählten Vorgängerelement fort</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -21835,10 +21834,10 @@ ANT_@cRef_all</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>actionIDs</String>
-																<String>pta_add_splitting_to_app_for_choice
-pta_add_app_choice
-pta_replace_splitting
-pta_remove_next_at_cancel</String>
+																<String>ANT_overlap_add_splitting_to_app
+ANT_overlap_add_app_with_dialog
+ANT_overlap_replace_splitting
+ANT_overlap_remove_next_at_cancel</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -21854,7 +21853,7 @@ pta_remove_next_at_cancel</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_add_elements_to_app</String>
+											<String>ANT_overlap_add_elements_to_app_wip</String>
 										</field>
 										<field name="name">
 											<String>Elemente in neuen Apparat kopieren (ohne Inhalt)</String>
@@ -21924,7 +21923,7 @@ pta_remove_next_at_cancel</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_add_next_to_app</String>
+											<String>ANT_overlap_add_next_to_app</String>
 										</field>
 										<field name="name">
 											<String>Dem splittenden Apparat ein @next hinzufügen</String>
@@ -22004,7 +22003,7 @@ ${xpath_eval(concat('#',./ancestor-or-self::body/descendant::app[@n="splitter"]/
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_add_next_to_restructure_app</String>
+											<String>ANT_restructure_add_next_to_restructure_app</String>
 										</field>
 										<field name="name">
 											<String>Dem umzustellenden Apparat ein @next hinzufügen</String>
@@ -22084,7 +22083,7 @@ ${xpath_eval(concat('#',./ancestor-or-self::body/descendant::app[@n="restructure
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_nomSac_all</String>
+											<String>ANT_nomSac_all_new</String>
 										</field>
 										<field name="name">
 											<String>Nomen Sacrum</String>
@@ -22114,8 +22113,8 @@ ${xpath_eval(concat('#',./ancestor-or-self::body/descendant::app[@n="restructure
 														<serializableOrderedMap>
 															<entry>
 																<String>actionIDs</String>
-																<String>pta_nomSac_abbr
-pta_nomSac_expan</String>
+																<String>ANT_nomSac_abbr_new
+ANT_nomSac_expan_new</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -22131,7 +22130,7 @@ pta_nomSac_expan</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_add_restructure_app_at_cursor</String>
+											<String>ANT_restructure_add_restructure_app_at_cursor</String>
 										</field>
 										<field name="name">
 											<String>Umstellungsapparat an Cursorstelle hinzufügen</String>
@@ -22185,7 +22184,7 @@ pta_nomSac_expan</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_add_splitting_to_app</String>
+											<String>ANT_overlap_add_splitting_to_app</String>
 										</field>
 										<field name="name">
 											<String>Apparat für Aufteilung markieren</String>
@@ -22265,93 +22264,13 @@ splitting</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_add_splitting_to_app_for_choice</String>
+											<String>ANT_overlap_choose_previous_app</String>
 										</field>
 										<field name="name">
-											<String>Apparat für Aufteilung markieren</String>
+											<String>Basisapparat festlegen (mit Cursor)</String>
 										</field>
 										<field name="description">
-											<String>Fügt dem zu splittenden Apparat ein @next-Attribut mit Verweis auf den neuen Apparat hinzu</String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<null/>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::app[not(@next) and not(@xml:id)]</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>attributeNames</String>
-																<String>xml:id
-next</String>
-															</entry>
-															<entry>
-																<String>elementLocations</String>
-																<String>ancestor-or-self::app[not(@next) and not(@xml:id)]</String>
-															</entry>
-															<entry>
-																<String>values</String>
-																<String>${id}
-splitting</String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
-													</field>
-												</actionMode>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::app[not(@next) and exists(@xml:id)]</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>attributeNames</String>
-																<String>next</String>
-															</entry>
-															<entry>
-																<String>elementLocations</String>
-																<String>ancestor-or-self::app[not(@next) and exists(@xml:id)]</String>
-															</entry>
-															<entry>
-																<String>values</String>
-																<String>splitting</String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
-											<String>pta_choose_previous_app</String>
-										</field>
-										<field name="name">
-											<String>Basisapparat festlegen</String>
-										</field>
-										<field name="description">
-											<String>Auswahl des Basisapparats für Folgeapparat</String>
+											<String>Auswahl des Basisapparats für Folgeapparat mit Cursor</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -22429,7 +22348,7 @@ linkapp</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_lem[@copyOf]</String>
+											<String>ANT_lem[@copyOf]_new</String>
 										</field>
 										<field name="name">
 											<String>Identische Variante</String>
@@ -22507,10 +22426,10 @@ linkapp</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_lem[@xml:id]</String>
+											<String>ANT_lem[@xml:id]_new</String>
 										</field>
 										<field name="name">
-											<String>Identifikator</String>
+											<String>Identifikator setzen</String>
 										</field>
 										<field name="description">
 											<String>Fügt einem Lemma oder einer Variante einen Identifikator zu</String>
@@ -22585,10 +22504,10 @@ linkapp</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_mark_text_for_restructure</String>
+											<String>ANT_restructure_mark_text_for_restructure</String>
 										</field>
 										<field name="name">
-											<String>Text für Umstellung markieren</String>
+											<String>Text für Umstellung (groß) markieren</String>
 										</field>
 										<field name="description">
 											<String>Markiert Text, der für die Aufsplittung eines Apparats in den neuen Apparat übernommen werden soll</String>
@@ -22631,10 +22550,10 @@ linkapp</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_mark_text_for_splitting</String>
+											<String>ANT_overlap_mark_text_for_splitting</String>
 										</field>
 										<field name="name">
-											<String>Text zum Aufteilen markieren</String>
+											<String>zu übertragenden Text markieren</String>
 										</field>
 										<field name="description">
 											<String>Markiert Text, der für die Aufsplittung eines Apparats in den neuen Apparat übernommen werden soll</String>
@@ -22677,7 +22596,7 @@ linkapp</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_move_splitter_for_restructure</String>
+											<String>ANT_restructure_move_splitter_for_restructure</String>
 										</field>
 										<field name="name">
 											<String>XSL Markierten Text in umgestellten Apparat übertragen</String>
@@ -22737,7 +22656,7 @@ linkapp</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_move_splitter_xsl</String>
+											<String>ANT_overlap_move_splitter_xsl</String>
 										</field>
 										<field name="name">
 											<String>XSL Markierten Text in neuen Apparat übertragen</String>
@@ -22798,7 +22717,7 @@ linkapp</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_nomSac_abbr</String>
+											<String>ANT_nomSac_abbr_new</String>
 										</field>
 										<field name="name">
 											<String>Abkürzung markieren</String>
@@ -22848,7 +22767,7 @@ linkapp</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_nomSac_expan</String>
+											<String>ANT_nomSac_expan_new</String>
 										</field>
 										<field name="name">
 											<String>Expan setzen</String>
@@ -22930,7 +22849,7 @@ linkapp</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_rdg[@cause=orthographic]_geschachtelt</String>
+											<String>ANT_geschachtelt_rdg[@cause=orthographic]</String>
 										</field>
 										<field name="name">
 											<String>Geschachtelte Variante: orthographische Variante</String>
@@ -23000,7 +22919,7 @@ linkapp</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_rdg_geschachtelt</String>
+											<String>ANT_geschachtelt_rdg</String>
 										</field>
 										<field name="name">
 											<String>Geschachtelte Variante: neue Variante</String>
@@ -23030,7 +22949,7 @@ linkapp</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>actionIDs</String>
-																<String>PTA_rdg_geschachtelt_1
+																<String>ANT_geschachtelt_rdg_1
 ANT_rdg_pers/source/wit
 ANT_@[remove]</String>
 															</entry>
@@ -23048,7 +22967,7 @@ ANT_@[remove]</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_rdg_geschachtelt_1</String>
+											<String>ANT_geschachtelt_rdg_1</String>
 										</field>
 										<field name="name">
 											<String>neue geschachtelte Variante_1</String>
@@ -23094,7 +23013,7 @@ ANT_@[remove]</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_rdg[@hand]</String>
+											<String>ANT_rdg[@hand]</String>
 										</field>
 										<field name="name">
 											<String>Urheber der Variante zuweisen</String>
@@ -23149,7 +23068,7 @@ ANT_@[remove]</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_rdg_identische_Variante</String>
+											<String>ANT_rdg_identische_Variante_new</String>
 										</field>
 										<field name="name">
 											<String>Identische Korrektur</String>
@@ -23181,8 +23100,9 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>actionIDs</String>
-																<String>PTA_lem[@xml:id]
-PTA_lem[@copyOf]</String>
+																<String>ANT_lem[@xml:id]_new
+ANT_lem[@copyOf]_new
+</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -23198,7 +23118,7 @@ PTA_lem[@copyOf]</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_rdg_Luecke_geschachtelt</String>
+											<String>ANT_geschachtelt_rdg_Luecke</String>
 										</field>
 										<field name="name">
 											<String>Geschachtelte Variante: Lücke (in Handschrift)</String>
@@ -23269,7 +23189,7 @@ PTA_lem[@copyOf]</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_rdg[@style]</String>
+											<String>ANT_rdg[@style]</String>
 										</field>
 										<field name="name">
 											<String>Reihenfolge einer Variante festlegen</String>
@@ -23324,7 +23244,7 @@ PTA_lem[@copyOf]</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_rdg[@type=addition]_geschachtelt</String>
+											<String>ANT_geschachtelt_rdg[@type=addition]</String>
 										</field>
 										<field name="name">
 											<String>Geschachtelte Variante: Hinzufügung (nicht übernommen)</String>
@@ -23355,7 +23275,7 @@ PTA_lem[@copyOf]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>actionIDs</String>
-																<String>pta_rdg[@type=addition]_geschachtelt_1
+																<String>ANT_geschachtelt_rdg[@type=addition]_1
 ANT_rdg_pers/source/wit
 ANT_@[remove]</String>
 															</entry>
@@ -23373,7 +23293,7 @@ ANT_@[remove]</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_rdg[@type=addition]_geschachtelt_1</String>
+											<String>ANT_geschachtelt_rdg[@type=addition]_1</String>
 										</field>
 										<field name="name">
 											<String>Geschachtelte Variante: Hinzufügung (nicht übernommen)_1</String>
@@ -23419,7 +23339,7 @@ ANT_@[remove]</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_rdg[@type=conjecture]_geschachtelt</String>
+											<String>ANT_geschachtelt_rdg[@type=conjecture]</String>
 										</field>
 										<field name="name">
 											<String>Geschachtelte Variante: Konjektur (nicht übernommen)</String>
@@ -23450,7 +23370,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>actionIDs</String>
-																<String>ANT_rdg[@type=conjecture]_geschachtelt_1
+																<String>ANT_geschachtelt_rdg[@type=conjecture]_1
 ANT_rdg_pers/source/wit
 ANT_@[remove]</String>
 															</entry>
@@ -23468,7 +23388,7 @@ ANT_@[remove]</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_rdg[@type=conjecture]_geschachtelt_1</String>
+											<String>ANT_geschachtelt_rdg[@type=conjecture]_1</String>
 										</field>
 										<field name="name">
 											<String>Geschachtelte Variante: Konjektur (nicht übernommen)_1</String>
@@ -23514,7 +23434,7 @@ ANT_@[remove]</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_rdg[@type=deletion]_geschachtelt</String>
+											<String>ANT_geschachtelt_rdg[@type=deletion]</String>
 										</field>
 										<field name="name">
 											<String>Geschachtelte Variante: Tilgung (nicht übernommen)</String>
@@ -23545,7 +23465,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>actionIDs</String>
-																<String>pta_rdg[@type=deletion]_geschachtelt_1
+																<String>ANT_geschachtelt_rdg[@type=deletion]_1
 ANT_rdg_pers/source/wit
 ANT_@[remove]
 
@@ -23565,7 +23485,7 @@ ANT_@[remove]
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_rdg[@type=deletion]_geschachtelt_1</String>
+											<String>ANT_geschachtelt_rdg[@type=deletion]_1</String>
 										</field>
 										<field name="name">
 											<String>Geschachtelte Variante: Tilgung (nicht übernommen)_1</String>
@@ -23611,7 +23531,7 @@ ANT_@[remove]
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_rdg[@type=lacunam_indicavit]_geschachtelt</String>
+											<String>ANT_geschachtelt_rdg[@type=lacunam_indicavit]</String>
 										</field>
 										<field name="name">
 											<String>Geschachtelte Variante: Lücke vermutet (nicht übernommen)</String>
@@ -23643,7 +23563,7 @@ ANT_@[remove]
 														<serializableOrderedMap>
 															<entry>
 																<String>actionIDs</String>
-																<String>pta_rdg[@type=lacunam_indicavit]_geschachtelt_1
+																<String>ANT_geschachtelt_rdg[@type=lacunam_indicavit]_1
 ANT_rdg_pers/source/wit</String>
 															</entry>
 														</serializableOrderedMap>
@@ -23660,7 +23580,7 @@ ANT_rdg_pers/source/wit</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_rdg[@type=lacunam_indicavit]_geschachtelt_1</String>
+											<String>ANT_geschachtelt_rdg[@type=lacunam_indicavit]_1</String>
 										</field>
 										<field name="name">
 											<String>Geschachtelte Variante: Lücke vermutet (nicht übernommen)_1</String>
@@ -23706,7 +23626,7 @@ ANT_rdg_pers/source/wit</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_rdg[@type=omission]_geschachtelt</String>
+											<String>ANT_geschachtelt_rdg[@type=omission]</String>
 										</field>
 										<field name="name">
 											<String>Geschachtelte Variante: Auslassung (in Handschrift)</String>
@@ -23737,7 +23657,7 @@ ANT_rdg_pers/source/wit</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>actionIDs</String>
-																<String>pta_rdg[@type=omission]_geschachtelt_1
+																<String>ANT_geschachtelt_rdg[@type=omission]_1
 ANT_moveCaret
 ANT_@[remove]</String>
 															</entry>
@@ -23755,7 +23675,7 @@ ANT_@[remove]</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_rdg[@type=omission]_geschachtelt_1</String>
+											<String>ANT_geschachtelt_rdg[@type=omission]_1</String>
 										</field>
 										<field name="name">
 											<String>Geschachtelte Variante: Auslassung (in Handschrift)_1</String>
@@ -23826,7 +23746,7 @@ ANT_@[remove]</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_rdg[@type=proposition]_geschachtelt</String>
+											<String>ANT_geschachtelt_rdg[@type=proposition]</String>
 										</field>
 										<field name="name">
 											<String>Geschachtelte Variante: Konjektur (Vorschlag)</String>
@@ -23857,7 +23777,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>actionIDs</String>
-																<String>pta_rdg[@type=proposition]_geschachtelt_1
+																<String>ANT_geschachtelt_rdg[@type=proposition]_1
 ANT_rdg_pers/source/wit
 ANT_@[remove]
 ANT_@[remove]
@@ -23877,7 +23797,7 @@ ANT_@[remove]
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_rdg[@type=proposition]_geschachtelt_1</String>
+											<String>ANT_geschachtelt_rdg[@type=proposition]_1</String>
 										</field>
 										<field name="name">
 											<String>Geschachtelte Variante: Konjektur (Vorschlag)_1</String>
@@ -23923,7 +23843,7 @@ ANT_@[remove]
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_rdg[@type=transposition]_geschachtelt</String>
+											<String>ANT_geschachtelt_rdg[@type=transposition]</String>
 										</field>
 										<field name="name">
 											<String>Geschachtelte Variante: Umstellung (klein)</String>
@@ -23994,7 +23914,7 @@ ANT_@[remove]
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_rdg[@varSeq]</String>
+											<String>ANT_rdg[@varSeq]_new</String>
 										</field>
 										<field name="name">
 											<String>Reihenfolge einer Variante festlegen</String>
@@ -24049,7 +23969,7 @@ ANT_@[remove]
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_rdg[@wit @type=addition]_geschachtelt</String>
+											<String>ANT_geschachtelt_rdg[@wit @type=addition]</String>
 										</field>
 										<field name="name">
 											<String>Geschachtelte Variante: Hinzufügung (in Handschrift)</String>
@@ -24080,7 +24000,7 @@ ANT_@[remove]
 														<serializableOrderedMap>
 															<entry>
 																<String>actionIDs</String>
-																<String>pta_rdg[@wit @type=addition]_geschachtelt_1
+																<String>ANT_geschachtelt_rdg[@wit @type=addition]_1
 ANT_moveCaret
 ANT_@[remove]</String>
 															</entry>
@@ -24098,7 +24018,7 @@ ANT_@[remove]</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_rdg[@wit @type=addition]_geschachtelt_1</String>
+											<String>ANT_geschachtelt_rdg[@wit @type=addition]_1</String>
 										</field>
 										<field name="name">
 											<String>Geschachtelte Variante: Hinzufügung (in Handschrift)_1</String>
@@ -24168,7 +24088,7 @@ ANT_@[remove]</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_rdg[@wit @type=deletion]_geschachtelt</String>
+											<String>ANT_geschachtelt_rdg[@wit @type=deletion]</String>
 										</field>
 										<field name="name">
 											<String>Geschachtelte Variante: Löschung (in Handschrift)</String>
@@ -24239,13 +24159,13 @@ ANT_@[remove]</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_remove_next_at_cancel</String>
+											<String>ANT_overlap_remove_next_at_cancel</String>
 										</field>
 										<field name="name">
 											<String>Entfernt @next=splitting</String>
 										</field>
 										<field name="description">
-											<String>Entfernt alle @next='splitting' von apps</String>
+											<String>Entfernt alle @next='splitting' von apps. Teil einer Multiple Action: ANT_overlap_add_app_selection</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -24289,7 +24209,7 @@ ANT_@[remove]</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_remove_note_restructure</String>
+											<String>ANT_restructure_remove_note_restructure</String>
 										</field>
 										<field name="name">
 											<String>Entfernt übrig gebliebene note[@type="restructure"]</String>
@@ -24335,14 +24255,14 @@ ANT_@[remove]</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_replace_splitting</String>
+											<String>ANT_overlap_replace_splitting</String>
 										</field>
 										<field name="name">
-											<String>pta_replace_splitting</String>
+											<String>Splitting ersetzen</String>
 										</field>
 										<field name="description">
 											<String>Ersetzt den "splitting"-Wert im @next Attribut durch die korrekte id des
-    Folgeapparates</String>
+Folgeapparates. Teil einer MultipleAction: ANT_overlap_split_app_with_text, ANT_overlap_add_app_selection ,ANT_overlap_split_app_wip</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -24390,10 +24310,10 @@ ANT_@[remove]</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_set_ref_app</String>
+											<String>ANT_overlap_set_ref_app</String>
 										</field>
 										<field name="name">
-											<String>Folgeapparat setzen und verknüpfen</String>
+											<String>Folgeapparat setzen (mit Cursor)</String>
 										</field>
 										<field name="description">
 											<String>Setzt den Folgeapparat für den zuvor gelegten Basisapparat inkl.
@@ -24421,8 +24341,8 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>actionIDs</String>
-																<String>pta_set_ref_app_1
-pta_set_ref_app_2</String>
+																<String>ANT_overlap_set_ref_app_1
+ANT_overlap_set_ref_app_2</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -24438,7 +24358,7 @@ pta_set_ref_app_2</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_set_ref_app_1</String>
+											<String>ANT_overlap_set_ref_app_1</String>
 										</field>
 										<field name="name">
 											<String>Teil einer Multiple Action</String>
@@ -24505,7 +24425,7 @@ ${xpath_eval(
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_set_ref_app_2</String>
+											<String>ANT_overlap_set_ref_app_2</String>
 										</field>
 										<field name="name">
 											<String>Teil einer Multiple Action</String>
@@ -24555,7 +24475,7 @@ ${xpath_eval(
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_split_app</String>
+											<String>ANT_overlap_split_app_wip</String>
 										</field>
 										<field name="name">
 											<String>markierten Apparat aufteilen</String>
@@ -24586,8 +24506,8 @@ ${xpath_eval(
 														<serializableOrderedMap>
 															<entry>
 																<String>actionIDs</String>
-																<String>pta_add_elements_to_app
-pta_replace_splitting
+																<String>ANT_overlap_add_elements_to_app_wip
+ANT_overlap_replace_splitting
 </String>
 															</entry>
 														</serializableOrderedMap>
@@ -24604,10 +24524,10 @@ pta_replace_splitting
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_split_app_with_text</String>
+											<String>ANT_overlap_split_app_with_text</String>
 										</field>
 										<field name="name">
-											<String>Apparat mit markiertem Text aufteilen</String>
+											<String>Apparat teilen</String>
 										</field>
 										<field name="description">
 											<String>Teilt einen Apparat, der markierten Text enthält, auf und fügt einen neuen Apparat
@@ -24635,9 +24555,9 @@ pta_replace_splitting
 														<serializableOrderedMap>
 															<entry>
 																<String>actionIDs</String>
-																<String>pta_add_app_at_cursor
-pta_add_next_to_app
-pta_move_splitter_xsl</String>
+																<String>ANT_overlap_add_app_at_cursor
+ANT_overlap_add_next_to_app
+ANT_overlap_move_splitter_xsl</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -24653,10 +24573,10 @@ pta_move_splitter_xsl</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_split_app_with_text_for_restructure</String>
+											<String>ANT_restructure_split_app_with_text_for_restructure</String>
 										</field>
 										<field name="name">
-											<String>Umstellung längerer Textpassage</String>
+											<String>Umstellung (groß)</String>
 										</field>
 										<field name="description">
 											<String>Stellt die markierte Textpassage um in einen neuen Apparat</String>
@@ -24683,10 +24603,10 @@ pta_move_splitter_xsl</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>actionIDs</String>
-																<String>pta_add_restructure_app_at_cursor
-pta_add_next_to_restructure_app
-pta_move_splitter_for_restructure
-pta_remove_note_restructure</String>
+																<String>ANT_restructure_add_restructure_app_at_cursor
+ANT_restructure_add_next_to_restructure_app
+ANT_restructure_move_splitter_for_restructure
+ANT_restructure_remove_note_restructure</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -24702,7 +24622,7 @@ pta_remove_note_restructure</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>pta_surround_app_with_app</String>
+											<String>ANT_surround_app_with_app</String>
 										</field>
 										<field name="name">
 											<String>Apparat mit weiterem Apparat umschließen</String>
@@ -24754,6 +24674,571 @@ pta_remove_note_restructure</String>
 													</field>
 													<field name="operationID">
 														<String>ro.sync.ecss.extensions.commons.operations.XSLTOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_rdg[@type=illegible]_new</String>
+										</field>
+										<field name="name">
+											<String>Nicht lesbarer Text</String>
+										</field>
+										<field name="description">
+											<String>Fügt nicht lesbaren Text als Variante in Apparateintrag ein</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::rdg and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>URL</String>
+																<String>${currentFileURL}</String>
+															</entry>
+															<entry>
+																<String>element</String>
+																<String>&lt;rdg xmlns="http://www.tei-c.org/ns/1.0" wit="$ITEMS" type="illegible"/></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>ancestor-or-self::rdg</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>After</String>
+															</entry>
+															<entry>
+																<String>item rendering</String>
+																<String>$XPATH{/abbr}</String>
+															</entry>
+															<entry>
+																<String>item separator</String>
+																<String> </String>
+															</entry>
+															<entry>
+																<String>item variable</String>
+																<String>#$XPATH{@xml:id}</String>
+															</entry>
+															<entry>
+																<String>namespaces</String>
+																<String>tei:http://www.tei-c.org/ns/1.0</String>
+															</entry>
+															<entry>
+																<String>node</String>
+																<String>//tei:witness</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>org.bbaw.telota.ediarum.RegisterInsertFragmentOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>URL</String>
+																<String>${currentFileURL}</String>
+															</entry>
+															<entry>
+																<String>element</String>
+																<String>&lt;rdg xmlns="http://www.tei-c.org/ns/1.0" wit="$ITEMS" type="illegible"/></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>ancestor-or-self::lem</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>After</String>
+															</entry>
+															<entry>
+																<String>item rendering</String>
+																<String>$XPATH{/abbr}</String>
+															</entry>
+															<entry>
+																<String>item separator</String>
+																<String> </String>
+															</entry>
+															<entry>
+																<String>item variable</String>
+																<String>#$XPATH{@xml:id}</String>
+															</entry>
+															<entry>
+																<String>namespaces</String>
+																<String>tei:http://www.tei-c.org/ns/1.0</String>
+															</entry>
+															<entry>
+																<String>node</String>
+																<String>//tei:witness</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>org.bbaw.telota.ediarum.RegisterInsertFragmentOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>oxy:allows-child-element("app") and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>URL</String>
+																<String>${currentFileURL}</String>
+															</entry>
+															<entry>
+																<String>element</String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem/>&lt;rdg wit="$ITEMS" type="illegible"/>&lt;/app></String>
+															</entry>
+															<entry>
+																<String>item rendering</String>
+																<String>$XPATH{/abbr}</String>
+															</entry>
+															<entry>
+																<String>item separator</String>
+																<String> </String>
+															</entry>
+															<entry>
+																<String>item variable</String>
+																<String>#$XPATH{@xml:id}</String>
+															</entry>
+															<entry>
+																<String>namespaces</String>
+																<String>tei:http://www.tei-c.org/ns/1.0</String>
+															</entry>
+															<entry>
+																<String>node</String>
+																<String>//tei:witness</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>org.bbaw.telota.ediarum.RegisterSurroundWithElementOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_geschachtelt_rdg[@type=illegible]</String>
+										</field>
+										<field name="name">
+											<String>Geschachtelte Variante: Nicht lesbarer Text (in Handschrift)</String>
+										</field>
+										<field name="description">
+											<String>Fügt nicht lesbaren Text in Handschrift als geschachtelte Variante in
+    Apparateintrag ein</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>oxy:allows-child-element("app") and ancestor-or-self::rdg or ancestor-or-self::lem and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>URL</String>
+																<String>${currentFileURL}</String>
+															</entry>
+															<entry>
+																<String>element</String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem/>&lt;rdg wit="$ITEMS" type="illegible"/>&lt;/app></String>
+															</entry>
+															<entry>
+																<String>item rendering</String>
+																<String>$XPATH{/abbr}</String>
+															</entry>
+															<entry>
+																<String>item separator</String>
+																<String> </String>
+															</entry>
+															<entry>
+																<String>item variable</String>
+																<String>#$XPATH{@xml:id}</String>
+															</entry>
+															<entry>
+																<String>namespaces</String>
+																<String>tei:http://www.tei-c.org/ns/1.0</String>
+															</entry>
+															<entry>
+																<String>node</String>
+																<String>//tei:witness</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>org.bbaw.telota.ediarum.RegisterSurroundWithElementOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_lem_rdg[@xml:id]_wip</String>
+										</field>
+										<field name="name">
+											<String>Identifikator hinzufügen</String>
+										</field>
+										<field name="description">
+											<String>Fügt einem Lemma oder einer Variante einen Identifikator zu</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>self::lem and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>attributeNames</String>
+																<String>xml:id
+synch</String>
+															</entry>
+															<entry>
+																<String>elementLocations</String>
+																<String>self::lem</String>
+															</entry>
+															<entry>
+																<String>values</String>
+																<String>${id}
+linkvar</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>self::rdg and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>attributeNames</String>
+																<String>xml:id
+synch</String>
+															</entry>
+															<entry>
+																<String>elementLocations</String>
+																<String>self::rdg</String>
+															</entry>
+															<entry>
+																<String>values</String>
+																<String>${id}
+linkvar</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_lem_rdg[@copyOf]_wip</String>
+										</field>
+										<field name="name">
+											<String>Identische Variante</String>
+										</field>
+										<field name="description">
+											<String>Fügt eine Korrektur, die identisch ist mit einer anderen Variante, als leeren
+    Varianteneintrag mit Verweis auf identische Variante ein.</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>self::lem or self::rdg and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>actionIDs</String>
+																<String>ANT_lem_rdg[@copyOf] -1_wip
+ANT_lem_rdg[@copyOf] -2_wip</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_lem_rdg[@copyOf] -1_wip</String>
+										</field>
+										<field name="name">
+											<String>Teil einer Multiple Action</String>
+										</field>
+										<field name="description">
+											<String>Fügt eine Korrektur, die identisch ist mit einer anderen Variante, als leeren
+    Varianteneintrag mit Verweis auf identische Variante ein.</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>self::lem/ancestor::body/descendant::lem[@synch='linkvar'] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String> &lt;rdg xmlns="http://www.tei-c.org/ns/1.0" varSeq="${ask('Position der Variante in Reihenfolge der Korrektur',combobox,('2':'erste Korrektur';'3':'zweite Korrektur';'4':'dritte Korrektur';'5':'vierte Korrektur';),' ')}" hand="${ask('Urheber der Variante/Korrektur',combobox,('m1':'Schreiber';'m2':'Korrektor 1';'m3':'Korrektor 2';'m4':'Korrektor 3';'m5':'Korrektor 4';'mr':'manus recentior';'unknown':'unklar';),' ')}" style="${ask('Ort der Korrektur',combobox,('supralinear':'über der Zeile';'marginal':'am Rand';'inline':'innerhalb der Zeile';),' ')}" copyOf="${xpath_eval(concat('#', normalize-space(./ancestor-or-self::body/descendant::lem[@synch='linkvar']/@xml:id)))}"/></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>parent::app</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as last child</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>self::lem/ancestor::body/descendant::rdg[@synch='linkvar'] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String> &lt;rdg xmlns="http://www.tei-c.org/ns/1.0" varSeq="${ask('Position der Variante in Reihenfolge der Korrektur',combobox,('2':'erste Korrektur';'3':'zweite Korrektur';'4':'dritte Korrektur';'5':'vierte Korrektur';),' ')}" hand="${ask('Urheber der Variante/Korrektur',combobox,('m1':'Schreiber';'m2':'Korrektor 1';'m3':'Korrektor 2';'m4':'Korrektor 3';'m5':'Korrektor 4';'mr':'manus recentior';'unknown':'unklar';),' ')}" style="${ask('Ort der Korrektur',combobox,('supralinear':'über der Zeile';'marginal':'am Rand';'inline':'innerhalb der Zeile';),' ')}" copyOf="${xpath_eval(concat('#', normalize-space(./ancestor-or-self::body/descendant::rdg[@synch='linkvar']/@xml:id)))}"/></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>parent::app</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as last child</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>self::rdg[not(text())]/ancestor::body/descendant::rdg[@synch='linkvar'] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>attributeNames</String>
+																<String>copyOf</String>
+															</entry>
+															<entry>
+																<String>elementLocations</String>
+																<String>self::rdg</String>
+															</entry>
+															<entry>
+																<String>values</String>
+																<String>${xpath_eval(concat('#', normalize-space(./ancestor-or-self::body/descendant::rdg[@synch='linkvar']/@xml:id)))}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>self::rdg[not(text())]/ancestor::body/descendant::lem[@synch='linkvar'] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>attributeNames</String>
+																<String>copyOf</String>
+															</entry>
+															<entry>
+																<String>elementLocations</String>
+																<String>self::rdg</String>
+															</entry>
+															<entry>
+																<String>values</String>
+																<String>${xpath_eval(concat('#', normalize-space(./ancestor-or-self::body/descendant::lem[@synch='linkvar']/@xml:id)))}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_lem_rdg[@copyOf] -2_wip</String>
+										</field>
+										<field name="name">
+											<String>Teil einer Multiple Action</String>
+										</field>
+										<field name="description">
+											<String>Fügt eine Korrektur, die identisch ist mit einer anderen Variante, als leeren
+    Varianteneintrag mit Verweis auf identische Variante ein.</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>//rdg[@synch='linkvar']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>attributeNames</String>
+																<String>synch</String>
+															</entry>
+															<entry>
+																<String>elementLocations</String>
+																<String>//rdg[@synch='linkvar']</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>//lem[@synch='linkvar']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>attributeNames</String>
+																<String>synch</String>
+															</entry>
+															<entry>
+																<String>elementLocations</String>
+																<String>//lem[@synch='linkvar']</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
 													</field>
 												</actionMode>
 											</actionMode-array>
@@ -25216,6 +25701,34 @@ pta_remove_note_restructure</String>
 													<null/>
 												</field>
 											</menu>
+											<menu>
+												<field name="label">
+													<String>größere Korrektur durch Schreiber</String>
+												</field>
+												<field name="accessKey">
+													<String></String>
+												</field>
+												<field name="iconPath">
+													<String></String>
+												</field>
+												<field name="menuEntriesDescriptorList">
+													<menuEntry-array>
+														<menuItem>
+															<field name="actionID">
+																<String>ANT_rdg[@hand]</String>
+															</field>
+														</menuItem>
+														<menuItem>
+															<field name="actionID">
+																<String>ANT_rdg[@varSeq]_new</String>
+															</field>
+														</menuItem>
+													</menuEntry-array>
+												</field>
+												<field name="context">
+													<null/>
+												</field>
+											</menu>
 											<menuSeparator/>
 											<menuItem>
 												<field name="actionID">
@@ -25541,6 +26054,11 @@ pta_remove_note_restructure</String>
 														<toolbarItem>
 															<field name="actionID">
 																<String>ANT_nomSac_all</String>
+															</field>
+														</toolbarItem>
+														<toolbarItem>
+															<field name="actionID">
+																<String>ANT_nomSac_all_new</String>
 															</field>
 														</toolbarItem>
 													</toolbarEntry-array>
@@ -25957,6 +26475,11 @@ pta_remove_note_restructure</String>
 															</toolbarItem>
 															<toolbarItem>
 																<field name="actionID">
+																	<String>ANT_lem[@copyOf]_new</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
 																	<String>ANT_rdg[@wit @type=addition]</String>
 																</field>
 															</toolbarItem>
@@ -25988,6 +26511,16 @@ pta_remove_note_restructure</String>
 															<toolbarItem>
 																<field name="actionID">
 																	<String>ANT_rdg[@type=transposition]</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_restructure_mark_text_for_restructure</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_restructure_split_app_with_text_for_restructure</String>
 																</field>
 															</toolbarItem>
 															<toolbarSeparator/>
@@ -26030,6 +26563,138 @@ pta_remove_note_restructure</String>
 															<toolbarItem>
 																<field name="actionID">
 																	<String>ANT_rdg[resp]</String>
+																</field>
+															</toolbarItem>
+														</toolbarEntry-array>
+													</field>
+												</toolbar>
+												<toolbar>
+													<field name="id">
+														<String>Variante in Variante</String>
+													</field>
+													<field name="type">
+														<Integer>3</Integer>
+													</field>
+													<field name="largeIconPath">
+														<String></String>
+													</field>
+													<field name="smallIconPath">
+														<String></String>
+													</field>
+													<field name="toolbarEntriesDescriptorList">
+														<toolbarEntry-array>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_geschachtelt_rdg</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_geschachtelt_rdg[@cause=orthographic]</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_geschachtelt_rdg[@wit @type=addition]</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_geschachtelt_rdg[@type=omission]</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_geschachtelt_rdg[@wit @type=deletion]</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_geschachtelt_rdg[@type=illegible]</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_geschachtelt_rdg_Luecke</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_geschachtelt_rdg[@type=transposition]</String>
+																</field>
+															</toolbarItem>
+															<toolbarSeparator/>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_geschachtelt_rdg[@type=conjecture]</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_geschachtelt_rdg[@type=proposition]</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_geschachtelt_rdg[@type=deletion]</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_geschachtelt_rdg[@type=addition]</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_geschachtelt_rdg[@type=lacunam_indicavit]</String>
+																</field>
+															</toolbarItem>
+														</toolbarEntry-array>
+													</field>
+												</toolbar>
+												<toolbar>
+													<field name="id">
+														<String>Überlappungen</String>
+													</field>
+													<field name="type">
+														<Integer>3</Integer>
+													</field>
+													<field name="largeIconPath">
+														<String></String>
+													</field>
+													<field name="smallIconPath">
+														<String></String>
+													</field>
+													<field name="toolbarEntriesDescriptorList">
+														<toolbarEntry-array>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_surround_app_with_app</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_overlap_mark_text_for_splitting</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_overlap_split_app_with_text</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_overlap_choose_previous_app</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_overlap_set_ref_app</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_overlap_add_app_selection</String>
 																</field>
 															</toolbarItem>
 														</toolbarEntry-array>
@@ -26124,6 +26789,16 @@ pta_remove_note_restructure</String>
 															<toolbarItem>
 																<field name="actionID">
 																	<String>ANT_quote_all</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_quote_all</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_@cRef_all</String>
 																</field>
 															</toolbarItem>
 															<toolbarSeparator/>
