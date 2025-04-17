@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xmlns:telota="http://www.telota.de"
+   telota:doctype="bible_register" xml:id="bible_register">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title>Bibel - Buchabfrage</title>
+         </titleStmt>
+         <publicationStmt>
+            <p/>
+         </publicationStmt>
+         <sourceDesc>
+            <p>Information about the source</p>
+         </sourceDesc>
+      </fileDesc>
+   </teiHeader>
+   <text>
+      <body>
+         <list type="bible">
+            <item source="ot"><label>Altes Testament</label></item>
+            <item source="Gn"><label>Genesis</label></item>
+            <item source="Ex"><label>Exodus</label></item>
+            <item source="Lv"><label>Levitikus</label></item>
+            <item source="Num"><label>Numeri</label></item>
+            <item source="Dt">Deuteronomium</item>
+            <item source="Jos"><label>Josua</label></item>
+            <item source="Judg"><label>Richter</label></item>
+            <item source="Rt"><label>Rut</label></item>
+            <item source="1Sa"><label>1. Königtümer</label></item>
+            <item source="2Sa"><label>2. Königtümer</label></item>
+            <item source="1Ko"><label>3. Königtümer</label></item>
+            <item source="2Ko"><label>4. Königtümer</label></item>
+            <item source="1Chr"><label>1. Chronik</label></item>
+            <item source="2Chr"><label>2. Chronik</label></item>
+            <item source="3Esr"><label>3. Esra</label></item>
+            <item source="Esr"><label>Esra</label></item>
+            <item source="Est"><label>Ester</label></item>
+            <item source="Jdt"><label>Judit</label></item>
+            <item source="Tob"><label>Tobit</label></item>
+            <item source="1Mak"><label>1. Makkabäer</label></item>
+            <item source="2Mak"><label>2. Makkabäer</label></item>
+            <item source="3Mak"><label>3. Makkabäer</label></item>
+            <item source="4Mak"><label>4. Makkabäer</label></item>
+            <item source="Ps"><label>Psalmen</label></item>
+            <item source="Oden"><label>Oden</label></item>
+            <item source="Prov"><label>Sprichwörter</label></item>
+            <item source="Eccl"><label>Kohelet</label></item>
+            <item source="Song"><label>Hohelied Salomos</label></item>
+            <item source="Job"><label>Job</label></item>
+            <item source="Wis"><label>Weisheit</label></item>
+            <item source="Sir"><label>Jesus Sirach</label></item>
+            <item source="PsSal"><label>Psalmen Salomos</label></item>
+            <item source="Hos"><label>Hosea</label></item>
+            <item source="Am"><label>Amos</label></item>
+            <item source="Mi"><label>Micha</label></item>
+            <item source="Joel"><label>Joel</label></item>
+            <item source="Ob"><label>Obadja</label></item>
+            <item source="Jon"><label>Jona</label></item>
+            <item source="Nah"><label>Nahum</label></item>
+            <item source="Hab"><label>Habakkuk</label></item>
+            <item source="Zeph"><label>Zefanja</label></item>
+            <item source="Hag"><label>Haggai</label></item>
+            <item source="Sach"><label>Sacharja</label></item>
+            <item source="Mal"><label>Maleachi</label></item>
+            <item source="Is"><label>Jesaja</label></item>
+            <item source="Jr"><label>Jeremia</label></item>
+            <item source="Bar"><label>Baruch</label></item>
+            <item source="Lam"><label>Klagelieder</label></item>
+            <item source="EpistJer"><label>Brief des Jeremia</label></item>
+            <item source="Hes"><label>Ezechiel</label></item>
+            <item source="Sus"><label>Susanna</label></item>
+            <item source="Dn"><label>Daniel</label></item>
+            <item source="Bel"><label>Bel und Drache</label></item>
+            <item source="nt"><label>Neues Testament</label></item>
+            <item source="Mt"><label>Matthäus</label></item>
+            <item source="Mk"><label>Markus</label></item>
+            <item source="Lk"><label>Lukas</label></item>
+            <item source="Jn"><label>Johannes</label></item>
+            <item source="Act"><label>Apostelgeschichte</label></item>
+            <item source="Rom"><label>Römer</label></item>
+            <item source="1Cor"><label>1. Korinther</label></item>
+            <item source="2Cor"><label>2. Korinther</label></item>
+            <item source="Gal"><label>Galater</label></item>
+            <item source="Eph"><label>Epheser</label></item>
+            <item source="Phil"><label>Philipper</label></item>
+            <item source="Col"><label>Kolosser</label></item>
+            <item source="1Th"><label>1. Thessalonicher</label></item>
+            <item source="2Th"><label>2. Thessalonicher</label></item>
+            <item source="1Tim"><label>1. Timotheus</label></item>
+            <item source="2Tim"><label>2. Timotheus</label></item>
+            <item source="Tt"><label>Titus</label></item>
+            <item source="Phm"><label>Philemon</label></item>
+            <item source="Heb"><label>Hebräer</label></item>
+            <item source="Jak"><label>Jakobus</label></item>
+            <item source="1P"><label>1. Petrus</label></item>
+            <item source="2P"><label>2. Petrus</label></item>
+            <item source="1Jn"><label>1. Johannes</label></item>
+            <item source="2Jn"><label>2. Johannes</label></item>
+            <item source="3Jn"><label>3. Johannes</label></item>
+            <item source="Jud"><label>Judas</label></item>
+            <item source="Rev"><label>Offenbarung</label></item>
+         </list>
+      </body>
+   </text>
+</TEI>
