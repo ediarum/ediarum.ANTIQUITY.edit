@@ -3079,6 +3079,22 @@ self::*:table][1][self::*:row][namespace-uri()='http://www.tei-c.org/ns/1.0']</S
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
+														<String></String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>unwrapElementLocation</String>
+																<String></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.UnwrapTagsOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
 														<String>ancestor-or-self::del</String>
 													</field>
 													<field name="argValues">
@@ -16172,7 +16188,7 @@ ANT_@[remove]
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Lücken-Vermutung',combobox,('resp':'Konjektorin';'source':'Edition'),'resp')}" type="lacunam_indicavit"/></String>
+																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Lücken-Vermutung',combobox,('resp':'Konjektorin';'source':'Edition'),'resp')}" type="lacunam_indicavit">${caret}&lt;/rdg></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -16196,7 +16212,7 @@ ANT_@[remove]
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Lücken-Vermutung',combobox,('resp':'Konjektorin';'source':'Edition'),'resp')}" type="lacunam_indicavit"/></String>
+																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Lücken-Vermutung',combobox,('resp':'Konjektorin';'source':'Edition'),'resp')}" type="lacunam_indicavit">${caret}&lt;/rdg></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -16220,7 +16236,7 @@ ANT_@[remove]
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem>&lt;/lem> &lt;rdg n="${ask('Urheber:in der nicht übernommenen Lücken-Vermutung',combobox,('resp':'Konjektor:in';'source':'Edition'),'resp')}" type="lacunam_indicavit"/>${caret}&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem>&lt;/lem> &lt;rdg n="${ask('Urheber:in der nicht übernommenen Lücken-Vermutung',combobox,('resp':'Konjektor:in';'source':'Edition'),'resp')}" type="lacunam_indicavit">${caret}&lt;/rdg>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -16410,9 +16426,7 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_rdg[@type=lacunam_indicavit]_1
 ANT_rdg_pers/source/wit
-
-
-</String>
+ANT_@[remove]</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -21754,10 +21768,14 @@ ANT_quote_add_ref</String>
 													<field name="argValues">
 														<serializableOrderedMap>
 															<entry>
+																<String>caretPosition</String>
+																<String>Preserve</String>
+															</entry>
+															<entry>
 																<String>script</String>
-																<String>&lt;stylesheet xmlns="http://www.w3.org/1999/XSL/Transform" xpath-default-namespace="http://www.tei-c.org/ns/1.0" exclude-result-prefixes="saxon tei xs" version="3.0">
+																<String>&lt;stylesheet xmlns="http://www.w3.org/1999/XSL/Transform" xpath-default-namespace="http://www.tei-c.org/ns/1.0" xmlns:tei="http://www.tei-c.org/ns/1.0" xmlns:saxon="http://saxon.sf.net/" xmlns:xs="http://www.w3.org/2001/XMLSchema" exclude-result-prefixes="saxon tei xs" version="3.0">
     
-    &lt;variable name="ancestor">${ask('ancestor',combobox, (${xpath_eval( for $ancestor in ./ancestor::TEI/descendant::app[@next='splitting']/ancestor-or-self::*[not(./name()='TEI') and not(./name()='text') and not(./name()='body')]  return "'" || count($ancestor/ancestor::*) || "':'" || concat($ancestor/name(), ' - ', substring(normalize-space($ancestor),1,10)) || "';")}), '')}&lt;/variable>
+    &lt;variable name="ancestor">${ask('Übergeordnetes Element auswählen:',combobox, (${xpath_eval( for $ancestor in ./ancestor::TEI/descendant::app[@next='splitting']/ancestor-or-self::*[not(./name()='TEI') and not(./name()='text') and not(./name()='body')]  return "'" || count($ancestor/ancestor::*) || "':'" || concat($ancestor/name(), ' - ', substring(normalize-space($ancestor),1,10)) || "';")}), '')}&lt;/variable>
   
     &lt;template match="node() | @*">
         &lt;copy>
@@ -21947,7 +21965,7 @@ ANT_overlap_remove_next_at_cancel</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>./ancestor::body/descendant::app[descendant::note[@type="splitter"] and not(@xml:id) and not(@next)]</String>
+														<String>//note[@type="splitter"]/ancestor::app[not(@xml:id) and not(@next)][1]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -21958,7 +21976,7 @@ next</String>
 															</entry>
 															<entry>
 																<String>elementLocations</String>
-																<String>./ancestor::body/descendant::app[descendant::note[@type="splitter"]]</String>
+																<String>//note[@type="splitter"]/ancestor::app[not(@xml:id) and not(@next)][1]</String>
 															</entry>
 															<entry>
 																<String>values</String>
@@ -21973,7 +21991,7 @@ ${xpath_eval(concat('#',./ancestor-or-self::body/descendant::app[@n="splitter"]/
 												</actionMode>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>./ancestor::body/descendant::app[descendant::note[@type="splitter"] and @xml:id and not(@next)]</String>
+														<String>//note[@type="splitter"]/ancestor::app[@xml:id and not(@next)][1]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -21983,7 +22001,7 @@ ${xpath_eval(concat('#',./ancestor-or-self::body/descendant::app[@n="splitter"]/
 															</entry>
 															<entry>
 																<String>elementLocations</String>
-																<String>./ancestor::body/descendant::app[descendant::note[@type="splitter"]]</String>
+																<String>//note[@type="splitter"]/ancestor::app[@xml:id and not(@next)][1]</String>
 															</entry>
 															<entry>
 																<String>values</String>
@@ -22553,7 +22571,7 @@ linkapp</String>
 											<String>ANT_overlap_mark_text_for_splitting</String>
 										</field>
 										<field name="name">
-											<String>zu übertragenden Text markieren</String>
+											<String>Zu übertragenden Text markieren</String>
 										</field>
 										<field name="description">
 											<String>Markiert Text, der für die Aufsplittung eines Apparats in den neuen Apparat übernommen werden soll</String>
@@ -23192,11 +23210,10 @@ ANT_lem[@copyOf]_new
 											<String>ANT_rdg[@style]</String>
 										</field>
 										<field name="name">
-											<String>Reihenfolge einer Variante festlegen</String>
+											<String>Ort einer Variante festlegen</String>
 										</field>
 										<field name="description">
-											<String>Fügt bei einer Korrektur in der Handschrift im Varianteneintrag die Position in der
-    Reihenfolge der Korrektur ein</String>
+											<String>Fügt bei einer Korrektur in der Handschrift im Varianteneintrag den Ort der Variante ein</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -24622,10 +24639,10 @@ ANT_restructure_remove_note_restructure</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>ANT_surround_app_with_app</String>
+											<String>ANT_surround_app_with_app_1</String>
 										</field>
 										<field name="name">
-											<String>Apparat mit weiterem Apparat umschließen</String>
+											<String>Teil einer Multiple Action</String>
 										</field>
 										<field name="description">
 											<String>Umgibt den ausgewählten Apparat mit einem neuen Apparat und fügt den ausgewählten
@@ -24654,10 +24671,12 @@ ANT_restructure_remove_note_restructure</String>
 															<entry>
 																<String>script</String>
 																<String>
-&lt;stylesheet xmlns="http://www.w3.org/1999/XSL/Transform" xpath-default-namespace="http://www.tei-c.org/ns/1.0" version="2.0">
+&lt;stylesheet xmlns="http://www.w3.org/1999/XSL/Transform" xpath-default-namespace="http://www.tei-c.org/ns/1.0" xmlns:tei="http://www.tei-c.org/ns/1.0" version="2.0">
   
   &lt;template match="tei:app">
-    &lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem>&lt;copy-of xmlns="http://www.w3.org/1999/XSL/Transform" select="."/>&lt;/lem>&lt;/app>
+    &lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem>&lt;copy-of xmlns="http://www.w3.org/1999/XSL/Transform" select="."/>&lt;/lem>
+    &lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der Variante',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}">${ask('neue Variante eintragen', generic, '')}${caret}&lt;/rdg>
+    &lt;/app>
   &lt;/template>
   
 &lt;/stylesheet></String>
@@ -25247,6 +25266,55 @@ ANT_lem_rdg[@copyOf] -2_wip</String>
 											<Boolean>false</Boolean>
 										</field>
 									</action>
+									<action>
+										<field name="id">
+											<String>ANT_surround_app_with_app</String>
+										</field>
+										<field name="name">
+											<String>Apparat mit weiterem Apparat umschließen</String>
+										</field>
+										<field name="description">
+											<String>Umgibt den ausgewählten Apparat mit einem neuen Apparat und fügt den ausgewählten
+    Apparat in dessen Lemma ein</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::app[@type="variants"]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>actionIDs</String>
+																<String>ANT_surround_app_with_app_1
+ANT_rdg_pers/source/wit
+ANT_@[remove]</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
 								</action-array>
 							</field>
 							<field name="menubarDescriptor">
@@ -25721,6 +25789,76 @@ ANT_lem_rdg[@copyOf] -2_wip</String>
 														<menuItem>
 															<field name="actionID">
 																<String>ANT_rdg[@varSeq]_new</String>
+															</field>
+														</menuItem>
+														<menuItem>
+															<field name="actionID">
+																<String>ANT_rdg[@style]</String>
+															</field>
+														</menuItem>
+														<menuSeparator/>
+														<menuItem>
+															<field name="actionID">
+																<String>ANT_lem[@xml:id]_new</String>
+															</field>
+														</menuItem>
+														<menuItem>
+															<field name="actionID">
+																<String>ANT_lem[@copyOf]_new</String>
+															</field>
+														</menuItem>
+														<menuSeparator/>
+														<menuItem>
+															<field name="actionID">
+																<String>ANT_rdg_identische_Variante_new</String>
+															</field>
+														</menuItem>
+													</menuEntry-array>
+												</field>
+												<field name="context">
+													<null/>
+												</field>
+											</menu>
+											<menu>
+												<field name="label">
+													<String>Überlappungen</String>
+												</field>
+												<field name="accessKey">
+													<String></String>
+												</field>
+												<field name="iconPath">
+													<String></String>
+												</field>
+												<field name="menuEntriesDescriptorList">
+													<menuEntry-array>
+														<menuItem>
+															<field name="actionID">
+																<String>ANT_surround_app_with_app</String>
+															</field>
+														</menuItem>
+														<menuItem>
+															<field name="actionID">
+																<String>ANT_overlap_mark_text_for_splitting</String>
+															</field>
+														</menuItem>
+														<menuItem>
+															<field name="actionID">
+																<String>ANT_overlap_split_app_with_text</String>
+															</field>
+														</menuItem>
+														<menuItem>
+															<field name="actionID">
+																<String>ANT_overlap_choose_previous_app</String>
+															</field>
+														</menuItem>
+														<menuItem>
+															<field name="actionID">
+																<String>ANT_overlap_set_ref_app</String>
+															</field>
+														</menuItem>
+														<menuItem>
+															<field name="actionID">
+																<String>ANT_overlap_add_app_selection</String>
 															</field>
 														</menuItem>
 													</menuEntry-array>
