@@ -1049,7 +1049,7 @@ div head title{
     display: block;
 }
 
-div[type='transcription']:not([xml|lang]):before{
+div:not([xml|lang]):before{
     content: "Schreibsprache: " oxy_editor(type,button,actionID,ANT_div_xml-lang);;
     color:gray;
     background-color:#abbcff
@@ -1057,19 +1057,19 @@ div[type='transcription']:not([xml|lang]):before{
 
 /* ANT_div/@xml:lang */
 
-div[type='transcription'][xml|lang]:before{
+div[xml|lang]:before{
     content: "Schreibsprache: " attr(xml|lang);
     color:gray;
     font-size: 75%;
 }
 
-div[type='transcription'][xml|lang="syc"]{
+div[xml|lang="syc"]{
 	direction: rtl;
     display: block;
     font-family: "Estrangelo Edessa";
 }
 
-div[type='transcription']{
+div{
     display: block;
     font-family: "brill";
 }
@@ -1087,11 +1087,11 @@ div[type='textpart'][subtype='fragment']:before{
     content: "Fragment " attr(n);
 }
 
-div[type='transcription'] div[type='textpart'][subtype='commented']:before{
+div div[type='textpart'][subtype='commented']:before{
     content: "Kommentar " attr(n);
 }
 
-div[type='transcription'] div[type='textpart'][subtype='commentary']:before{
+div div[type='textpart'][subtype='commentary']:before{
     content: "vergleichbarer Text " attr(n);
 }
 
@@ -1288,6 +1288,10 @@ seg,quote,sic,witStart,witEnd,lacunaStart,lacunaEnd,app,rdg,lem,said,supplied,su
 
 
 /* Bibel- und anderen Zitaten (und Anspielungen) */
+TEI[telota|doctype="edition"] cit{
+    background-color: #CBCF8F;
+}
+
 TEI[telota|doctype="edition"] quote,
 TEI[telota|doctype="edition"] cit ref,
 TEI[telota|doctype="edition"] cit quote,
@@ -1296,7 +1300,7 @@ TEI[telota|doctype="edition"] seg[type="allusion"],
 TEI[telota|doctype="edition"] seg[type="similar"],
 TEI[telota|doctype="edition"] seg[type="source"]
 {
-    background-color:yellow;
+    background-color:#ffee93;
     padding-left: 10px; 
     padding-right: 10px; 
     padding-bottom: 6px;
@@ -1431,11 +1435,11 @@ text app[type="variants"]{
     padding-left: 8px; 
     padding-right: 8px; 
     padding-bottom: 4px; 
-    background-color: RoyalBlue;
+    background-color: #eaf4f4;
 }
 
 app[type="variants"] lem {
-    background-color: LightYellow;
+    background-color: #cce3de;/* #a4c3b2 */
     border-style: dashed;
     border-color:gray;
     border-width: 1px;
@@ -1452,16 +1456,95 @@ text app[type="variants"] rdg app{
 } 
 
 app[type="variants"] rdg {
-    background-color: LavenderBlush;
+    /*background-color: LavenderBlush;*/
     border-style: dashed;
     border-color:gray;
     border-width: 1px;
-    color: DimGray;
+    color: DimGray; 
 }
 
-app[type="variants"] rdg:nth-child(2n) {
-    background-color: lightCyan;
-}    
+app[type="variants"] rdg:nth-child(1) {
+    background-color: #e5e1ee;
+}
+
+app[type="variants"] rdg:nth-child(2) {
+    background-color: #dffdff;
+}
+
+app[type="variants"] rdg:nth-child(3) {
+    background-color: #90bede;
+}
+
+app[type="variants"] rdg:nth-child(4) {
+    background-color: #68edc6;
+}
+
+app[type="variants"] rdg:nth-child(5) {
+    background-color: #90f3ff;
+}
+
+app[type="variants"] rdg:nth-child(6) {
+    background-color: #fbbb8d;
+}
+
+app[type="variants"] rdg:nth-child(7) {
+    background-color: #ffeee4;
+}
+
+app[type="variants"] rdg:nth-child(8) {
+    background-color: #f8c9a8;
+}
+
+app[type="variants"] rdg:nth-child(9) {
+    background-color: #fee9d6;
+}
+
+app[type="variants"] rdg:nth-child(10) {
+    background-color: #fae1dd;
+}
+
+
+/* 2. Farbpalette */
+
+app[type="variants"] rdg:nth-child(11) {
+    background-color: #fefae0;
+}
+
+app[type="variants"] rdg:nth-child(12) {
+    background-color: #ccd5ae;
+}
+
+app[type="variants"] rdg:nth-child(13) {
+    background-color: #f4f4d5;
+}
+
+app[type="variants"] rdg:nth-child(14) {
+    background-color: #dbe1bc;
+}
+
+app[type="variants"] rdg:nth-child(15) {
+    background-color: #e9edc9;
+}
+
+app[type="variants"] rdg:nth-child(16) {
+    background-color: #d4a373;
+}
+
+app[type="variants"] rdg:nth-child(17) {
+    background-color: #fcf4d7;
+}
+
+app[type="variants"] rdg:nth-child(18) {
+    background-color: #deb68a;
+}
+
+app[type="variants"] rdg:nth-child(19) {
+    background-color: #faedcd;
+}
+
+app[type="variants"] rdg:nth-child(20) {
+    background-color: #e7c8a0;
+}
 
 
 app[type="variants"] lem[wit][source][resp]:after {
