@@ -336,6 +336,7 @@ sourceDesc listPerson{
 }
 
 
+
 listWit[xml|id] witness,
 listBibl bibl,
 listPerson person{
@@ -418,6 +419,39 @@ witness locus{
     -oxy-show-placeholder:always;
 }
 
+sourceDesc listWit name:before {
+  content: "Name: ";
+}
+
+sourceDesc listWit name {
+  -oxy-display-tags: none;
+}
+
+sourceDesc listWit abbr[type='siglum']:before {
+  content: "Sigle: ";
+  -oxy-display-tags: none;
+}
+
+sourceDesc listWit abbr[type='siglum'] {
+  -oxy-display-tags: none;
+}
+
+sourceDesc listWit origDate:before {
+  content: "Datierung: ";
+}
+
+sourceDesc listWit origDate {
+  -oxy-display-tags: none;
+}
+
+sourceDesc listWit locus:before {
+  content: "Folia/Seiten: ";
+}
+
+sourceDesc listWit locus {
+  -oxy-display-tags: none;
+}
+
 /* frühere Editionen */
 
 sourceDesc listBibl:before{
@@ -465,7 +499,63 @@ listBibl publisher:before,
 listBibl publisher:after,
 listBibl title:before,
 listBibl title:after{
-    content: " / ";
+    content: " , ";
+}
+
+sourceDesc listBibl bibl abbr[type='siglum']:before {
+  content: "Sigle: ";
+  -oxy-display-tags: none;
+}
+
+sourceDesc listBibl bibl abbr[type='siglum'] {
+  -oxy-display-tags: none;
+}
+
+sourceDesc listBibl bibl title:before {
+  content: ", Titel: ";
+  -oxy-display-tags: none;
+}
+
+sourceDesc listBibl bibl title {
+  -oxy-display-tags: none;
+}
+
+/* sourceDesc listBibl bibl title:after {
+  content: " / ";
+} */
+
+sourceDesc listBibl bibl editor:before {
+  content: "Herausgeber: ";
+  -oxy-display-tags: none;
+}
+sourceDesc listBibl bibl editor {
+  -oxy-display-tags: none;
+}
+
+sourceDesc listBibl bibl pubPlace:before {
+  content: "Erscheinungsort: ";
+  -oxy-display-tags: none;
+}
+
+sourceDesc listBibl bibl pubPlace {
+  -oxy-display-tags: none;
+}
+
+sourceDesc listBibl bibl publisher:before {
+  content: ", Verlag: ";
+  -oxy-display-tags: none;
+}
+
+sourceDesc listBibl bibl publisher {
+  -oxy-display-tags: none;
+}
+
+sourceDesc listBibl bibl date {
+  -oxy-display-tags: none;
+}
+
+sourceDesc listBibl head {
+  -oxy-display-tags: none;
 }
 
 
@@ -476,6 +566,45 @@ sourceDesc listPerson:before{
     font-size:110%;
 }
 
+sourceDesc listPerson person {
+  -oxy-display-tags: none;
+  /* background-color: lightgray; */
+}
+
+sourceDesc listPerson person {
+  -oxy-display-tags: none;
+  /* background-color: lightgray; */
+}
+
+sourceDesc listPerson person abbr[type='siglum']:before {
+  content: "Sigle: ";
+  -oxy-display-tags: none;
+}
+
+sourceDesc listPerson person abbr[type='siglum'] {
+  -oxy-display-tags: none;
+}
+
+sourceDesc listPerson person persName {
+  -oxy-display-tags: none;
+}
+
+sourceDesc listPerson person persName forename:before {
+  content: "Vorname: ";
+}
+
+sourceDesc listPerson person persName forename {
+  -oxy-display-tags: none;
+}
+
+sourceDesc listPerson person persName surname:before {
+  content: " \A  Nachname: ";
+}
+
+sourceDesc listPerson person persName surname {
+  -oxy-display-tags: none;
+}
+
 sourceDesc listPerson note{
     display:block;
     -oxy-placeholder-content:"[Zitierhinweis]";
@@ -484,8 +613,22 @@ sourceDesc listPerson note{
 ref[target]{
     color: #465E7A;
     border-bottom: 1px dashed #00C6FF;
+    -oxy-display-tags: none;
 }
 
+ref[target]:after {
+  content: oxy_concat('(', attr('target'), ')');
+  font-size: 0.9em;
+}
+
+ref[cRef] {
+  -oxy-display-tags: none;
+}
+
+ref[cRef]:after {
+  content: oxy_concat('(', attr('cRef') ,')');
+  font-size: 0.9em;
+}
 
 /*
 listWit[n='textWitnesses'] listWit witness{
@@ -1243,6 +1386,13 @@ text note[place='margin_outer']{
     border-right:dotted 1px;
 }
 
+text note[type='splitter']:before{
+  content: 'Aufteilung: ';
+}
+text note[type='restructure']{
+  content: 'Umstellung: '
+}
+
 /* Nomina Sacra */
 
 abbr[type='nomSac'] hi[rendition='#ol']{
@@ -1778,3 +1928,6 @@ rdgGrp:after{
     font-size: 120%;
     color: DarkGray;
 }
+
+/* Apparat highlighting */
+/* Basis- und Folgeapparat highlighten */
