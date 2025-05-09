@@ -8982,7 +8982,7 @@ ANT_handNote_count</String>
 											<String>ANT_nomSac_all</String>
 										</field>
 										<field name="name">
-											<String>Nomen Sacrum</String>
+											<String>Nomen Sacrum (alt)</String>
 										</field>
 										<field name="description">
 											<String>Nomen Sacrum markieren und auflösen</String>
@@ -9078,7 +9078,7 @@ ANT_moveCaret</String>
 											<String>ANT_nomSac_expan</String>
 										</field>
 										<field name="name">
-											<String>Nomina Sacra insert expan</String>
+											<String>Nomina Sacra insert expan (alt)</String>
 										</field>
 										<field name="description">
 											<String>Teil einer multipleAction</String>
@@ -10989,7 +10989,7 @@ ${ask('Endatum im Format JJJJ-MM-TT')}</String>
 											<String>ANT_nomSac_abbr</String>
 										</field>
 										<field name="name">
-											<String>Nomina Sacra insert abbr</String>
+											<String>Nomina Sacra insert abbr (alt)</String>
 										</field>
 										<field name="description">
 											<String>Teil einer multipleAction</String>
@@ -13335,7 +13335,7 @@ ANT_writingSession[@n]</String>
 											<String>ANT_rdg[@type=illegible]</String>
 										</field>
 										<field name="name">
-											<String>Nicht lesbarer Text</String>
+											<String>Nicht lesbarer Text (alt)</String>
 										</field>
 										<field name="description">
 											<String>Fügt nicht lesbaren Text als Variante in Apparateintrag ein</String>
@@ -14845,7 +14845,7 @@ ANT_lem[@type=deletion]
 											<String>ANT_rdg[@varSeq]</String>
 										</field>
 										<field name="name">
-											<String>Korrektur durch Schreiber/Korrektor</String>
+											<String>Korrektur durch Schreiber/Korrektor (alt)</String>
 										</field>
 										<field name="description">
 											<String>Fügt bei einer Korrektur in der Handschrift im Varianteneintrag die Position in der Reihenfolge der Korrektur, den Urheber der Korrektur und den Ort der Korrektur ein</String>
@@ -15238,7 +15238,7 @@ ${id}</String>
 											<String>ANT_lem[@xml:id]</String>
 										</field>
 										<field name="name">
-											<String>Identifikator</String>
+											<String>Identifikator (alt)</String>
 										</field>
 										<field name="description">
 											<String>Fügt einem Lemma oder einer Variante einen Identifikator zu</String>
@@ -15332,7 +15332,7 @@ ${id}</String>
 											<String>ANT_lem[@copyOf]</String>
 										</field>
 										<field name="name">
-											<String>identische Variante</String>
+											<String>identische Variante (alt)</String>
 										</field>
 										<field name="description">
 											<String>Fügt eine Korrektur, die identisch ist mit einer anderen Variante, als leeren Varianteneintrag mit Verweis auf identische Variante ein.</String>
@@ -15450,7 +15450,7 @@ ${id}</String>
 											<String>ANT_rdg_identische_Variante</String>
 										</field>
 										<field name="name">
-											<String>identische Korrektur</String>
+											<String>identische Korrektur (alt)</String>
 										</field>
 										<field name="description">
 											<String>Erstellt bei Identität der Korrektur durch einen Schreiber mit einer anderen Variante einen Varianteneintrag für die Korrektur und verknüpft die beiden Einträge</String>
@@ -21345,7 +21345,7 @@ ANT_app_witDetail_2</String>
 															</entry>
 															<entry>
 																<String>value</String>
-																<String>${ask('Welche Bibelversion wird angegeben?', combobox, ('LXX':'LXX';'Vg':'Vg';'Peshitta':'Peshitta';'Na':'Na';), 'LXX')}</String>
+																<String>${ask('Welche Bibelversion wird angegeben?', combobox, ('LXX':'LXX';'Vg':'Vg';'Peshitta':'Peshitta';'NA':'NA';), 'LXX')}</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -21432,7 +21432,7 @@ ANT_@cRef_all</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::ref</String>
+														<String>ancestor-or-self::ref[@cRef="Vg" or @cRef="Peshitta"]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -21467,6 +21467,102 @@ ANT_@cRef_all</String>
 															<entry>
 																<String>node</String>
 																<String>//tei:list[@type="bible"]//tei:item</String>
+															</entry>
+															<entry>
+																<String>xpath to element of the attribute</String>
+																<String>ancestor-or-self::ref</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>org.bbaw.telota.ediarum.RegisterChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::ref[@cRef="LXX"]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>URL</String>
+																<String>${framework(ediarum.ANTIQUITY.edit)}/resources/bible.xml</String>
+															</entry>
+															<entry>
+																<String>attribute name</String>
+																<String>cRef</String>
+															</entry>
+															<entry>
+																<String>attribute value</String>
+																<String>${xpath_eval(ancestor-or-self::ref/@cRef)}:$ITEMS</String>
+															</entry>
+															<entry>
+																<String>item rendering</String>
+																<String>$XPATH{//label}</String>
+															</entry>
+															<entry>
+																<String>item separator</String>
+																<String> </String>
+															</entry>
+															<entry>
+																<String>item variable</String>
+																<String>$XPATH{@source}</String>
+															</entry>
+															<entry>
+																<String>namespaces</String>
+																<String>tei:http://www.tei-c.org/ns/1.0</String>
+															</entry>
+															<entry>
+																<String>node</String>
+																<String>//tei:list[@type="bible"][@subtype="altes_testament"]//tei:item</String>
+															</entry>
+															<entry>
+																<String>xpath to element of the attribute</String>
+																<String>ancestor-or-self::ref</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>org.bbaw.telota.ediarum.RegisterChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::ref[@cRef="NA"]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>URL</String>
+																<String>${framework(ediarum.ANTIQUITY.edit)}/resources/bible.xml</String>
+															</entry>
+															<entry>
+																<String>attribute name</String>
+																<String>cRef</String>
+															</entry>
+															<entry>
+																<String>attribute value</String>
+																<String>${xpath_eval(ancestor-or-self::ref/@cRef)}:$ITEMS</String>
+															</entry>
+															<entry>
+																<String>item rendering</String>
+																<String>$XPATH{//label}</String>
+															</entry>
+															<entry>
+																<String>item separator</String>
+																<String> </String>
+															</entry>
+															<entry>
+																<String>item variable</String>
+																<String>$XPATH{@source}</String>
+															</entry>
+															<entry>
+																<String>namespaces</String>
+																<String>tei:http://www.tei-c.org/ns/1.0</String>
+															</entry>
+															<entry>
+																<String>node</String>
+																<String>//tei:list[@type="bible"][@subtype="neues_testament"]//tei:item</String>
 															</entry>
 															<entry>
 																<String>xpath to element of the attribute</String>
@@ -24352,7 +24448,7 @@ Folgeapparates. Teil einer MultipleAction: ANT_overlap_split_app_with_text, ANT_
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String></String>
+														<String>//app[@synch="linkapp"]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -25315,6 +25411,60 @@ ANT_@[remove]</String>
 											<Boolean>false</Boolean>
 										</field>
 									</action>
+									<action>
+										<field name="id">
+											<String>ANT_JS_setStyle</String>
+										</field>
+										<field name="name">
+											<String>JS setStyle</String>
+										</field>
+										<field name="description">
+											<String></String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String></String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>script</String>
+																<String>function doOperation() {
+    current = authorAccess.getDocumentController().getNodeAtOffset(authorAccess.getEditorAccess().getCaretOffset());
+    currentId = current.getAttribute("xml:id")
+    results = authorAccess.getDocumentController().findNodesByXPath(`//app[substring-after(@prev, "#")="${currentId.getValue()}"]`, true, true, true);
+    for(i = 0; i &lt; results.length; i++){
+       authorAccess.getDocumentController().setAttribute("style", new Packages.ro.sync.ecss.extensions.api.node.AttrValue("background-color: red;"), results[i]);
+    }
+    return "red";
+}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.JSOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
 								</action-array>
 							</field>
 							<field name="menubarDescriptor">
@@ -26191,11 +26341,6 @@ ANT_@[remove]</String>
 														</toolbarItem>
 														<toolbarItem>
 															<field name="actionID">
-																<String>ANT_nomSac_all</String>
-															</field>
-														</toolbarItem>
-														<toolbarItem>
-															<field name="actionID">
 																<String>ANT_nomSac_all_new</String>
 															</field>
 														</toolbarItem>
@@ -26638,12 +26783,22 @@ ANT_@[remove]</String>
 															</toolbarItem>
 															<toolbarItem>
 																<field name="actionID">
+																	<String>ANT_rdg[@type=illegible]_new</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
 																	<String>ANT_rdg_Luecke</String>
 																</field>
 															</toolbarItem>
 															<toolbarItem>
 																<field name="actionID">
 																	<String>ANT_rdg[@varSeq]</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_rdg[@varSeq]_new</String>
 																</field>
 															</toolbarItem>
 															<toolbarItem>
@@ -26924,11 +27079,6 @@ ANT_@[remove]</String>
 													</field>
 													<field name="toolbarEntriesDescriptorList">
 														<toolbarEntry-array>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_quote_all</String>
-																</field>
-															</toolbarItem>
 															<toolbarItem>
 																<field name="actionID">
 																	<String>ANT_quote_all</String>

@@ -18,8 +18,7 @@
    </teiHeader>
    <text>
       <body>
-         <list type="bible">
-            <item source="ot"><label>Altes Testament</label></item>
+         <list type="bible" subtype="altes_testament">
             <item source="Gn"><label>Genesis</label></item>
             <item source="Ex"><label>Exodus</label></item>
             <item source="Lv"><label>Levitikus</label></item>
@@ -73,7 +72,8 @@
             <item source="Sus"><label>Susanna</label></item>
             <item source="Dn"><label>Daniel</label></item>
             <item source="Bel"><label>Bel und Drache</label></item>
-            <item source="nt"><label>Neues Testament</label></item>
+         </list>
+         <list type="bible" subtype="neues_testament">
             <item source="Mt"><label>Matthäus</label></item>
             <item source="Mk"><label>Markus</label></item>
             <item source="Lk"><label>Lukas</label></item>
