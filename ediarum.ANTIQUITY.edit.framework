@@ -487,7 +487,7 @@
 											<String>B</String>
 										</field>
 										<field name="accelerator">
-											<String>ctrl D</String>
+											<null/>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -2282,7 +2282,7 @@ self::*:table][1][self::*:row][namespace-uri()='http://www.tei-c.org/ns/1.0']</S
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M3 S</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -4628,7 +4628,7 @@ or ancestor-or-self::p[parent::physDesc]</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<String>M1 M2 E</String>
+											<null/>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -7002,7 +7002,7 @@ or ancestor-or-self::list[@rendition='#et']</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M3 C</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -8018,7 +8018,7 @@ ANT_remove_attributes</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M3 R</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -8064,7 +8064,7 @@ ANT_remove_attributes</String>
 											<String>U</String>
 										</field>
 										<field name="accelerator">
-											<String>ctrl shift U</String>
+											<String>M1 M2 U</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -8110,7 +8110,7 @@ ANT_remove_attributes</String>
 											<String>U</String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M1 M2 O</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -8552,7 +8552,7 @@ ANT_remove_attributes</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M3 F</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -8599,7 +8599,7 @@ ANT_moveCaret</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M1 M3 F</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -9383,7 +9383,7 @@ ANT_moveCaret</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M3 A</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -10056,7 +10056,7 @@ ANT_moveCaret</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<String>M1 L</String>
+											<String>M3 L</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -10106,7 +10106,7 @@ ANT_moveCaret</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<String>M1 M2 L</String>
+											<String>M3 M2 L</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -10904,7 +10904,7 @@ ${ask('Endatum im Format JJJJ-MM-TT')}</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M3 M2 F</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -10954,7 +10954,7 @@ ${ask('Endatum im Format JJJJ-MM-TT')}</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M3 M2 C</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -11170,7 +11170,7 @@ ${ask('Endatum im Format JJJJ-MM-TT')}</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M1 M3 Y</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -11216,7 +11216,7 @@ ${ask('Endatum im Format JJJJ-MM-TT')}</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M1 M3 V</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -12123,7 +12123,7 @@ ANT_writingSession[@n]</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M1 M2 O</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -13172,7 +13172,7 @@ ANT_writingSession[@n]</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M1 M2 K</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -15075,7 +15075,7 @@ ${id}</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M1 M2 L</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -15512,7 +15512,7 @@ ANT_lem[@copyOf]</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M1 M3 R</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -15700,7 +15700,7 @@ ANT_@[remove]</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M1 M2 J</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -15748,7 +15748,7 @@ ANT_@[remove]</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M1 M2 X</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -16460,7 +16460,7 @@ ANT_@[remove]</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M1 M3 S</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -16646,7 +16646,7 @@ ANT_@[remove]</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M1 M2 V</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -19182,7 +19182,7 @@ ANT_@[remove]</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M3 G</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -19229,7 +19229,7 @@ ANT_moveCaret</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M3 M2 G</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -19279,7 +19279,7 @@ ANT_moveCaret</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M1 M3 G</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -19326,7 +19326,7 @@ ANT_moveCaret</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M3 M2 G</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -19760,7 +19760,7 @@ ANT_moveCaret</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M3 M</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -19968,7 +19968,7 @@ ANT_moveCaret</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M1 M3 H</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -21654,7 +21654,7 @@ ANT_@cRef_all</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M3 B</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -21756,7 +21756,7 @@ ANT_@cRef-Stellenangabe</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M3 Z</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -22215,7 +22215,7 @@ ${xpath_eval(concat('#',./ancestor-or-self::body/descendant::app[@n="restructure
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M3 N</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -22333,7 +22333,7 @@ next</String>
 															</entry>
 															<entry>
 																<String>elementLocations</String>
-																<String>ancestor-or-self::app[not(@next) and not(@xml:id)]</String>
+																<String>ancestor-or-self::app[not(@next) and not(@xml:id)][1]</String>
 															</entry>
 															<entry>
 																<String>values</String>
@@ -22358,7 +22358,7 @@ splitting</String>
 															</entry>
 															<entry>
 																<String>elementLocations</String>
-																<String>ancestor-or-self::app[not(@next) and exists(@xml:id)]</String>
+																<String>ancestor-or-self::app[not(@next) and exists(@xml:id)][1]</String>
 															</entry>
 															<entry>
 																<String>values</String>
@@ -22396,7 +22396,7 @@ splitting</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M3 M2 B</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -22682,7 +22682,7 @@ linkapp</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M1 M2 E</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -24442,7 +24442,7 @@ Folgeapparates. Teil einer MultipleAction: ANT_overlap_split_app_with_text, ANT_
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M3 F</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -24656,7 +24656,7 @@ ANT_overlap_replace_splitting
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M1 M2 T</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -24817,7 +24817,7 @@ ANT_restructure_remove_note_restructure</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M1 M2 N</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -25383,7 +25383,7 @@ ANT_lem_rdg[@copyOf] -2_wip</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M1 M2 A</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>

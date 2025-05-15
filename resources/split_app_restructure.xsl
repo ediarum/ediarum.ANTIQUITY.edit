@@ -17,7 +17,7 @@ This file is part of ediarum.PTA.edit.
         </xsl:copy>
     </xsl:template>
     
-    <xsl:template match="tei:app[.//tei:note[@type='restructure']]">
+    <xsl:template match="tei:app[.//tei:note[@type='restructure'] and not(.//tei:app)]">
         <xsl:copy>
             <xsl:copy-of select="@*"/>
             <xsl:copy-of select="node()"/>
