@@ -14842,10 +14842,10 @@ ANT_lem[@type=deletion]
 									</action>
 									<action>
 										<field name="id">
-											<String>ANT_rdg[@varSeq]</String>
+											<String>ANT_rdg[@varSeq@hand@style]</String>
 										</field>
 										<field name="name">
-											<String>Korrektur durch Schreiber/Korrektor (alt)</String>
+											<String>Korrektur durch Schreiber/Korrektor</String>
 										</field>
 										<field name="description">
 											<String>Fügt bei einer Korrektur in der Handschrift im Varianteneintrag die Position in der Reihenfolge der Korrektur, den Urheber der Korrektur und den Ort der Korrektur ein</String>
@@ -24027,7 +24027,7 @@ ANT_@[remove]
 									</action>
 									<action>
 										<field name="id">
-											<String>ANT_rdg[@varSeq]_new</String>
+											<String>ANT_rdg[@varSeq]</String>
 										</field>
 										<field name="name">
 											<String>Reihenfolge einer Variante festlegen</String>
@@ -25938,7 +25938,7 @@ ANT_@[remove]</String>
 														</menuItem>
 														<menuItem>
 															<field name="actionID">
-																<String>ANT_rdg[@varSeq]_new</String>
+																<String>ANT_rdg[@varSeq]</String>
 															</field>
 														</menuItem>
 														<menuItem>
@@ -26793,12 +26793,12 @@ ANT_@[remove]</String>
 															</toolbarItem>
 															<toolbarItem>
 																<field name="actionID">
-																	<String>ANT_rdg[@varSeq]</String>
+																	<String>ANT_rdg[@varSeq@hand@style]</String>
 																</field>
 															</toolbarItem>
 															<toolbarItem>
 																<field name="actionID">
-																	<String>ANT_rdg[@varSeq]_new</String>
+																	<String>ANT_rdg[@varSeq]</String>
 																</field>
 															</toolbarItem>
 															<toolbarItem>

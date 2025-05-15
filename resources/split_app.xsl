@@ -30,7 +30,7 @@ This file is part of ediarum.PTA.edit.
                     <xsl:copy-of select="@*"></xsl:copy-of>
                 </xsl:copy>
             </xsl:if>
-            <xsl:for-each select="//tei:note[@type='splitter']/parent::tei:*">
+            <xsl:for-each select="//tei:note[@type='splitter']/parent::tei:*" exclude-result-prefixes="#all">
                 <xsl:copy>
                     <xsl:copy-of select="@*"/>
                     <xsl:copy-of select="./note[@type='splitter']//node()"/>
