@@ -610,6 +610,11 @@ sourceDesc listPerson note{
     -oxy-placeholder-content:"[Zitierhinweis]";
 }
 
+ref {
+    -oxy-display-tags: none;
+    -oxy-placeholder-content:"[Quelle]";
+}
+
 ref[target]{
     color: #465E7A;
     border-bottom: 1px dashed #00C6FF;

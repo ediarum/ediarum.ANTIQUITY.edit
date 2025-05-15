@@ -22333,7 +22333,7 @@ next</String>
 															</entry>
 															<entry>
 																<String>elementLocations</String>
-																<String>ancestor-or-self::app[not(@next) and not(@xml:id)]</String>
+																<String>ancestor-or-self::app[not(@next) and not(@xml:id)][1]</String>
 															</entry>
 															<entry>
 																<String>values</String>
@@ -22358,7 +22358,7 @@ splitting</String>
 															</entry>
 															<entry>
 																<String>elementLocations</String>
-																<String>ancestor-or-self::app[not(@next) and exists(@xml:id)]</String>
+																<String>ancestor-or-self::app[not(@next) and exists(@xml:id)][1]</String>
 															</entry>
 															<entry>
 																<String>values</String>
