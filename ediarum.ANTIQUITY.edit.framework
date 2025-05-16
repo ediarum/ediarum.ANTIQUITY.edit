@@ -20,7 +20,7 @@
 								<Integer>4</Integer>
 							</field>
 							<field name="uri">
-								<String>${framework}/schemata/tei_all.rng</String>
+								<String>${framework}/schemata/ediarum_ANTIQUITY.rng</String>
 							</field>
 						</docTypeSchema>
 					</field>
@@ -14842,7 +14842,7 @@ ANT_lem[@type=deletion]
 									</action>
 									<action>
 										<field name="id">
-											<String>ANT_rdg[@varSeq@hand@style]</String>
+											<String>ANT_rdg[@varSeq]</String>
 										</field>
 										<field name="name">
 											<String>Korrektur durch Schreiber/Korrektor</String>
@@ -14873,12 +14873,11 @@ ANT_lem[@type=deletion]
 															<entry>
 																<String>attributeNames</String>
 																<String>varSeq
-hand
-style</String>
+hand</String>
 															</entry>
 															<entry>
 																<String>elementLocations</String>
-																<String>//rdg</String>
+																<String></String>
 															</entry>
 															<entry>
 																<String>removeIfEmpty</String>
@@ -14887,8 +14886,7 @@ style</String>
 															<entry>
 																<String>values</String>
 																<String>${ask('Position in Reihenfolge der Korrektur',combobox,('1':'Ausgangsvariante';'2':'erste Korrektur';'3':'zweite Korrektur';'4':'dritte Korrektur';'5':'vierte Korrektur';),' ')}
-${ask('Urheber der Variante/Korrektur',combobox,('m1':'Schreiber';'m2':'Korrektor 1';'m3':'Korrektor 2';'m4':'Korrektor 3';'m5':'Korrektor 4';'mr':'manus recentior';'unknown':'unklar';),' ')}
-${ask('Ort der Korrektur',combobox,('supralinear':'über der Zeile';'marginal':'am Rand';'inline':'innerhalb der Zeile';),' ')}</String>
+${ask('Urheber der Variante/Korrektur',combobox,('m1':'Schreiber';'m2':'Korrektor 1';'m3':'Korrektor 2';'m4':'Korrektor 3';'m5':'Korrektor 4';'mr':'manus recentior';'unknown':'unklar';),' ')}</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -22462,162 +22460,6 @@ linkapp</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>ANT_lem[@copyOf]_new</String>
-										</field>
-										<field name="name">
-											<String>Identische Variante</String>
-										</field>
-										<field name="description">
-											<String>Fügt eine Korrektur, die identisch ist mit einer anderen Variante, als leeren Varianteneintrag mit Verweis auf identische Variante ein.</String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<null/>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>self::lem[@xml:id] or self::rdg and //TEI[@telota:doctype='edition']</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>URL</String>
-																<String>${currentFileURL}</String>
-															</entry>
-															<entry>
-																<String>element</String>
-																<String>&lt;rdg xmlns="http://www.tei-c.org/ns/1.0" wit="$ITEMS" copyOf="${xpath_eval(concat('#', normalize-space(./@xml:id)))}">Test&lt;/rdg></String>
-															</entry>
-															<entry>
-																<String>insertLocation</String>
-																<String>parent::app</String>
-															</entry>
-															<entry>
-																<String>insertPosition</String>
-																<String>Inside as last child</String>
-															</entry>
-															<entry>
-																<String>item rendering</String>
-																<String>$XPATH{/abbr}</String>
-															</entry>
-															<entry>
-																<String>item separator</String>
-																<String> </String>
-															</entry>
-															<entry>
-																<String>item variable</String>
-																<String>#$XPATH{@xml:id}</String>
-															</entry>
-															<entry>
-																<String>namespaces</String>
-																<String>tei:http://www.tei-c.org/ns/1.0</String>
-															</entry>
-															<entry>
-																<String>node</String>
-																<String>//tei:witness</String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>org.bbaw.telota.ediarum.RegisterInsertFragmentOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
-											<String>ANT_lem[@xml:id]_new</String>
-										</field>
-										<field name="name">
-											<String>Identifikator setzen</String>
-										</field>
-										<field name="description">
-											<String>Fügt einem Lemma oder einer Variante einen Identifikator zu</String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<null/>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>self::lem and //TEI[@telota:doctype='edition']</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>elementLocation</String>
-																<String>self::lem</String>
-															</entry>
-															<entry>
-																<String>name</String>
-																<String>xml:id</String>
-															</entry>
-															<entry>
-																<String>value</String>
-																<String>${id}</String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
-													</field>
-												</actionMode>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>self::rdg and //TEI[@telota:doctype='edition']</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>elementLocation</String>
-																<String>self::rdg</String>
-															</entry>
-															<entry>
-																<String>name</String>
-																<String>xml:id</String>
-															</entry>
-															<entry>
-																<String>value</String>
-																<String>${id}</String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
 											<String>ANT_restructure_mark_text_for_restructure</String>
 										</field>
 										<field name="name">
@@ -22746,67 +22588,6 @@ linkapp</String>
 																<String>script</String>
 																<String>&lt;stylesheet xmlns="http://www.w3.org/1999/XSL/Transform" version="2.0">
   &lt;import href="${framework(ediarum.ANTIQUITY.edit)}/resources/split_app_restructure.xsl"/>
-&lt;/stylesheet></String>
-															</entry>
-															<entry>
-																<String>sourceLocation</String>
-																<String>//TEI</String>
-															</entry>
-															<entry>
-																<String>targetLocation</String>
-																<String>//TEI</String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.XSLTOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
-											<String>ANT_overlap_move_splitter_xsl</String>
-										</field>
-										<field name="name">
-											<String>XSL Markierten Text in neuen Apparat übertragen</String>
-										</field>
-										<field name="description">
-											<String>Überträgt den markierten Text in den neuen Apparat</String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<null/>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String></String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>caretPosition</String>
-																<String>Preserve</String>
-															</entry>
-															<entry>
-																<String>script</String>
-																<String>
-&lt;stylesheet xmlns="http://www.w3.org/1999/XSL/Transform" version="2.0">
-  &lt;import href="${framework(ediarum.ANTIQUITY.edit)}/resources/split_app.xsl"/>
 &lt;/stylesheet></String>
 															</entry>
 															<entry>
@@ -23162,7 +22943,7 @@ ANT_@[remove]</String>
 															</entry>
 															<entry>
 																<String>elementLocations</String>
-																<String>//rdg</String>
+																<String></String>
 															</entry>
 															<entry>
 																<String>values</String>
@@ -23172,56 +22953,6 @@ ANT_@[remove]</String>
 													</field>
 													<field name="operationID">
 														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
-											<String>ANT_rdg_identische_Variante_new</String>
-										</field>
-										<field name="name">
-											<String>Identische Korrektur</String>
-										</field>
-										<field name="description">
-											<String>Erstellt bei Identität der Korrektur durch einen Schreiber mit einer anderen
-    Variante einen Varianteneintrag für die Korrektur und verknpüft die beiden
-    Einträge</String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<null/>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String></String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>actionIDs</String>
-																<String>ANT_lem[@xml:id]_new
-ANT_lem[@copyOf]_new
-</String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
 													</field>
 												</actionMode>
 											</actionMode-array>
@@ -23293,60 +23024,6 @@ ANT_lem[@copyOf]_new
 													</field>
 													<field name="operationID">
 														<String>org.bbaw.telota.ediarum.RegisterSurroundWithElementOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
-											<String>ANT_rdg[@style]</String>
-										</field>
-										<field name="name">
-											<String>Ort einer Variante festlegen</String>
-										</field>
-										<field name="description">
-											<String>Fügt bei einer Korrektur in der Handschrift im Varianteneintrag den Ort der Variante ein</String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<null/>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::rdg and //TEI[@telota:doctype='edition']</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>attributeNames</String>
-																<String>style</String>
-															</entry>
-															<entry>
-																<String>elementLocations</String>
-																<String>//rdg</String>
-															</entry>
-															<entry>
-																<String>values</String>
-																<String>${ask('Ort der Korrektur',combobox,('supralinear':'über der Zeile';'marginal':'am Rand';'inline':'innerhalb der Zeile';),' ')}</String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
 													</field>
 												</actionMode>
 											</actionMode-array>
@@ -24027,7 +23704,7 @@ ANT_@[remove]
 									</action>
 									<action>
 										<field name="id">
-											<String>ANT_rdg[@varSeq]</String>
+											<String>ANT_rdg[@varSeq]_new</String>
 										</field>
 										<field name="name">
 											<String>Reihenfolge einer Variante festlegen</String>
@@ -24062,7 +23739,7 @@ ANT_@[remove]
 															</entry>
 															<entry>
 																<String>elementLocations</String>
-																<String>//rdg</String>
+																<String></String>
 															</entry>
 															<entry>
 																<String>values</String>
@@ -25938,29 +25615,7 @@ ANT_@[remove]</String>
 														</menuItem>
 														<menuItem>
 															<field name="actionID">
-																<String>ANT_rdg[@varSeq]</String>
-															</field>
-														</menuItem>
-														<menuItem>
-															<field name="actionID">
-																<String>ANT_rdg[@style]</String>
-															</field>
-														</menuItem>
-														<menuSeparator/>
-														<menuItem>
-															<field name="actionID">
-																<String>ANT_lem[@xml:id]_new</String>
-															</field>
-														</menuItem>
-														<menuItem>
-															<field name="actionID">
-																<String>ANT_lem[@copyOf]_new</String>
-															</field>
-														</menuItem>
-														<menuSeparator/>
-														<menuItem>
-															<field name="actionID">
-																<String>ANT_rdg_identische_Variante_new</String>
+																<String>ANT_rdg[@varSeq]_new</String>
 															</field>
 														</menuItem>
 													</menuEntry-array>
@@ -26758,11 +26413,6 @@ ANT_@[remove]</String>
 															</toolbarItem>
 															<toolbarItem>
 																<field name="actionID">
-																	<String>ANT_lem[@copyOf]_new</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
 																	<String>ANT_rdg[@wit @type=addition]</String>
 																</field>
 															</toolbarItem>
@@ -26793,12 +26443,12 @@ ANT_@[remove]</String>
 															</toolbarItem>
 															<toolbarItem>
 																<field name="actionID">
-																	<String>ANT_rdg[@varSeq@hand@style]</String>
+																	<String>ANT_rdg[@varSeq]</String>
 																</field>
 															</toolbarItem>
 															<toolbarItem>
 																<field name="actionID">
-																	<String>ANT_rdg[@varSeq]</String>
+																	<String>ANT_rdg[@varSeq]_new</String>
 																</field>
 															</toolbarItem>
 															<toolbarItem>
@@ -28069,7 +27719,7 @@ ANT_@[remove]</String>
 														<null/>
 													</field>
 													<field name="type">
-														<Integer>4</Integer>
+														<Integer>6</Integer>
 													</field>
 													<field name="uri">
 														<String>${framework}/schemata/ediarum_ANTIQUITY.rng</String>
