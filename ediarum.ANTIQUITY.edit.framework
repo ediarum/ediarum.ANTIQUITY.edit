@@ -26930,7 +26930,7 @@ ANT_@[remove]</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>oxy:allows-child-element("app") and //TEI[@telota:doctype='edition']</String>
+														<String>oxy:allows-child-element("app") and ancestor-or-self::rdg or ancestor-or-self::lem and //TEI[@telota:doctype='edition']</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
