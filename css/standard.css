@@ -819,10 +819,24 @@ text gb[n]:after{
     color: gray;
 }
 
+text pb[n][edRef]:after,
+text cb[n][edRef]:after,
+text gb[n][edRef]:after {
+  content: "(" attr(n) ") (" attr(edRef) ")\A";
+  font-family: "BBAWfont-italic";
+  color: gray;
+}
+
 text pb[facs]:after,
 text gb[facs]:after{
     content: "(folio)";
     font-family: "BBAWfont-italic";
+}
+
+text pb[facs][edRef]:after,
+text gb[facs][edRef]:after {
+  content: "(folio) (" attr(edRef) ")";
+  font-family: "BBAWfont-italic";
 }
 
 text pb[n][facs]:after,
@@ -830,6 +844,12 @@ text gb[n][facs]:after
 {
     content: "(" attr(n) ")";
     font-family: "BBAWfont-italic";
+}
+
+text pb[n][facs][edRef]:after,
+text gb[n][facs][edRef]:after {
+  content: "(" attr(n) ") (" attr(edRef) ")";
+  font-family: "BBAWfont-italic";
 }
 
 text pb[facs]:after,
@@ -918,7 +938,7 @@ text hi[rend="underline"] del{
 TEI[telota|doctype="transcripton"] quote supplied,
 TEI[telota|doctype="transcripton"] text supplied,
 app supplied{
-    font-family: "BBAWfont-italic";
+    /* font-family: "BBAWfont-italic"; */
     background-color: #e0e0e0;
     -oxy-display-tags: none;    
 }
@@ -926,14 +946,14 @@ app supplied{
 TEI[telota|doctype="transcripton"] quote supplied:before,
 TEI[telota|doctype="transcripton"] text supplied:before,
 app supplied:before  {
-    content: "[";
+    content: "{";
     font-style: normal;
 }
 
 TEI[telota|doctype="transcripton"] quote supplied:after,
 TEI[telota|doctype="transcripton"] text supplied:after,
 app supplied:after {
-    content: "]";
+    content: "}";
     font-style: normal;
 }
 
@@ -1778,7 +1798,7 @@ app[type="variants"] rdg[resp]:after {
 witDetail{
     -oxy-placeholder-content:"[Variante kommentieren]";
     -oxy-show-placeholder:always;
-    font-family: "BBAWfont-italic";
+    /* font-family: "BBAWfont-italic"; */
     color: #423E2C;
     background-color: #D6D2C2;
     display:block;
@@ -1792,7 +1812,7 @@ witDetail:before{
 app[type="variants"] note{
     -oxy-placeholder-content:"[Variantenapparat kommentieren]";
     -oxy-show-placeholder:always;
-    font-family: "BBAWfont-italic";
+    /* font-family: "BBAWfont-italic"; */
     color: #423E2C;
     background-color: #D6D2C2;
 }
@@ -1802,7 +1822,7 @@ app[type="variants"] note{
 
 rdg[type="addition"]{
     content: " [add.] ";
-    font-size: 81%;
+    /* font-size: 81%; */
 }
 
 
@@ -1810,28 +1830,28 @@ rdg[type="addition"]{
 
 rdg[type="omission"]{
     content:" [om.] ";
-    font-size: 81%;
+    /* font-size: 81%; */
 }
 
 /* Homoioteleuton */
 
 rdg[cause="homoioteleuton"]{
     content:" [om. - Homoioteleuton] ";
-    font-size: 81%;
+    /* font-size: 81%; */
 }
 
 /* Homoiarkton */
 
 rdg[cause="homoiarkton"]{
     content:" [om. - Homoiarkton] ";
-    font-size: 81%;
+    /* font-size: 81%; */
 }
 
 /* saut du même */
 
 rdg[cause="saut_du_meme"]{
     content:" [om. - saut du même] ";
-    font-size: 81%;
+    /* font-size: 81%; */
 }
 
 
@@ -1839,39 +1859,39 @@ rdg[cause="saut_du_meme"]{
 
 lem[type="deletion"]{
     content:" [del.] ";
-    font-size: 81%;
+    /* font-size: 81%; */
 }
 
 rdg[type="deletion"]{
     content:" [del.] ";
-    font-size: 81%;
+    /* font-size: 81%; */
 }
 
 /* Nicht lesbarer Text */
 
 rdg[type="illegible"]{
     content:" [illegible] ";
-    font-size: 81%;
+    /* font-size: 81%; */
 }
 
 /* Lücke (Beschädigung) */
 rdg[type="damage"]{
     content:" [damage] ";
-    font-size: 81%;
+    /* font-size: 81%; */
 }
 
 /* Lücke (freigelassen) */
 
 rdg[type="fenestra"]{
     content:" [fenestra] ";
-    font-size: 81%;
+    /* font-size: 81%; */
 }
 
 /* Umstellung */
 
 rdg[type="transposition"]{
     content:" [transp.] ";
-    font-size: 81%;    
+    /* font-size: 81%;     */
 }
 
 
@@ -1879,31 +1899,31 @@ rdg[type="transposition"]{
 
 rdg[type="lacunam_indicavit"]{
     content:" [lacunam_indicavit] ";
-    font-size: 81%;
+    /* font-size: 81%; */
 }
 
 /* Korrektur durch Schreiber/Korrektor */
 
 rdg[varSeq="1"][hand][style]{
     content:" [a.c.] ";
-    font-size: 81%;
+    /* font-size: 81%; */
 }
 
 rdg[varSeq="2"][hand][style]{
     content:" [p.c.] ";
-    font-size: 81%;
+    /* font-size: 81%; */
 }
 
 /* Konjektur */
 
 lem[type="conjecture"]{
     content:" [coni.] ";
-    font-size: 81%;
+    /* font-size: 81%; */
 }
 
 rdg[type="conjecture"]{
         content:" [coni.] ";
-    font-size: 81%;
+    /* font-size: 81%; */
 }
 
 /* Korrektur durch Editor:in */
@@ -1917,7 +1937,7 @@ lem[type="correction"]{
 
 rdg[type="proposition"]{
     content:" [prop.] ";
-    font-size: 81%;
+    /* font-size: 81%; */
 }
 
 /* Variantengruppe */
