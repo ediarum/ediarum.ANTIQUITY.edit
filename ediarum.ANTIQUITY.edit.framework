@@ -8186,78 +8186,22 @@ ANT_remove_attributes</String>
 												</actionMode>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::rdg[@cause=""]</String>
+														<String>ancestor-or-self::app[@type="variants"]//child::rdg[@cause=""]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
 															<entry>
-																<String>elementLocation</String>
-																<String>ancestor-or-self::rdg</String>
-															</entry>
-															<entry>
-																<String>name</String>
+																<String>attributeNames</String>
 																<String>cause</String>
 															</entry>
 															<entry>
-																<String>removeIfEmpty</String>
-																<String>true</String>
-															</entry>
-															<entry>
-																<String>value</String>
-																<String></String>
+																<String>elementLocations</String>
+																<String>ancestor-or-self::app[@type="variants"]//child::rdg[@cause=""]</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
 													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
-													</field>
-												</actionMode>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::rdg[@n]</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>elementLocation</String>
-																<String>ancestor-or-self::rdg</String>
-															</entry>
-															<entry>
-																<String>name</String>
-																<String>n</String>
-															</entry>
-															<entry>
-																<String>removeIfEmpty</String>
-																<String>true</String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
-													</field>
-												</actionMode>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::lem[@n]</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>elementLocation</String>
-																<String>ancestor-or-self::lem</String>
-															</entry>
-															<entry>
-																<String>name</String>
-																<String>n</String>
-															</entry>
-															<entry>
-																<String>removeIfEmpty</String>
-																<String>true</String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
 													</field>
 												</actionMode>
 												<actionMode>
@@ -8357,6 +8301,10 @@ ANT_remove_attributes</String>
 															<entry>
 																<String>elementLocations</String>
 																<String>ancestor-or-self::app[@type="variants"]//child::*[@n="source" or @n="resp" or @n="wit"]</String>
+															</entry>
+															<entry>
+																<String>removeIfEmpty</String>
+																<String>true</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -15860,9 +15808,9 @@ ANT_lem[@copyOf]</String>
 																<String>actionIDs</String>
 																<String>ANT_rdg[@type=conjecture]_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
+ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
 														</serializableOrderedMap>
@@ -15913,6 +15861,7 @@ ANT_@[remove]</String>
 ANT_lem_pers/source/wit
 var_move_caret
 ANT_rdg_pers/source/wit
+ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
 														</serializableOrderedMap>
@@ -15963,6 +15912,7 @@ ANT_@[remove]</String>
 ANT_lem_pers/source/wit
 var_move_caret
 ANT_rdg_pers/source/wit
+ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
 														</serializableOrderedMap>
@@ -16291,12 +16241,10 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_rdg[@type=proposition]_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
-ANT_@[remove]
-</String>
+ANT_@[remove]</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -16347,8 +16295,7 @@ ANT_lem_pers/source/wit
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
-
-</String>
+ANT_@[remove]</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -16490,9 +16437,9 @@ ANT_@[remove]
 																<String>actionIDs</String>
 																<String>ANT_rdg[@type=addition]_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
+ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
 														</serializableOrderedMap>
@@ -16635,9 +16582,9 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_rdg[@type=lacunam_indicavit]_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
+ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
 														</serializableOrderedMap>
@@ -16872,9 +16819,9 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_rdg_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
+ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
 														</serializableOrderedMap>
@@ -23063,9 +23010,9 @@ linkapp</String>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
+ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
 														</serializableOrderedMap>
@@ -23287,7 +23234,6 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@type=addition]_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -23386,7 +23332,6 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@type=conjecture]_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -23485,7 +23430,6 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@type=deletion]_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -23585,7 +23529,6 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@type=lacunam_indicavit]_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -23684,7 +23627,6 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@type=omission]_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -23807,12 +23749,10 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@type=proposition]_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
-ANT_@[remove]
-</String>
+ANT_@[remove]</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -24033,7 +23973,6 @@ ANT_@[remove]
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@wit @type=addition]_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -25319,9 +25258,9 @@ ANT_lem_rdg[@copyOf] -2_wip</String>
 																<String>actionIDs</String>
 																<String>ANT_surround_app_with_app_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
+ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
 														</serializableOrderedMap>
@@ -25754,9 +25693,9 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_rdg[@cause=orthographic]_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
+ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
 														</serializableOrderedMap>
@@ -25995,6 +25934,7 @@ ANT_@[remove]</String>
 ANT_lem_pers/source/wit
 var_move_caret
 ANT_rdg_pers/source/wit
+ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
 														</serializableOrderedMap>
@@ -26283,7 +26223,6 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_rdg[@type=illegible]_new_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -26429,7 +26368,6 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_rdg[@type=transposition]_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -26714,7 +26652,6 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@wit @type=deletion]_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -26813,7 +26750,6 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg_Luecke_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -26912,7 +26848,6 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@type=transposition]_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -27010,9 +26945,9 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@cause=orthographic]_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
+ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
 														</serializableOrderedMap>
@@ -27107,7 +27042,6 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@type=illegible]_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
