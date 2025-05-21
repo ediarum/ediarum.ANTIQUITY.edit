@@ -8344,6 +8344,26 @@ ANT_remove_attributes</String>
 														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
 													</field>
 												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::app[@type="variants"]/child::*[@n="source" or @n="resp" or @n="wit"]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>attributeNames</String>
+																<String>n</String>
+															</entry>
+															<entry>
+																<String>elementLocations</String>
+																<String>ancestor-or-self::app[@type="variants"]//child::*[@n="source" or @n="resp" or @n="wit"]</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
+													</field>
+												</actionMode>
 											</actionMode-array>
 										</field>
 										<field name="enabledInReadOnlyContext">
@@ -13984,6 +14004,58 @@ ANT_writingSession[@n]</String>
 												</actionMode>
 												<actionMode>
 													<field name="xpathCondition">
+														<String>ancestor-or-self::app/child::rdg[@n="resp"] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>URL</String>
+																<String>${currentFileURL}</String>
+															</entry>
+															<entry>
+																<String>attribute name</String>
+																<String>resp</String>
+															</entry>
+															<entry>
+																<String>attribute value</String>
+																<String>$ITEMS</String>
+															</entry>
+															<entry>
+																<String>item rendering</String>
+																<String>$XPATH{/abbr}</String>
+															</entry>
+															<entry>
+																<String>item separator</String>
+																<String> </String>
+															</entry>
+															<entry>
+																<String>item variable</String>
+																<String>#$XPATH{@xml:id}</String>
+															</entry>
+															<entry>
+																<String>multiple selection</String>
+																<String>true</String>
+															</entry>
+															<entry>
+																<String>namespaces</String>
+																<String>tei:http://www.tei-c.org/ns/1.0</String>
+															</entry>
+															<entry>
+																<String>node</String>
+																<String>//tei:person</String>
+															</entry>
+															<entry>
+																<String>xpath to element of the attribute</String>
+																<String>./child::rdg[@n="resp"]</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>org.bbaw.telota.ediarum.RegisterChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
 														<String>ancestor-or-self::rdg[@n="source"] and //TEI[@telota:doctype='edition']</String>
 													</field>
 													<field name="argValues">
@@ -14036,6 +14108,58 @@ ANT_writingSession[@n]</String>
 												</actionMode>
 												<actionMode>
 													<field name="xpathCondition">
+														<String>ancestor-or-self::app/child::rdg[@n="source"] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>URL</String>
+																<String>${currentFileURL}</String>
+															</entry>
+															<entry>
+																<String>attribute name</String>
+																<String>source</String>
+															</entry>
+															<entry>
+																<String>attribute value</String>
+																<String>$ITEMS</String>
+															</entry>
+															<entry>
+																<String>item rendering</String>
+																<String>$XPATH{/abbr}</String>
+															</entry>
+															<entry>
+																<String>item separator</String>
+																<String> </String>
+															</entry>
+															<entry>
+																<String>item variable</String>
+																<String>#$XPATH{@xml:id}</String>
+															</entry>
+															<entry>
+																<String>multiple selection</String>
+																<String>true</String>
+															</entry>
+															<entry>
+																<String>namespaces</String>
+																<String>tei:http://www.tei-c.org/ns/1.0</String>
+															</entry>
+															<entry>
+																<String>node</String>
+																<String>//tei:bibl</String>
+															</entry>
+															<entry>
+																<String>xpath to element of the attribute</String>
+																<String>./child::rdg[@n="source"]</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>org.bbaw.telota.ediarum.RegisterChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
 														<String>ancestor-or-self::rdg[@n="wit"] and //TEI[@telota:doctype='edition']</String>
 													</field>
 													<field name="argValues">
@@ -14079,6 +14203,58 @@ ANT_writingSession[@n]</String>
 															<entry>
 																<String>xpath to element of the attribute</String>
 																<String>ancestor-or-self::rdg[@n="wit"]</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>org.bbaw.telota.ediarum.RegisterChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::app/child::rdg[@n="wit"] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>URL</String>
+																<String>${currentFileURL}</String>
+															</entry>
+															<entry>
+																<String>attribute name</String>
+																<String>wit</String>
+															</entry>
+															<entry>
+																<String>attribute value</String>
+																<String>$ITEMS</String>
+															</entry>
+															<entry>
+																<String>item rendering</String>
+																<String>$XPATH{/abbr}</String>
+															</entry>
+															<entry>
+																<String>item separator</String>
+																<String> </String>
+															</entry>
+															<entry>
+																<String>item variable</String>
+																<String>#$XPATH{@xml:id}</String>
+															</entry>
+															<entry>
+																<String>multiple selection</String>
+																<String>true</String>
+															</entry>
+															<entry>
+																<String>namespaces</String>
+																<String>tei:http://www.tei-c.org/ns/1.0</String>
+															</entry>
+															<entry>
+																<String>node</String>
+																<String>//tei:witness</String>
+															</entry>
+															<entry>
+																<String>xpath to element of the attribute</String>
+																<String>./child::rdg[@n="wit"]</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -15735,10 +15911,8 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_rdg[@wit @type=addition]_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
-ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
 														</serializableOrderedMap>
@@ -15787,10 +15961,8 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_rdg[@type=omission]_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
-ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
 														</serializableOrderedMap>
@@ -16172,7 +16344,6 @@ ANT_@[remove]
 																<String>actionIDs</String>
 																<String>ANT_rdg[@type=deletion]_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -25822,10 +25993,8 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_rdg[@wit @type=deletion]_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
-ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
 														</serializableOrderedMap>
