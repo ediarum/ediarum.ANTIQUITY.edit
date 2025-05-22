@@ -54,7 +54,7 @@ TEI {
 teiHeader {
     padding: 0 0 1em 0;
     border-bottom: 1px #000000 solid;
-    font-family: "BBAWfont-italic";
+    /*font-family: "BBAWfont-italic";*/
 
 }
 
@@ -815,7 +815,7 @@ text pb[n]:after,
 text cb[n]:after,
 text gb[n]:after{
     content: "(" attr(n) ")\A";
-    font-family: "BBAWfont-italic";
+    /*font-family: "BBAWfont-italic";*/
     color: gray;
 }
 
@@ -823,33 +823,33 @@ text pb[n][edRef]:after,
 text cb[n][edRef]:after,
 text gb[n][edRef]:after {
   content: "(" attr(n) ") (" attr(edRef) ")\A";
-  font-family: "BBAWfont-italic";
+  /*font-family: "BBAWfont-italic";*/
   color: gray;
 }
 
 text pb[facs]:after,
 text gb[facs]:after{
     content: "(folio)";
-    font-family: "BBAWfont-italic";
+    /*font-family: "BBAWfont-italic";*/
 }
 
 text pb[facs][edRef]:after,
 text gb[facs][edRef]:after {
   content: "(folio) (" attr(edRef) ")";
-  font-family: "BBAWfont-italic";
+  /*font-family: "BBAWfont-italic";*/
 }
 
 text pb[n][facs]:after,
 text gb[n][facs]:after
 {
     content: "(" attr(n) ")";
-    font-family: "BBAWfont-italic";
+    /*font-family: "BBAWfont-italic";*/
 }
 
 text pb[n][facs][edRef]:after,
 text gb[n][facs][edRef]:after {
   content: "(" attr(n) ") (" attr(edRef) ")";
-  font-family: "BBAWfont-italic";
+  /*font-family: "BBAWfont-italic";*/
 }
 
 text pb[facs]:after,
@@ -960,7 +960,7 @@ app supplied:after {
 
 TEI[telota|doctype="transcripton"] text supplied[cert="low"]:before {
     content: "zu ergänzen wohl [";
-    font-family: "BBAWfont-italic";
+    /*font-family: "BBAWfont-italic";*/
     color: gray;
 }
 
@@ -1068,7 +1068,7 @@ text damage:after {
 
 quote ex,
 text ex {
-    font-family: "BBAWfont-italic";
+    /*font-family: "BBAWfont-italic";*/
     -oxy-display-tags: none;
 }
 

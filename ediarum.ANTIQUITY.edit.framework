@@ -20166,7 +20166,7 @@ ANT_speaker</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String></String>
+														<String>//TEI[@telota:doctype="transcription"]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -20209,6 +20209,62 @@ ANT_speaker</String>
 															<entry>
 																<String>node</String>
 																<String>//tei:fileDesc/tei:titleStmt//tei:respStmt/tei:persName</String>
+															</entry>
+															<entry>
+																<String>schemaAware</String>
+																<String>false</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>org.bbaw.telota.ediarum.RegisterInsertFragmentOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>//TEI[@telota:doctype="edition"]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>URL</String>
+																<String>${currentFileURL}</String>
+															</entry>
+															<entry>
+																<String>element</String>
+																<String>&lt;change xmlns="http://www.tei-c.org/ns/1.0" when="${date(yyyy-MM-dd)}" who="$ITEMS">&lt;/change></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>//revisionDesc</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as first child</String>
+															</entry>
+															<entry>
+																<String>item rendering</String>
+																<String>$XPATH{.}</String>
+															</entry>
+															<entry>
+																<String>item separator</String>
+																<String> </String>
+															</entry>
+															<entry>
+																<String>item variable</String>
+																<String>#$XPATH{@xml:id}</String>
+															</entry>
+															<entry>
+																<String>multiple selection</String>
+																<String>false</String>
+															</entry>
+															<entry>
+																<String>namespaces</String>
+																<String>tei:http://www.tei-c.org/ns/1.0</String>
+															</entry>
+															<entry>
+																<String>node</String>
+																<String>//tei:fileDesc/tei:titleStmt//tei:editor/tei:persName</String>
 															</entry>
 															<entry>
 																<String>schemaAware</String>
@@ -26154,7 +26210,6 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_rdg_Luecke_1
 ANT_lem_pers/source/wit
-ANT_@[remove]
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
