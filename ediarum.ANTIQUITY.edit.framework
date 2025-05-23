@@ -14432,7 +14432,7 @@ ANT_conjecture_2
 															</entry>
 															<entry>
 																<String>element</String>
-																<String>&lt;lem xmlns="http://www.tei-c.org/ns/1.0" resp="$ITEMS" type="conjecture">${ask('Korrektur eintragen', generic, ' ')}&lt;/lem></String>
+																<String>&lt;lem xmlns="http://www.tei-c.org/ns/1.0" resp="$ITEMS" type="correction">${ask('Korrektur eintragen', generic, ' ')}&lt;/lem></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
