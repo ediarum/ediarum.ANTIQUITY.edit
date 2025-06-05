@@ -10135,10 +10135,10 @@ ANT_moveCaret</String>
 											<String>fügt eine Textklasse ein oder ändert sie</String>
 										</field>
 										<field name="largeIconPath">
-											<String></String>
+											<String>${framework}/icons/update_24.png</String>
 										</field>
 										<field name="smallIconPath">
-											<String></String>
+											<String>${framework}/icons/update_16.png</String>
 										</field>
 										<field name="accessKey">
 											<String></String>
@@ -10150,7 +10150,7 @@ ANT_moveCaret</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>not(//profileDesc//textClass/keywords)</String>
+														<String>not(//keywords[@scheme="#comphistsem"]/term)</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -10167,13 +10167,13 @@ ANT_textClass_02</String>
 												</actionMode>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>//profileDesc//textClass/keywords</String>
+														<String>//keywords[@scheme="#comphistsem"]/term</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
 															<entry>
 																<String>actionIDs</String>
-																<String>ANT_removeElements
+																<String>ANT_textClass_03
 ANT_textClass_01
 ANT_textClass_02</String>
 															</entry>
@@ -10738,7 +10738,7 @@ ${ask('Endatum im Format JJJJ-MM-TT')}</String>
 											<String>Textklasse 01: insert</String>
 										</field>
 										<field name="description">
-											<String>Teil einer MultipleAction: insert Textklasse 1</String>
+											<String>Teil einer MultipleAction</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -10756,7 +10756,7 @@ ${ask('Endatum im Format JJJJ-MM-TT')}</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String></String>
+														<String>not(//keywords[@scheme="#comphistsem"]/term) and not(//keywords[@scheme="#editionstatus"])</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -10777,6 +10777,60 @@ ${ask('Endatum im Format JJJJ-MM-TT')}</String>
 															<entry>
 																<String>insertPosition</String>
 																<String>Inside as last child</String>
+															</entry>
+															<entry>
+																<String>item rendering</String>
+																<String>$XPATH{//label}</String>
+															</entry>
+															<entry>
+																<String>item separator</String>
+																<String> </String>
+															</entry>
+															<entry>
+																<String>item variable</String>
+																<String>$XPATH{//label}</String>
+															</entry>
+															<entry>
+																<String>multiple selection</String>
+																<String>false</String>
+															</entry>
+															<entry>
+																<String>namespaces</String>
+																<String>tei:http://www.tei-c.org/ns/1.0</String>
+															</entry>
+															<entry>
+																<String>node</String>
+																<String>//tei:list[@type="text_class"]//tei:item</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>org.bbaw.telota.ediarum.RegisterInsertFragmentOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>not(//keywords[@scheme="#comphistsem"]/term) and //keywords[@scheme="#editionstatus"]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>URL</String>
+																<String>${framework(ediarum.ANTIQUITY.edit)}/resources/textTypeClasses.xml</String>
+															</entry>
+															<entry>
+																<String>element</String>
+																<String>&lt;keywords xmlns="http://www.tei-c.org/ns/1.0" scheme="#comphistsem">
+  &lt;term>$ITEMS&lt;/term>
+&lt;/keywords></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>//textClass</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as first child</String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
@@ -19727,13 +19781,13 @@ ANT_moveCaret</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>//keywords</String>
+														<String>//keywords[@scheme="#comphistsem"]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
 															<entry>
 																<String>elementLocation</String>
-																<String>//keywords</String>
+																<String>//keywords[@scheme="#comphistsem"]</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -19749,13 +19803,13 @@ ANT_moveCaret</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>ANT_textClass_delete</String>
+											<String>ANT_textClass_03</String>
 										</field>
 										<field name="name">
 											<String>Textklasse löschen</String>
 										</field>
 										<field name="description">
-											<String>löscht eine Textklasse</String>
+											<String>löscht die Textklasse(n)</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -19773,7 +19827,7 @@ ANT_moveCaret</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>//profileDesc//textClass/keywords</String>
+														<String>//keywords[@scheme="#comphistsem"]/term</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -27233,6 +27287,193 @@ ANT_@[remove]</String>
 											<Boolean>false</Boolean>
 										</field>
 									</action>
+									<action>
+										<field name="id">
+											<String>ANT_keywords[editionstatus]</String>
+										</field>
+										<field name="name">
+											<String>Editionstatus</String>
+										</field>
+										<field name="description">
+											<String>Editionsstatus setzen und/oder ändern</String>
+										</field>
+										<field name="largeIconPath">
+											<String>${framework}/icons/update_24.png</String>
+										</field>
+										<field name="smallIconPath">
+											<String>${framework}/icons/update_16.png</String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>//keywords[@scheme="#comphistsem"] and not(//keywords[@scheme="#editionstatus"]/term)</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>actionIDs</String>
+																<String>ANT_keywords[editionstatus]_01</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>//keywords[@scheme="#editionstatus"]/term</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>actionIDs</String>
+																<String>ANT_keywords[editionstatus]_02
+ANT_keywords[editionstatus]_01</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_keywords[editionstatus]_01</String>
+										</field>
+										<field name="name">
+											<String>Editionstatus 01: insert</String>
+										</field>
+										<field name="description">
+											<String>Teil einer multipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>//keywords[@scheme="#comphistsem"] and not(//keywords[@scheme="#editionstatus"]/term)</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>URL</String>
+																<String>${framework(ediarum.ANTIQUITY.edit)}/resources/editionstatus.xml</String>
+															</entry>
+															<entry>
+																<String>element</String>
+																<String>&lt;term xmlns="http://www.tei-c.org/ns/1.0">$ITEMS&lt;/term></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>//keywords[@scheme="#editionstatus"]</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as first child</String>
+															</entry>
+															<entry>
+																<String>item rendering</String>
+																<String>$XPATH{/label}</String>
+															</entry>
+															<entry>
+																<String>item separator</String>
+																<String> </String>
+															</entry>
+															<entry>
+																<String>item variable</String>
+																<String>$XPATH{/label}</String>
+															</entry>
+															<entry>
+																<String>namespaces</String>
+																<String>tei:http://www.tei-c.org/ns/1.0</String>
+															</entry>
+															<entry>
+																<String>node</String>
+																<String>//tei:list[@type="editionstatus"]//tei:item</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>org.bbaw.telota.ediarum.RegisterInsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_keywords[editionstatus]_02</String>
+										</field>
+										<field name="name">
+											<String>Editionstatus 02: delete</String>
+										</field>
+										<field name="description">
+											<String>Teil einer multipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>//keywords[@scheme="#editionstatus"]/term</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>elementLocation</String>
+																<String>//keywords[@scheme="#editionstatus"]/term</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.DeleteElementOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
 								</action-array>
 							</field>
 							<field name="menubarDescriptor">
@@ -27490,7 +27731,7 @@ ANT_@[remove]</String>
 																	</menuItem>
 																	<menuItem>
 																		<field name="actionID">
-																			<String>ANT_textClass_delete</String>
+																			<String>ANT_textClass_03</String>
 																		</field>
 																	</menuItem>
 																</menuEntry-array>
@@ -27499,6 +27740,11 @@ ANT_@[remove]</String>
 																<null/>
 															</field>
 														</menu>
+														<menuItem>
+															<field name="actionID">
+																<String>ANT_keywords[editionstatus]</String>
+															</field>
+														</menuItem>
 														<menuItem>
 															<field name="actionID">
 																<String>ANT_respStmt</String>

@@ -26,7 +26,7 @@ This file is part of ediarum.PTA.edit.
       </textClass>
     -->
     
-    <xsl:template match="tei:keywords">
+    <xsl:template match="tei:keywords[@scheme='#comphistsem']">
         <xsl:variable name="terms" select="tokenize(./tei:term, '-')"/>
         <keywords>
             <xsl:copy-of select="@*"/>

@@ -239,10 +239,26 @@ textClass:empty{
     border: solid 2px;
 }
 
-keywords:before{
-    content: "Textklasse(n):";
+keywords[scheme="#comphistsem"]:before{
+    content: "Textklasse(n):" oxy_editor(type, button, actionID, ANT_textClass, transparent, true, color, black, text-align, right);
     font-weight:bold;
 }
+
+keywords[scheme="#editionstatus"]:before{
+    content: "Editionsstatus " oxy_editor(type, button, actionID, ANT_keywords\[editionstatus\], transparent, true, color, black, text-align, right);
+    font-weight:bold;
+}
+
+keywords[scheme="#editionstatus"] term{
+    -oxy-editable:false;
+}
+
+/*keywords[scheme="#editionstatus"] term:after{
+    content: oxy_editor(type, button, actionID, ANT_keyword\[editionstatus\], transparent, true, color, black, text-align, right);
+    font-weight:bold;
+}*/
+
+
 textClass keywords{
     margin-top:1em;
 }
