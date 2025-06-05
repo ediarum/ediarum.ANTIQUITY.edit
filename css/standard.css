@@ -638,7 +638,7 @@ ref[target]{
 }
 
 ref[target]:after {
-  content: oxy_concat('(', attr('target'), ')');
+  content: oxy_concat('(', attr(target), ')');
   font-size: 0.9em;
 }
 
@@ -647,7 +647,7 @@ ref[cRef] {
 }
 
 ref[cRef]:after {
-  content: oxy_concat('(', attr('cRef') ,')');
+  content: oxy_concat('(', attr(cRef) ,')');
   font-size: 0.9em;
 }
 
