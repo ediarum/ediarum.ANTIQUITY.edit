@@ -789,6 +789,14 @@ text p {
     margin: 0 0 1em 0;
 }
 
+text lb[resp='technical'] {
+    display: inline;
+}
+
+text lb[resp='technical']:before {
+    content:"";
+}
+
 text lb {
     display: inline;
     -oxy-display-tags: none;            
