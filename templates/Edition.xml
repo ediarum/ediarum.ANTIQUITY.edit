@@ -130,7 +130,10 @@
         <date/>
         <placeName/>
       </creation>
-      <textClass/>
+      <textClass>
+        <keywords scheme="#comphistsem"/>
+        <keywords scheme="#editionstatus"/>
+      </textClass>
     </profileDesc>
     <revisionDesc status="draft">
       <listChange>

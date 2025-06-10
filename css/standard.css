@@ -51,11 +51,11 @@ TEI {
 
 /* ################ teiHeader ############ */
 
+
 teiHeader {
     padding: 0 0 1em 0;
     border-bottom: 1px #000000 solid;
     /*font-family: "BBAWfont-italic";*/
-
 }
 
 titleStmt {
@@ -229,14 +229,10 @@ titleStmt author:empty,
 publicationStmt date:empty,
 profileDesc creation date:empty,
 publicationStmt idno:empty,
-profileDesc creation placeName:empty{
+profileDesc creation placeName:empty,
+keywords[scheme="#comphistsem"]:empty,
+keywords[scheme="#editionstatus"]:empty{
     background-color:#abbcff;
-}
-
-
-textClass:empty{
-    content: oxy_editor(type, button, actionID, ANT_textClass, transparent, true, color, black, text-align, right);
-    border: solid 2px;
 }
 
 keywords[scheme="#comphistsem"]:before{
