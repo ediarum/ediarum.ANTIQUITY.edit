@@ -19,6 +19,8 @@ along with ediarum.ANTIQUITY.edit. If not, see <http://www.gnu.org/licenses/>.
 
 @import url("reading_view.css");
 @namespace oxy "http://www.oxygenxml.com/extensions/author";
+@namespace xml "http://www.w3.org/XML/1998/namespace";
+@namespace telota "http://www.telota.de";
 
 
 oxy|comment,
@@ -36,8 +38,6 @@ oxy|processing-instruction[oxy_comment_start]
 /* Zitat */
 
 quote{
-    background-color:yellow !important;
-    
     -oxy-placeholder-content:"[Zitat eintragen]"   
 }
 
@@ -45,26 +45,38 @@ quote{
 /* Pseudo-Zitat */
 
 seg[type="psq"]{
-    background-color:yellow;
-    
     -oxy-placeholder-content:"[Pseudo-Zitat eintragen]"
 }
 /* Anspielung */
 
 seg[type="allusion"]{
-    background-color:yellow;
-   
     -oxy-placeholder-content:"[Text der Anspielung eintragen]"
 }
 
 seg[type="similar"]{
-    background-color:yellow;
-    
     -oxy-placeholder-content:"[Text der Simile eintragen]"
 }
 
 seg[type="source"]{
-    background-color:yellow;
-   
     -oxy-placeholder-content:"[Text der Quelle eintragen]"
+}
+
+
+
+TEI[telota|doctype="edition"] cit{
+    background-color: #CBCF8F;
+}
+
+TEI[telota|doctype="edition"] quote,
+TEI[telota|doctype="edition"] cit ref,
+TEI[telota|doctype="edition"] cit quote,
+TEI[telota|doctype="edition"] seg[type="psq"],
+TEI[telota|doctype="edition"] seg[type="allusion"],
+TEI[telota|doctype="edition"] seg[type="similar"],
+TEI[telota|doctype="edition"] seg[type="source"]
+{
+    background-color:#ffee93;
+    padding-left: 10px; 
+    padding-right: 10px; 
+    padding-bottom: 6px;
 }

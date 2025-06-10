@@ -62,24 +62,13 @@
 									</cssFile>
 									<cssFile>
 										<field name="href">
-											<String>${framework}/css/editorial_view.css</String>
-										</field>
-										<field name="title">
-											<String>Redaktionsansicht</String>
-										</field>
-										<field name="alternate">
-											<Boolean>true</Boolean>
-										</field>
-									</cssFile>
-									<cssFile>
-										<field name="href">
 											<String>${framework}/css/plus_quotes.css</String>
 										</field>
 										<field name="title">
 											<String>+ Zitate und Quellen</String>
 										</field>
 										<field name="alternate">
-											<Boolean>false</Boolean>
+											<Boolean>true</Boolean>
 										</field>
 									</cssFile>
 									<cssFile>
@@ -88,6 +77,17 @@
 										</field>
 										<field name="title">
 											<String>+ Varianten</String>
+										</field>
+										<field name="alternate">
+											<Boolean>true</Boolean>
+										</field>
+									</cssFile>
+									<cssFile>
+										<field name="href">
+											<String>${framework}/css/editorial_view.css</String>
+										</field>
+										<field name="title">
+											<String>Redaktionsansicht</String>
 										</field>
 										<field name="alternate">
 											<Boolean>false</Boolean>

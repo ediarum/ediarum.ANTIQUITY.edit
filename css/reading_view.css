@@ -19,6 +19,8 @@ along with ediarum.ANTIQUITY.edit. If not, see <http://www.gnu.org/licenses/>.
 
 @import url("standard.css");
 @namespace oxy "http://www.oxygenxml.com/extensions/author";
+@namespace xml "http://www.w3.org/XML/1998/namespace";
+@namespace telota "http://www.telota.de";
 
 
 oxy|comment,
@@ -156,3 +158,22 @@ app[type="variants"] rdg[source]:after {
 app[type="variants"] rdg[resp]:after {
       content: none;
 }
+
+TEI[telota|doctype="edition"] cit,
+TEI[telota|doctype="edition"] quote,
+TEI[telota|doctype="edition"] cit ref,
+TEI[telota|doctype="edition"] cit quote,
+TEI[telota|doctype="edition"] seg[type="psq"],
+TEI[telota|doctype="edition"] seg[type="allusion"],
+TEI[telota|doctype="edition"] seg[type="similar"],
+TEI[telota|doctype="edition"] seg[type="source"]
+{
+    background-color:transparent;
+}
+
+
+
+
+
+
+
