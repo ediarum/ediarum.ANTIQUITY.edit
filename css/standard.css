@@ -219,6 +219,18 @@ msIdentifier[xml|id='_']{
     content: oxy_editor(type,button,actionID,ANT_create_msIdentifier_xml-id); 
 }
 
+msIdentifier[xml|id][corresp]:after {
+  content: "\A Sigle: " attr(xml|id) ", ID: " attr(corresp);
+}
+
+msIdentifier[xml|id]:after {
+  content: "\A Sigle: " attr(xml|id);
+}
+
+msIdentifier[corresp]:after {
+  content: "\A ID: " attr(corresp);
+}
+
 
 sourceDesc msDesc settlement:empty,
 sourceDesc msDesc repository:empty,
@@ -957,7 +969,8 @@ text hi[rend="underline"] del{
 /* Publishers editing */
 TEI[telota|doctype="transcripton"] quote supplied,
 TEI[telota|doctype="transcripton"] text supplied,
-app supplied{
+app supplied,
+supplied{
     /* font-family: "BBAWfont-italic"; */
     background-color: #e0e0e0;
     -oxy-display-tags: none;    
@@ -965,21 +978,23 @@ app supplied{
 
 TEI[telota|doctype="transcripton"] quote supplied:before,
 TEI[telota|doctype="transcripton"] text supplied:before,
-app supplied:before  {
-    content: "{";
+app supplied:before,
+supplied:before  {
+    content: "⟨";
     font-style: normal;
 }
 
 TEI[telota|doctype="transcripton"] quote supplied:after,
 TEI[telota|doctype="transcripton"] text supplied:after,
-app supplied:after {
-    content: "}";
+app supplied:after,
+ supplied:after{
+    content: "⟩";
     font-style: normal;
 }
 
 
 TEI[telota|doctype="transcripton"] text supplied[cert="low"]:before {
-    content: "zu ergänzen wohl [";
+    content: "zu ergänzen wohl ⟨";
     /*font-family: "BBAWfont-italic";*/
     color: gray;
 }
@@ -988,6 +1003,18 @@ TEI[telota|doctype="transcripton"] quote surplus,
 TEI[telota|doctype="transcripton"] text surplus {
     text-decoration: line-through;
     color: #395B8C;
+}
+
+TEI[telota|doctype="transcripton"] quote surplus:before,
+TEI[telota|doctype="transcripton"] text surplus:before {
+  content: "[";
+  color: #395B8C;
+}
+
+TEI[telota|doctype="transcripton"] quote surplus:after,
+TEI[telota|doctype="transcripton"] text surplus:after {
+  content: "]";
+  color: #395B8C;
 }
 
 quote choice,
@@ -1330,7 +1357,7 @@ div[type='textpart'][subtype='commented']:before{
 }
 
 TEI[telota|doctype='transcription'] div[type='textpart']:after{
-    content: oxy_editor(type, button, actionID, ANT_writingSession_transcription, transparent, true, color, black, text-align, right)" ";
+    content: oxy_editor(type, button, actionID, ANT_writingSession_transcription_all, transparent, true, color, black, text-align, right)" ";
     display:block;
 }
 
@@ -1650,6 +1677,28 @@ text app[type="variants"] rdg app{
     margin-left:1em;
 } 
 
+app[type="variants"][xml|id]:before {
+    content: "Id: " attr(xml|id);
+}
+
+app[type="variants"][xml|id][next]:before {
+    display: block;
+    content: "ID: " attr(xml|id) " | Verkn. mit: " attr(next);
+    text-align: right;
+    color: #423E2C;
+    font-size: 91%;
+    link: attr(next);
+}
+
+app[type="variants"][xml|id][prev]:before {
+    display: block;
+    content: "ID: " attr(xml|id) " | Verkn. mit: " attr(prev);
+    text-align: right;
+    color: #423E2C;
+    font-size: 91%;
+    link: attr(prev);
+}
+
 app[type="variants"] rdg {
     /*background-color: LavenderBlush;*/
     border-style: dashed;
@@ -1811,6 +1860,88 @@ app[type="variants"] rdg[source]:after {
 app[type="variants"] rdg[resp]:after {
     content: " ("attr(resp)") ";
     font-size: 81%;
+}
+
+/* Ergänzungen für varSeq und hand */
+
+app[type="variants"] rdg[varSeq]:after {
+  content: " "attr(varSeq)". Fassung) ";
+  font-size: 81%;
+}
+
+app[type="variants"] rdg[wit][source][resp][varSeq]:after {
+  content: " (" attr(wit)"; " attr(source) attr(resp)"; "attr(varSeq)". Fassung) ";
+  font-size: 81%;
+}
+
+app[type="variants"] rdg[wit][source][varSeq]:after {
+  content: " (" attr(wit)"; " attr(source)"; "attr(varSeq)". Fassung) ";
+  font-size: 81%;
+}
+
+app[type="variants"] rdg[wit][resp][varSeq]:after {
+  content: " (" attr(wit)"; " attr(resp)"; "attr(varSeq)". Fassung) ";
+  font-size: 81%;
+}
+
+app[type="variants"] rdg[source][resp][varSeq]:after {
+  content: " (" attr(resp)"; " attr(source)"; "attr(varSeq)". Fassung) ";
+  font-size: 81%;
+}
+
+app[type="variants"] rdg[wit][varSeq]:after {
+  content: " (" attr(wit)"; "attr(varSeq)". Fassung) ";
+  font-size: 81%;
+}
+
+app[type="variants"] rdg[source][varSeq]:after {
+  content: " (" attr(source)"; "attr(varSeq)". Fassung) ";
+  font-size: 81%;
+}
+
+app[type="variants"] rdg[resp][varSeq]:after {
+  content: " (" attr(resp)"; "attr(varSeq)". Fassung) ";
+  font-size: 81%;
+}
+
+app[type="variants"] rdg[wit][source][resp][varSeq][hand]:after {
+  content: " (" attr(wit)"; " attr(source) attr(resp)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
+  font-size: 81%;
+}
+
+app[type="variants"] rdg[wit][source][varSeq][hand]:after {
+  content: " (" attr(wit)"; " attr(source)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
+  font-size: 81%;
+}
+
+app[type="variants"] rdg[wit][resp][varSeq][hand]:after {
+  content: " (" attr(wit)"; " attr(resp)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
+  font-size: 81%;
+}
+
+app[type="variants"] rdg[source][resp][varSeq][hand]:after {
+  content: " (" attr(resp)"; " attr(source)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
+  font-size: 81%;
+}
+
+app[type="variants"] rdg[wit][varSeq][hand]:after {
+  content: " (" attr(wit)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
+  font-size: 81%;
+}
+
+app[type="variants"] rdg[source][varSeq][hand]:after {
+  content: " (" attr(source)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
+  font-size: 81%;
+}
+
+app[type="variants"] rdg[resp][varSeq][hand]:after {
+  content: " (" attr(resp)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
+  font-size: 81%;
+}
+
+app[type="variants"] rdg[varSeq][hand]:after {
+  content: " ("attr(varSeq)". Fassung, " attr(hand) ") ";
+  font-size: 81%;
 }
 
 /* Kommentierung der Variante note & witDetail */

@@ -7829,7 +7829,7 @@ or ancestor-or-self::quote and //TEI[@telota:doctype='transcription']</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>element</String>
-																<String>&lt;unclear xmlns="http://www.tei-c.org/ns/1.0"/></String>
+																<String>&lt;unclear xmlns="http://www.tei-c.org/ns/1.0" reason="${ask('Grund der unsicheren Lesung:', combobox, ('damage':'physische Beschädigung';'illegible':'nicht lesbar';'retraced':'Text nachgezeichnet'), 'physische Beschädigung')}" cert="${ask('Wahrscheinlichkeit dass Lesart zutrifft:', combobox, ('low':'geringe Sicherheit der Lesart';'high':'hohe Sicherheit der Lesart';), 'geringe Sicherheit der Lesart')}"/></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -9120,10 +9120,10 @@ ANT_moveCaret</String>
 											<String>ANT_writingSession_transcription</String>
 										</field>
 										<field name="name">
-											<String>Neue Sektion beginnen (Transkription)</String>
+											<String>ANT_writingSession_transcription</String>
 										</field>
 										<field name="description">
-											<String>Weiterere Sektion in der Transkription beginnen</String>
+											<String>Teil einer MultipleAction</String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/new_section_24.png</String>
@@ -9147,7 +9147,7 @@ ANT_moveCaret</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;div  xmlns="http://www.tei-c.org/ns/1.0"  type="textpart" subtype="${ask('Art des Unterabschnitts', combobox, ('section':'Fließtext';'fragment':'fragmentarische Überlieferung';'commented':'Kommentar';'commentary':'vergleichbarer Text';), 'section')}">&lt;head>&lt;title>&lt;/title>&lt;/head>&lt;p>&lt;/p>&lt;/div></String>
+																<String>&lt;div  xmlns="http://www.tei-c.org/ns/1.0"  type="textpart" subtype="${ask('Art des Unterabschnitts', combobox, ('section':'Fließtext';'fragment':'fragmentarische Überlieferung';'commented':'Kommentar';'commentary':'vergleichbarer Text';), 'section')}" n="${answer(@subtype)}">&lt;head>&lt;title>&lt;/title>&lt;/head>&lt;p>&lt;/p>&lt;/div></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -19689,7 +19689,7 @@ ANT_moveCaret</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::text and //TEI[@telota:doctype='transcription']</String>
+														<String>ancestor-or-self::text and //TEI[@telota:doctype='transcription' or @telota:doctype='edition']</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -20818,7 +20818,7 @@ ANT_delete_helperStructure</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::rdg</String>
+														<String>ancestor-or-self::rdg[1]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -20828,7 +20828,7 @@ ANT_delete_helperStructure</String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
-																<String>ancestor-or-self::rdg</String>
+																<String>ancestor-or-self::rdg[1]</String>
 															</entry>
 															<entry>
 																<String>insertPosition</String>
@@ -20842,7 +20842,7 @@ ANT_delete_helperStructure</String>
 												</actionMode>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::lem</String>
+														<String>ancestor-or-self::lem[1]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -20852,7 +20852,7 @@ ANT_delete_helperStructure</String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
-																<String>ancestor-or-self::lem</String>
+																<String>ancestor-or-self::lem[1]</String>
 															</entry>
 															<entry>
 																<String>insertPosition</String>
@@ -20896,7 +20896,7 @@ ANT_delete_helperStructure</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::witDetail[./preceding-sibling::rdg[1]]</String>
+														<String>ancestor-or-self::witDetail[./preceding-sibling::rdg[1][@wit]]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -20924,7 +20924,7 @@ ANT_delete_helperStructure</String>
 												</actionMode>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::witDetail[./preceding-sibling::lem[1]]</String>
+														<String>ancestor-or-self::witDetail[./preceding-sibling::lem[1][@wit]]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -20943,6 +20943,62 @@ ANT_delete_helperStructure</String>
 															<entry>
 																<String>value</String>
 																<String>${ask('Zeugen auswählen', editable_combobox, (${xpath_eval(for $wit in tokenize(./preceding-sibling::lem[1]/@wit, " ") return "'" || $wit || "':'" || $wit || "';")}), '')}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::witDetail[./preceding-sibling::rdg[1][@resp]]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>elementLocation</String>
+																<String>.</String>
+															</entry>
+															<entry>
+																<String>name</String>
+																<String>resp</String>
+															</entry>
+															<entry>
+																<String>removeIfEmpty</String>
+																<String>false</String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>${ask('Konjektor auswählen', editable_combobox, (${xpath_eval(for $resp in tokenize(./preceding-sibling::lem[1]/@resp, " ") return "'" || $resp || "':'" || $resp || "';")}), '')}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::witDetail[./preceding-sibling::lem[1][@resp]]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>elementLocation</String>
+																<String>.</String>
+															</entry>
+															<entry>
+																<String>name</String>
+																<String>resp</String>
+															</entry>
+															<entry>
+																<String>removeIfEmpty</String>
+																<String>false</String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>${ask('Konjektor auswählen', editable_combobox, (${xpath_eval(for $resp in tokenize(./preceding-sibling::lem[1]/@resp, " ") return "'" || $resp || "':'" || $resp || "';")}), '')}</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -27501,6 +27557,99 @@ ANT_keywords[editionstatus]_01</String>
 											<Boolean>false</Boolean>
 										</field>
 									</action>
+									<action>
+										<field name="id">
+											<String>ANT_writingSession_transcription_all</String>
+										</field>
+										<field name="name">
+											<String>Neue Sektion beginnen (Transkription)</String>
+										</field>
+										<field name="description">
+											<String>Weiterere Sektion in der Transkription beginnen</String>
+										</field>
+										<field name="largeIconPath">
+											<String>${framework}/icons/new_section_24.png</String>
+										</field>
+										<field name="smallIconPath">
+											<String>${framework}/icons/new_section_16.png</String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>oxy:allows-child-element("div") and //TEI[@telota:doctype="transcription"]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>actionIDs</String>
+																<String>ANT_writingSession_transcription
+ANT_writingSession[@n]</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_symbol_symbols_08</String>
+										</field>
+										<field name="name">
+											<String>Apostroph</String>
+										</field>
+										<field name="description">
+											<String>Fügt das Satzzeichen U+2019; ein.</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String></String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&amp;#x2019;</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
 								</action-array>
 							</field>
 							<field name="menubarDescriptor">
@@ -28588,6 +28737,11 @@ ANT_keywords[editionstatus]_01</String>
 															<toolbarItem>
 																<field name="actionID">
 																	<String>ANT_symbol_symbols_07</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_symbol_symbols_08</String>
 																</field>
 															</toolbarItem>
 														</toolbarEntry-array>
