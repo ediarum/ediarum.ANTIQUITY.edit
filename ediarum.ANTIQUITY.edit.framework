@@ -54,7 +54,7 @@
 											<String>${framework}/css/reading_view.css</String>
 										</field>
 										<field name="title">
-											<String>Leseansicht</String>
+											<String>Leseansicht (Testphase)</String>
 										</field>
 										<field name="alternate">
 											<Boolean>false</Boolean>
@@ -65,7 +65,7 @@
 											<String>${framework}/css/plus_quotes.css</String>
 										</field>
 										<field name="title">
-											<String>+ Zitate und Quellen</String>
+											<String>+ Zitate und Quellen (Testphase)</String>
 										</field>
 										<field name="alternate">
 											<Boolean>true</Boolean>
@@ -76,7 +76,7 @@
 											<String>${framework}/css/plus_variants.css</String>
 										</field>
 										<field name="title">
-											<String>+ Varianten</String>
+											<String>+ Varianten (Testphase)</String>
 										</field>
 										<field name="alternate">
 											<Boolean>true</Boolean>
@@ -87,7 +87,7 @@
 											<String>${framework}/css/editorial_view.css</String>
 										</field>
 										<field name="title">
-											<String>Redaktionsansicht</String>
+											<String>Redaktionsansicht (Testphase)</String>
 										</field>
 										<field name="alternate">
 											<Boolean>false</Boolean>
