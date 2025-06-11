@@ -806,7 +806,8 @@ text lb[resp='technical'] {
 }
 
 text lb[resp='technical']:before {
-    content:"";
+    content:" | ";
+    color:grey;
 }
 
 text lb {
