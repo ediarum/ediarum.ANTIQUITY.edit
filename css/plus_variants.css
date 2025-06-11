@@ -19,355 +19,140 @@ along with ediarum.ANTIQUITY.edit. If not, see <http://www.gnu.org/licenses/>.
 
 @import url("reading_view.css");
 
-/* Variantenapparat allgemein */
-
-
-/* Variantenapparat allgemein */
-
-text app[type="variants"]{
-    padding-left: 8px; 
-    padding-right: 8px; 
-    padding-bottom: 4px; 
-    background-color: #eaf4f4;
+text app [type="variants"]{   
+    padding-left: 0px; 
+    padding-right: 0px; 
+    padding-bottom: 0px; 
+    background-color:transparent;
+    display:inline;
 }
 
-app[type="variants"] lem {
-    background-color: #cce3de;/* #a4c3b2 */
-    border-style: dashed;
-    border-color:gray;
-    border-width: 1px;
+
+text app,
+text app[type="variants"]:first-child,
+text app[type="variants"] lem:first-child,
+text app[type="variants"] rdg:first-child{
+    background-color: #cce3de!important;
+    border-style:none;
+    content:none;
+    display:inline!important;
 }
 
-text app[type="variants"] rdg, 
+text app[type="variants"] > lem:first-child:empty{
+    content:""!important;
+}
+
 text app[type="variants"] rdgGrp{
-    display:block;
+    display:inline;
 }
 
-text app[type="variants"] lem app,
-text app[type="variants"] rdg app{
-    margin-left:1em;
-} 
-
-app[type="variants"] rdg {
-    /*background-color: LavenderBlush;*/
-    border-style: dashed;
-    border-color:gray;
-    border-width: 1px;
-    color: DimGray; 
-}
-
-app[type="variants"] rdg:nth-child(1) {
-    background-color: #e5e1ee;
-}
-
-app[type="variants"] rdg:nth-child(2) {
-    background-color: #dffdff;
-}
-
-app[type="variants"] rdg:nth-child(3) {
-    background-color: #90bede;
-}
-
-app[type="variants"] rdg:nth-child(4) {
-    background-color: #68edc6;
-}
-
-app[type="variants"] rdg:nth-child(5) {
-    background-color: #90f3ff;
-}
-
-app[type="variants"] rdg:nth-child(6) {
-    background-color: #fbbb8d;
-}
-
-app[type="variants"] rdg:nth-child(7) {
-    background-color: #ffeee4;
-}
-
-app[type="variants"] rdg:nth-child(8) {
-    background-color: #f8c9a8;
-}
-
-app[type="variants"] rdg:nth-child(9) {
-    background-color: #fee9d6;
-}
-
-app[type="variants"] rdg:nth-child(10) {
-    background-color: #fae1dd;
+text app[type="variants"] rdg:not(:first-child), 
+text app[type="variants"] rdgGrp:not(:first-child),
+rdg:not(:first-child),
+rdgGrp:not(:first-child){
+    display:none!important;
 }
 
 
-/* 2. Farbpalette */
-
-app[type="variants"] rdg:nth-child(11) {
-    background-color: #fefae0;
+app[type="variants"] lem:nth-child(1),
+app[type="variants"] rdg:nth-child(1),
+app[type="variants"] lem:nth-child(2),
+app[type="variants"] rdg:nth-child(2),
+app[type="variants"] lem:nth-child(3),
+app[type="variants"] rdg:nth-child(3),
+app[type="variants"] lem:nth-child(4),
+app[type="variants"] rdg:nth-child(4),
+app[type="variants"] lem:nth-child(5),
+app[type="variants"] rdg:nth-child(5),
+app[type="variants"] lem:nth-child(6),
+app[type="variants"] rdg:nth-child(6),
+app[type="variants"] lem:nth-child(7),
+app[type="variants"] rdg:nth-child(7),
+app[type="variants"] lem:nth-child(8),
+app[type="variants"] rdg:nth-child(8),
+app[type="variants"] lem:nth-child(9),
+app[type="variants"] rdg:nth-child(9),
+app[type="variants"] lem:nth-child(10),
+app[type="variants"] rdg:nth-child(10),
+app[type="variants"] lem:nth-child(11),
+app[type="variants"] rdg:nth-child(11),
+app[type="variants"] lem:nth-child(12),
+app[type="variants"] rdg:nth-child(12),
+app[type="variants"] lem:nth-child(13),
+app[type="variants"] rdg:nth-child(13),
+app[type="variants"] lem:nth-child(14),
+app[type="variants"] rdg:nth-child(14),
+app[type="variants"] lem:nth-child(15),
+app[type="variants"] rdg:nth-child(15),
+app[type="variants"] lem:nth-child(16),
+app[type="variants"] rdg:nth-child(16),
+app[type="variants"] lem:nth-child(17),
+app[type="variants"] rdg:nth-child(17),
+app[type="variants"] lem:nth-child(18),
+app[type="variants"] rdg:nth-child(18),
+app[type="variants"] lem:nth-child(19),
+app[type="variants"] rdg:nth-child(19){
+   background-color:transparent!important;
+   display:inline!important;
+   border-style:none;
 }
 
-app[type="variants"] rdg:nth-child(12) {
-    background-color: #ccd5ae;
-}
 
-app[type="variants"] rdg:nth-child(13) {
-    background-color: #f4f4d5;
-}
-
-app[type="variants"] rdg:nth-child(14) {
-    background-color: #dbe1bc;
-}
-
-app[type="variants"] rdg:nth-child(15) {
-    background-color: #e9edc9;
-}
-
-app[type="variants"] rdg:nth-child(16) {
-    background-color: #d4a373;
-}
-
-app[type="variants"] rdg:nth-child(17) {
-    background-color: #fcf4d7;
-}
-
-app[type="variants"] rdg:nth-child(18) {
-    background-color: #deb68a;
-}
-
-app[type="variants"] rdg:nth-child(19) {
-    background-color: #faedcd;
-}
-
-app[type="variants"] rdg:nth-child(20) {
-    background-color: #e7c8a0;
-}
-
-
-app[type="variants"] lem[wit][source][resp]:after {
-    content: " ("attr(wit)"; " attr(source) attr(resp)") ";
-    font-size: 81%;
-}
-
-app[type="variants"] lem[wit][source]:after {
-    content: " ("attr(wit)"; " attr(source)") ";
-    font-size: 81%;
-}
-
-app[type="variants"] lem[wit][resp]:after {
-    content: " ("attr(wit)"; " attr(resp)") ";
-    font-size: 81%;
-}
-
-app[type="variants"] lem[source][resp]:after {
-    content: " ("attr(resp)"; " attr(source)") ";
-    font-size: 81%;
-}
-
-app[type="variants"] lem[wit]:after {
-    content: " ("attr(wit)") ";
-    font-size: 81%;
-}
-
-app[type="variants"] lem[source]:after {
-    content: " ("attr(source)") ";
-    font-size: 81%;
-}
-
-app[type="variants"] lem[resp]:after {
-    content: " ("attr(resp)") ";
-    font-size: 81%;
-}
-
-    
-app[type="variants"] rdg[wit][source][resp]:after {
-    content: " ("attr(wit)"; " attr(source) attr(resp)") ";
-    font-size: 81%;
-}
-
-app[type="variants"] rdg[wit][source]:after {
-    content: " ("attr(wit)"; " attr(source)") ";
-    font-size: 81%;
-}
-
-app[type="variants"] rdg[wit][resp]:after {
-    content: " ("attr(wit)"; " attr(resp)") ";
-    font-size: 81%;
-}
-
-app[type="variants"] rdg[source][resp]:after {
-    content: " ("attr(resp)"; " attr(source)") ";
-    font-size: 81%;
-}
-
-app[type="variants"] rdg[wit]:after {
-    content: " ("attr(wit)") ";
-    font-size: 81%;
-}
-
-app[type="variants"] rdg[source]:after {
-    content: " ("attr(source)") ";
-    font-size: 81%;
-}
-
-app[type="variants"] rdg[resp]:after {
-    content: " ("attr(resp)") ";
-    font-size: 81%;
-}
-
-/* Kommentierung der Variante note & witDetail */
-
-witDetail{
-    -oxy-placeholder-content:"[Variante kommentieren]";
-    -oxy-show-placeholder:always;
-    /* font-family: "BBAWfont-italic"; */
-    color: #423E2C;
-    background-color: #D6D2C2;
-    display:block;
-}
-
-witDetail:before{
-    content:" ["attr(wit)"] ";
-    font-size: 81%;    
-}
-
+witDetail,
 app[type="variants"] note{
-    -oxy-placeholder-content:"[Variantenapparat kommentieren]";
-    -oxy-show-placeholder:always;
-    color: #423E2C;
-    background-color: #D6D2C2;
+    display:none;
 }
 
+
+app[type="variants"] lem[wit][source][resp]:after,
+app[type="variants"] lem[wit][source]:after,
+app[type="variants"] lem[wit][resp]:after,
+app[type="variants"] lem[source][resp]:after,
+app[type="variants"] lem[wit]:after,
+app[type="variants"] lem[source]:after,
+app[type="variants"] lem[resp]:after,
+app[type="variants"] rdg[wit][source][resp]:after,
+app[type="variants"] rdg[wit][source]:after,
+app[type="variants"] rdg[wit][resp]:after,
+app[type="variants"] rdg[source][resp]:after,
+app[type="variants"] rdg[wit]:after,
+app[type="variants"] rdg[source]:after,
+app[type="variants"] rdg[resp]:after,
 /* Hinzufügung */
-
-rdg[type="addition"]{
-    content: " [add.] ";
-    /* font-size: 81%; */
-}
-
-
+rdg[type="addition"],
 /* Auslassung */
-
-rdg[type="omission"]{
-    content:" [om.] ";
-    /* font-size: 81%; */
-}
-
+rdg[type="omission"],
 /* Homoioteleuton */
-
-rdg[cause="homoioteleuton"]{
-    content:" [om. - Homoioteleuton] ";
-    /* font-size: 81%; */
-}
-
+rdg[cause="homoioteleuton"],
 /* Homoiarkton */
-
-rdg[cause="homoiarkton"]{
-    content:" [om. - Homoiarkton] ";
-    /* font-size: 81%; */
-}
-
+rdg[cause="homoiarkton"],
 /* saut du même */
-
-rdg[cause="saut_du_meme"]{
-    content:" [om. - saut du même] ";
-    /* font-size: 81%; */
-}
-
-
+rdg[cause="saut_du_meme"],
 /* Löschung */
-
-lem[type="deletion"]{
-    content:" [del.] ";
-    /* font-size: 81%; */
-}
-
-rdg[type="deletion"]{
-    content:" [del.] ";
-    /* font-size: 81%; */
-}
-
+lem[type="deletion"],
+rdg[type="deletion"],
 /* Nicht lesbarer Text */
-
-rdg[type="illegible"]{
-    content:" [illegible] ";
-    /* font-size: 81%; */
-}
-
+rdg[type="illegible"],
 /* Lücke (Beschädigung) */
-rdg[type="damage"]{
-    content:" [damage] ";
-    /* font-size: 81%; */
-}
-
+rdg[type="damage"],
 /* Lücke (freigelassen) */
-
-rdg[type="fenestra"]{
-    content:" [fenestra] ";
-    /* font-size: 81%; */
-}
-
+rdg[type="fenestra"],
 /* Umstellung */
-
-rdg[type="transposition"]{
-    content:" [transp.] ";
-    /* font-size: 81%;     */
-}
-
-
+rdg[type="transposition"],
 /* vermutete Lücke */
-
-rdg[type="lacunam_indicavit"]{
-    content:" [lacunam_indicavit] ";
-    /* font-size: 81%; */
-}
-
+rdg[type="lacunam_indicavit"],
 /* Korrektur durch Schreiber/Korrektor */
-
-rdg[varSeq="1"][hand][style]{
-    content:" [a.c.] ";
-    /* font-size: 81%; */
-}
-
-rdg[varSeq="2"][hand][style]{
-    content:" [p.c.] ";
-    /* font-size: 81%; */
-}
-
+rdg[varSeq="1"][hand][style],
+rdg[varSeq="2"][hand][style],
 /* Konjektur */
-
-lem[type="conjecture"]{
-    content:" [coni.] ";
-    /* font-size: 81%; */
-}
-
-rdg[type="conjecture"]{
-        content:" [coni.] ";
-    /* font-size: 81%; */
-}
-
+lem[type="conjecture"],
+rdg[type="conjecture"],
 /* Korrektur durch Editor:in */
-
-lem[type="correction"]{
-    content:" [corr.] ";
-    font-size: 81%;
-}
-
+lem[type="correction"],
 /* Vorschlag für Konjektur */
-
-rdg[type="proposition"]{
-    content:" [prop.] ";
-    /* font-size: 81%; */
-}
-
+rdg[type="proposition"],
 /* Variantengruppe */
-
-rdgGrp:before{
-    content: "[";
-    font-size: 120%;
-    color: DarkGray;
-}
-
+rdgGrp:before,
 rdgGrp:after{
-    content: "]";
-    font-size: 120%;
-    color: DarkGray;
+    content:none;
 }
-
-
