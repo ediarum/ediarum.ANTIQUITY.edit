@@ -7829,7 +7829,7 @@ or ancestor-or-self::quote and //TEI[@telota:doctype='transcription']</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>element</String>
-																<String>&lt;unclear xmlns="http://www.tei-c.org/ns/1.0" reason="${ask('Grund der unsicheren Lesung:', combobox, ('damage':'physische Beschädigung';'illegible':'nicht lesbar';'retraced':'Text nachgezeichnet'), 'physische Beschädigung')}" cert="${ask('Wahrscheinlichkeit dass Lesart zutrifft:', combobox, ('low':'geringe Sicherheit der Lesart';'high':'hohe Sicherheit der Lesart';), 'geringe Sicherheit der Lesart')}"/></String>
+																<String>&lt;unclear xmlns="http://www.tei-c.org/ns/1.0" reason="${ask('Grund der unsicheren Lesung:', combobox, ('damage':'physische Beschädigung';'illegible':'nicht lesbar';'retraced':'Text nachgezeichnet'), 'physische Beschädigung')}" cert="${ask('Wahrscheinlichkeit, dass Lesart zutrifft:', combobox, ('low':'geringe Sicherheit der Lesart';'high':'hohe Sicherheit der Lesart';), 'geringe Sicherheit der Lesart')}"/></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
