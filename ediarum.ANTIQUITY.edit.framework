@@ -27689,62 +27689,6 @@ ANT_writingSession[@n]</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::note[./preceding-sibling::rdg[1][@wit]]</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>elementLocation</String>
-																<String>.</String>
-															</entry>
-															<entry>
-																<String>name</String>
-																<String>corresp</String>
-															</entry>
-															<entry>
-																<String>removeIfEmpty</String>
-																<String>false</String>
-															</entry>
-															<entry>
-																<String>value</String>
-																<String>${ask('Textzeugen auswählen', editable_combobox, (${xpath_eval(for $wit in tokenize(./preceding-sibling::rdg[1]/@wit, " ") return "'" || $wit || "':'" || $wit || "';")}), '')}</String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
-													</field>
-												</actionMode>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::note[./preceding-sibling::lem[1][@wit]]</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>elementLocation</String>
-																<String>.</String>
-															</entry>
-															<entry>
-																<String>name</String>
-																<String>corresp</String>
-															</entry>
-															<entry>
-																<String>removeIfEmpty</String>
-																<String>false</String>
-															</entry>
-															<entry>
-																<String>value</String>
-																<String>${ask('Textzeugen auswählen', editable_combobox, (${xpath_eval(for $wit in tokenize(./preceding-sibling::lem[1]/@wit, " ") return "'" || $wit || "':'" || $wit || "';")}), '')}</String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
-													</field>
-												</actionMode>
-												<actionMode>
-													<field name="xpathCondition">
 														<String>ancestor-or-self::note[./preceding-sibling::rdg[1][@resp]]</String>
 													</field>
 													<field name="argValues">
@@ -27848,6 +27792,62 @@ ANT_writingSession[@n]</String>
 															<entry>
 																<String>value</String>
 																<String>${ask('Edition auswählen', editable_combobox, (${xpath_eval(for $source in tokenize(./preceding-sibling::lem[1]/@source, " ") return "'" || $source || "':'" || $source || "';")}), '')}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::note[./preceding-sibling::lem[1][@wit]]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>elementLocation</String>
+																<String>.</String>
+															</entry>
+															<entry>
+																<String>name</String>
+																<String>corresp</String>
+															</entry>
+															<entry>
+																<String>removeIfEmpty</String>
+																<String>false</String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>${ask('Textzeugen auswählen', editable_combobox, (${xpath_eval(for $wit in tokenize(./preceding-sibling::lem[1]/@wit, " ") return "'" || $wit || "':'" || $wit || "';")}), '')}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::note[./preceding-sibling::rdg[1][@wit]]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>elementLocation</String>
+																<String>.</String>
+															</entry>
+															<entry>
+																<String>name</String>
+																<String>corresp</String>
+															</entry>
+															<entry>
+																<String>removeIfEmpty</String>
+																<String>false</String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>${ask('Textzeugen auswählen', editable_combobox, (${xpath_eval(for $wit in tokenize(./preceding-sibling::rdg[1]/@wit, " ") return "'" || $wit || "':'" || $wit || "';")}), '')}</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>

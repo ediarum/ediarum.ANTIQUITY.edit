@@ -1945,26 +1945,24 @@ app[type="variants"] rdg[varSeq][hand]:after {
   font-size: 81%;
 }
 
-/* Kommentierung der Variante note & witDetail */
+/* Kommentierung der Variante note */
 
-witDetail{
+app[type="variants"] note[corresp]{
     -oxy-placeholder-content:"[Variante kommentieren]";
     -oxy-show-placeholder:always;
-    /* font-family: "BBAWfont-italic"; */
     color: #423E2C;
     background-color: #D6D2C2;
     display:block;
 }
 
-witDetail:before{
-    content:" ["attr(wit)"] ";
+app[type="variants"] note[corresp]:before{
+    content:" ["attr(corresp)"] ";
     font-size: 81%;    
 }
 
 app[type="variants"] note{
     -oxy-placeholder-content:"[Variantenapparat kommentieren]";
     -oxy-show-placeholder:always;
-    /* font-family: "BBAWfont-italic"; */
     color: #423E2C;
     background-color: #D6D2C2;
 }
