@@ -19,14 +19,13 @@ along with ediarum.ANTIQUITY.edit. If not, see <http://www.gnu.org/licenses/>.
 
 /* Redaktionsansicht ANTIQUITY */
 
+@import url("standard.css");
+
 @namespace xml "http://www.w3.org/XML/1998/namespace";
 @namespace telota "http://www.telota.de";
 
-/*@import url("standard.css");*/
-
-
 titleStmt title:after{
-    content: " ("oxy_textfield(edit, "xml:lang",color, "black",columns, 2)")";
+    content: " ("oxy_textfield(edit, "xml:lang",color, "black",columns, 3)")";
 }
 
 handDesc:before{
@@ -349,6 +348,11 @@ text hi[rend='ekthesis']:before{
             ;
 }
 
+
+persName[ref]:after{
+    content: " ("oxy_textfield(edit, "ref",color, "black",columns, 30) " )";
+}
+
 /*div[type='transcription']{
     display:block;
 }*/
@@ -373,7 +377,7 @@ text hi[rend='ekthesis']:before{
 
 /* ###################################################################
  * ###################################################################
-                    Editionstex
+                    Editionstext
  ###################################################################
  ################################################################### 
  *  */
@@ -396,7 +400,7 @@ listWit[xml|id]:before{
 }
 
 witness:before{
-    content: "Handschriftlicher Zeuge: "oxy_xpath(oxy_concat("string-join(child::abbr/string(), ' ')")) " \A ""xml:id (" oxy_textfield(edit, "xml:id",color, "black",columns, 10) "), Abschrift ("oxy_textfield(edit, "source",color, "black",columns, 10) "), Sigle: ";
+    content: "Handschriftlicher Zeuge: "oxy_xpath(oxy_concat("string-join(child::abbr/string(), ' ')")) " \A ""xml:id (" oxy_textfield(edit, "xml:id",color, "black",columns, 10) "), Abschrift ("oxy_textfield(edit, "source",color, "black",columns, 10) "), Transkriptionsdatei: ("oxy_textfield(edit, "source",color, "black",columns, 10) "), Sigle: ";
     font-style:italic;
     font-size:110%;
 }
@@ -407,7 +411,7 @@ witness name:before{
 }
 
 witness name[key]:after{
-    content: "\A Transkription der Handschrift: " 
+    content: "\A ID der Handschriftenbeschreibung: " 
     oxy_textfield(edit, "key",color, "black",columns, 15);
     font-style:italic;
 }
@@ -450,3 +454,35 @@ person note ref[target]:after{
     content: " ("oxy_textfield(edit, "target",color, "black",columns, 10)")"
 }
 
+
+
+
+TEI[telota|doctype="edition"] quote:after{
+    content: " (" 
+        oxy_popup(
+            edit, "@type", 
+            values, "marked, unmarked, paraphrasis, lemma", 
+            labels, "markiertes Zitat, nicht-markiertes Zitat, paraphrasierendes Zitat, Lemma-Zitat",
+            resultSeparator, " ", 
+            columns, 8, 
+            selectionMode, "single",
+            fontInherit, false,
+            color, black)") ";
+}
+
+
+TEI[telota|doctype="edition"] seg[type="psq"]:after,
+TEI[telota|doctype="edition"] seg[type="allusion"]:after,
+TEI[telota|doctype="edition"] seg[type="similar"]:after,
+TEI[telota|doctype="edition"] seg[type="source"]:after{
+        content: " (" 
+        oxy_popup(
+            edit, "@type", 
+            values, "psq, allusion, similar, source", 
+            labels, "Pseudo-Zitat, Anspielung, Simile, Quelle",
+            resultSeparator, " ", 
+            columns, 6, 
+            selectionMode, "single",
+            fontInherit, false,
+            color, black)") ";    
+}

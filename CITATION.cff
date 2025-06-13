@@ -5,12 +5,18 @@ message: >-
   metadata from this file.
 type: software
 authors:
-  - given-names: Nadine
-    family-names: Arndt
-    orcid: 'https://orcid.org/0000-0002-2257-7236'
-  - given-names: Elke
-    family-names: Zinsmeister
-    orcid: 'https://orcid.org/0009-0000-1816-6648'
+    - family-names: Arndt	
+      given-names: Nadine 
+      orcid: "https://orcid.org/0000-0002-2257-7236"
+    - family-names: Ioannu
+      given-names: Johannes
+      orcid: "https://orcid.org/0009-0000-3952-0730"
+    - family-names: Sobkowski	
+      given-names: Steven 
+      orcid: "https://orcid.org/0009-0006-5098-2550"
+    - family-names: Wierzoch
+      given-names: Jan
+      orcid: "https://orcid.org/0000-0002-6388-4064"
 repository-code: 'https://github.com/ediarum/ediarum.ANTIQUITY.edit'
 url: 'https://www.ediarum.org'
 abstract: >-

@@ -19,160 +19,140 @@ along with ediarum.ANTIQUITY.edit. If not, see <http://www.gnu.org/licenses/>.
 
 @import url("reading_view.css");
 
-/* Variantenapparat allgemein */
-
-
-
-text app{
-    padding-left: 8px; 
-    padding-right: 8px; 
-    padding-bottom: 4px; 
-    background-color: DarkOrange;
-}
-
-app[type="variants"] lem {
-    background-color: LightYellow;
-    border-style: dashed;
-    border-color:gray;
-    border-width: 1px;
-}
-
-app[type="variants"] rdg {
-    background-color: lightCyan;
-    border-style: dashed;
-    border-color:gray;
-    border-width: 1px;
-}
-
-app[type="variants"] rdg:nth-child(2n) {
-    background-color: PaleGreen;
-}    
-
-
-app[type="variants"] lem[wit][source][resp]:after {
-    content: " ("attr(wit) attr(source) attr(resp)") ";
-    font-size: 70%;
-}
-
-app[type="variants"] lem[wit][source]:after {
-    content: " ("attr(wit)"; " attr(source)") ";
-    font-size: 70%;
-}
-
-app[type="variants"] lem[wit][resp]:after {
-    content: " ("attr(wit) attr(resp)") ";
-    font-size: 70%;
-}
-
-app[type="variants"] lem[source][resp]:after {
-    content: " ("attr(resp)"; " attr(source)") ";
-    font-size: 70%;
-}
-
-app[type="variants"] lem[wit]:after {
-    content: " ("attr(wit)") ";
-    font-size: 70%;
-}
-
-app[type="variants"] lem[source]:after {
-    content: " ("attr(source)") ";
-    font-size: 70%;
-}
-
-app[type="variants"] lem[resp]:after {
-    content: " ("attr(resp)") ";
-    font-size: 70%;
-}
-
-    
-app[type="variants"] rdg[wit][source][resp]:after {
-    content: " ("attr(wit) attr(source) attr(resp)") ";
-    font-size: 70%;
-}
-
-app[type="variants"] rdg[wit][source]:after {
-    content: " ("attr(wit) attr(source)") ";
-    font-size: 70%;
-}
-
-app[type="variants"] rdg[wit][resp]:after {
-    content: " ("attr(wit) attr(resp)") ";
-    font-size: 70%;
-}
-
-app[type="variants"] rdg[source][resp]:after {
-    content: " ("attr(resp) attr(source)") ";
-    font-size: 70%;
-}
-
-app[type="variants"] rdg[wit]:after {
-    content: " ("attr(wit)") ";
-    font-size: 70%;
-}
-
-app[type="variants"] rdg[source]:after {
-    content: " ("attr(source)") ";
-    font-size: 70%;
-}
-
-app[type="variants"] rdg[resp]:after {
-    content: " ("attr(resp)") ";
-    font-size: 70%;
+text app [type="variants"]{   
+    padding-left: 0px; 
+    padding-right: 0px; 
+    padding-bottom: 0px; 
+    background-color:transparent;
+    display:inline;
 }
 
 
-
-/* Homoioteleuton */
-rdg[cause="homoioteleuton"]{
-    content:" (Homoioteleuton) ";
+text app,
+text app[type="variants"]:first-child,
+text app[type="variants"] lem:first-child,
+text app[type="variants"] rdg:first-child{
+    background-color: #cce3de!important;
+    border-style:none;
+    content:none;
+    display:inline!important;
 }
 
-/* Homoiarkton */
-rdg[cause="homoiarkton"]{
-    content:" (Homoiarkton) ";
+text app[type="variants"] > lem:first-child:empty{
+    content:""!important;
 }
 
-/* saut du même */
-rdg[cause="saut_du_meme"]{
-    content:" (saut du même) ";
+text app[type="variants"] rdgGrp{
+    display:inline;
 }
 
+text app[type="variants"] rdg:not(:first-child), 
+text app[type="variants"] rdgGrp:not(:first-child),
+rdg:not(:first-child),
+rdgGrp:not(:first-child){
+    display:none!important;
+}
+
+
+app[type="variants"] lem:nth-child(1),
+app[type="variants"] rdg:nth-child(1),
+app[type="variants"] lem:nth-child(2),
+app[type="variants"] rdg:nth-child(2),
+app[type="variants"] lem:nth-child(3),
+app[type="variants"] rdg:nth-child(3),
+app[type="variants"] lem:nth-child(4),
+app[type="variants"] rdg:nth-child(4),
+app[type="variants"] lem:nth-child(5),
+app[type="variants"] rdg:nth-child(5),
+app[type="variants"] lem:nth-child(6),
+app[type="variants"] rdg:nth-child(6),
+app[type="variants"] lem:nth-child(7),
+app[type="variants"] rdg:nth-child(7),
+app[type="variants"] lem:nth-child(8),
+app[type="variants"] rdg:nth-child(8),
+app[type="variants"] lem:nth-child(9),
+app[type="variants"] rdg:nth-child(9),
+app[type="variants"] lem:nth-child(10),
+app[type="variants"] rdg:nth-child(10),
+app[type="variants"] lem:nth-child(11),
+app[type="variants"] rdg:nth-child(11),
+app[type="variants"] lem:nth-child(12),
+app[type="variants"] rdg:nth-child(12),
+app[type="variants"] lem:nth-child(13),
+app[type="variants"] rdg:nth-child(13),
+app[type="variants"] lem:nth-child(14),
+app[type="variants"] rdg:nth-child(14),
+app[type="variants"] lem:nth-child(15),
+app[type="variants"] rdg:nth-child(15),
+app[type="variants"] lem:nth-child(16),
+app[type="variants"] rdg:nth-child(16),
+app[type="variants"] lem:nth-child(17),
+app[type="variants"] rdg:nth-child(17),
+app[type="variants"] lem:nth-child(18),
+app[type="variants"] rdg:nth-child(18),
+app[type="variants"] lem:nth-child(19),
+app[type="variants"] rdg:nth-child(19){
+   background-color:transparent!important;
+   display:inline!important;
+   border-style:none;
+}
+
+
+witDetail,
+app[type="variants"] note{
+    display:none;
+}
+
+
+app[type="variants"] lem[wit][source][resp]:after,
+app[type="variants"] lem[wit][source]:after,
+app[type="variants"] lem[wit][resp]:after,
+app[type="variants"] lem[source][resp]:after,
+app[type="variants"] lem[wit]:after,
+app[type="variants"] lem[source]:after,
+app[type="variants"] lem[resp]:after,
+app[type="variants"] rdg[wit][source][resp]:after,
+app[type="variants"] rdg[wit][source]:after,
+app[type="variants"] rdg[wit][resp]:after,
+app[type="variants"] rdg[source][resp]:after,
+app[type="variants"] rdg[wit]:after,
+app[type="variants"] rdg[source]:after,
+app[type="variants"] rdg[resp]:after,
 /* Hinzufügung */
-
-
-
-
+rdg[type="addition"],
 /* Auslassung */
-rdg[type="omission"]{
-    content:" (Auslassung) ";
-}
-
+rdg[type="omission"],
+/* Homoioteleuton */
+rdg[cause="homoioteleuton"],
+/* Homoiarkton */
+rdg[cause="homoiarkton"],
+/* saut du même */
+rdg[cause="saut_du_meme"],
 /* Löschung */
-rdg[type="deletion"]{
-    content:" (Löschung) ";
-}
-
+lem[type="deletion"],
+rdg[type="deletion"],
 /* Nicht lesbarer Text */
-rdg[type="illegible"]{
-    content:" (Nicht lesbarer Text) ";
-}
-
+rdg[type="illegible"],
 /* Lücke (Beschädigung) */
-rdg[type="damage"]{
-    content:" (Lücke (Beschädigung)) ";
-}
-
+rdg[type="damage"],
 /* Lücke (freigelassen) */
-rdg[type="fenestra"]{
-    content:" (Lücke (freigelassen)) ";
-}
-
+rdg[type="fenestra"],
+/* Umstellung */
+rdg[type="transposition"],
 /* vermutete Lücke */
-rdg[type="lacunam_indicavit"]{
-    content:" (vermutete Lücke) ";
-}
-
+rdg[type="lacunam_indicavit"],
 /* Korrektur durch Schreiber/Korrektor */
-rdg[varSeq][hand][style]{
-    content:" (Korrektur " attr(varSeq)") ";
+rdg[varSeq="1"][hand][style],
+rdg[varSeq="2"][hand][style],
+/* Konjektur */
+lem[type="conjecture"],
+rdg[type="conjecture"],
+/* Korrektur durch Editor:in */
+lem[type="correction"],
+/* Vorschlag für Konjektur */
+rdg[type="proposition"],
+/* Variantengruppe */
+rdgGrp:before,
+rdgGrp:after{
+    content:none;
 }

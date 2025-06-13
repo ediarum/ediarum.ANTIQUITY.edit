@@ -10,7 +10,7 @@ This file is part of ediarum.PTA.edit.
     xpath-default-namespace="http://www.tei-c.org/ns/1.0" xmlns:tei="http://www.tei-c.org/ns/1.0"
     xmlns:saxon="http://saxon.sf.net/" exclude-result-prefixes="saxon tei xs" version="2.0">
     
-    <xsl:variable name="xml-lang" select="//div[@type='transcription']/@xml:lang"/>
+    <xsl:variable name="xml-lang" select="//div[parent::body]/@xml:lang"/>
     
     <xsl:template match="node() | @*">
         <xsl:copy>
