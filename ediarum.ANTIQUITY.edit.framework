@@ -9147,7 +9147,7 @@ ANT_moveCaret</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;div  xmlns="http://www.tei-c.org/ns/1.0"  type="textpart" subtype="${ask('Art des Unterabschnitts', combobox, ('section':'Fließtext';'fragment':'fragmentarische Überlieferung';'commented':'Kommentar';'commentary':'vergleichbarer Text';), 'section')}" n="${answer(@subtype)}">&lt;head>&lt;title>&lt;/title>&lt;/head>&lt;p>&lt;/p>&lt;/div></String>
+																<String>&lt;div  xmlns="http://www.tei-c.org/ns/1.0"  type="textpart" subtype="${ask('Art des Unterabschnitts', combobox, ('section':'Fließtext';'fragment':'fragmentarische Überlieferung';'commented':'Kommentar';'commentary':'vergleichbarer Text';), 'section', @subtype)}" n="${answer(@subtype)}">&lt;head>&lt;title>&lt;/title>&lt;/head>&lt;p>&lt;/p>&lt;/div></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -20886,7 +20886,7 @@ ANT_[who]</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::app[@type="variants"][1][not(note)]</String>
+														<String>ancestor-or-self::app[@type="variants"][1][not(note[not(@corresp)])]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -20938,7 +20938,7 @@ ANT_[who]</String>
 												</actionMode>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::app[@type="variants"][1][not(note)]</String>
+														<String>ancestor-or-self::app[@type="variants"][1][not(note[not(@corresp)])]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
