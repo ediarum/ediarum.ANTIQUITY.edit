@@ -19,6 +19,8 @@ along with ediarum.ANTIQUITY.edit. If not, see <http://www.gnu.org/licenses/>.
 
 @import url("standard.css");
 @namespace oxy "http://www.oxygenxml.com/extensions/author";
+@namespace xml "http://www.w3.org/XML/1998/namespace";
+@namespace telota "http://www.telota.de";
 
 
 oxy|comment,
@@ -33,126 +35,158 @@ oxy|processing-instruction[oxy_comment_start]
     display:none !important;
 }
 
-quote{
-    background-color:transparent !important;
-    padding-left: 0px !important;
-    padding-right: 0px !important; 
-    padding-bottom: 0px !important;    
-}
 
 
-/* Pseudo-Zitat */
-
-seg[type="psq"]{
+TEI[telota|doctype="edition"] cit,
+TEI[telota|doctype="edition"] quote,
+TEI[telota|doctype="edition"] cit ref,
+TEI[telota|doctype="edition"] cit quote,
+TEI[telota|doctype="edition"] seg[type="psq"],
+TEI[telota|doctype="edition"] seg[type="allusion"],
+TEI[telota|doctype="edition"] seg[type="similar"],
+TEI[telota|doctype="edition"] seg[type="source"]
+{
     background-color:transparent;
-    padding-left: 0px; 
-    padding-right: 0px; 
-    padding-bottom: 0px; 
-    
-}
-/* Anspielung */
-
-seg[type="allusion"]{
-    background-color:transparent;
-    padding-left: 0px; 
-    padding-right: 0px; 
-    padding-bottom: 0px; 
-   
-}
-
-seg[type="similar"]{
-    background-color:transparent;
-    padding-left: 0px; 
-    padding-right: 0px; 
-    padding-bottom: 0px; 
-    
-}
-
-seg[type="source"]{
-    background-color:transparent;
-    padding-left: 0px; 
-    padding-right: 0px; 
-    padding-bottom: 0px; 
-   
 }
 
 
+ref[cRef]{
+    display:none;
+}
 
 text app [type="variants"]{   
     padding-left: 0px; 
     padding-right: 0px; 
     padding-bottom: 0px; 
-   background-color:transparent
+    background-color:transparent;
+    display:inline;
 }
 
 text app,
-app[type="variants"] lem {
-    background-color:transparent;
+text app[type="variants"]:first-child,
+text app[type="variants"] lem:first-child,
+text app[type="variants"] rdg:first-child{
+    background-color:transparent!important;
     border-style:none;
     content:none;
+    display:inline!important;
 }
 
-app[type="variants"] lem:empty {
+text app[type="variants"] > lem:first-child:empty{
+    content:""!important;
+}
+
+text app[type="variants"] rdgGrp{
+    display:inline;
+}
+
+text app[type="variants"] rdg:not(:first-child), 
+text app[type="variants"] rdgGrp:not(:first-child),
+rdg:not(:first-child),
+rdgGrp:not(:first-child){
+    display:none!important;
+}
+
+
+app[type="variants"] lem:nth-child(1),
+app[type="variants"] rdg:nth-child(1),
+app[type="variants"] lem:nth-child(2),
+app[type="variants"] rdg:nth-child(2),
+app[type="variants"] lem:nth-child(3),
+app[type="variants"] rdg:nth-child(3),
+app[type="variants"] lem:nth-child(4),
+app[type="variants"] rdg:nth-child(4),
+app[type="variants"] lem:nth-child(5),
+app[type="variants"] rdg:nth-child(5),
+app[type="variants"] lem:nth-child(6),
+app[type="variants"] rdg:nth-child(6),
+app[type="variants"] lem:nth-child(7),
+app[type="variants"] rdg:nth-child(7),
+app[type="variants"] lem:nth-child(8),
+app[type="variants"] rdg:nth-child(8),
+app[type="variants"] lem:nth-child(9),
+app[type="variants"] rdg:nth-child(9),
+app[type="variants"] lem:nth-child(10),
+app[type="variants"] rdg:nth-child(10),
+app[type="variants"] lem:nth-child(11),
+app[type="variants"] rdg:nth-child(11),
+app[type="variants"] lem:nth-child(12),
+app[type="variants"] rdg:nth-child(12),
+app[type="variants"] lem:nth-child(13),
+app[type="variants"] rdg:nth-child(13),
+app[type="variants"] lem:nth-child(14),
+app[type="variants"] rdg:nth-child(14),
+app[type="variants"] lem:nth-child(15),
+app[type="variants"] rdg:nth-child(15),
+app[type="variants"] lem:nth-child(16),
+app[type="variants"] rdg:nth-child(16),
+app[type="variants"] lem:nth-child(17),
+app[type="variants"] rdg:nth-child(17),
+app[type="variants"] lem:nth-child(18),
+app[type="variants"] rdg:nth-child(18),
+app[type="variants"] lem:nth-child(19),
+app[type="variants"] rdg:nth-child(19){
+   background-color:transparent!important;
+   display:inline!important;
+   border-style:none;
+}
+
+
+witDetail,
+app[type="variants"] note{
     display:none;
 }
 
-rdg {
-    display:none 
-}
 
-app[type="variants"] lem[wit][source][resp]:after {
-    content: none;
-}
-
-app[type="variants"] lem[wit][source]:after {
-     content: none;
-}
-
-app[type="variants"] lem[wit][resp]:after {
-     content: none;
-}
-
-app[type="variants"] lem[source][resp]:after {
-      content: none;
-}
-
-app[type="variants"] lem[wit]:after {
-      content: none;
-}
-
-app[type="variants"] lem[source]:after {
-     content: none;
-}
-
-app[type="variants"] lem[resp]:after {
-     content: none;
-}
-
-    
-app[type="variants"] rdg[wit][source][resp]:after {
-    content: none;
-}
-
-app[type="variants"] rdg[wit][source]:after {
-     content: none;
-}
-
-app[type="variants"] rdg[wit][resp]:after {
-      content: none;
-}
-
-app[type="variants"] rdg[source][resp]:after {
-     content: none;
-}
-
-app[type="variants"] rdg[wit]:after {
-    content: none;
-}
-
-app[type="variants"] rdg[source]:after {
-      content: none;
-}
-
-app[type="variants"] rdg[resp]:after {
-      content: none;
+app[type="variants"] lem[wit][source][resp]:after,
+app[type="variants"] lem[wit][source]:after,
+app[type="variants"] lem[wit][resp]:after,
+app[type="variants"] lem[source][resp]:after,
+app[type="variants"] lem[wit]:after,
+app[type="variants"] lem[source]:after,
+app[type="variants"] lem[resp]:after,
+app[type="variants"] rdg[wit][source][resp]:after,
+app[type="variants"] rdg[wit][source]:after,
+app[type="variants"] rdg[wit][resp]:after,
+app[type="variants"] rdg[source][resp]:after,
+app[type="variants"] rdg[wit]:after,
+app[type="variants"] rdg[source]:after,
+app[type="variants"] rdg[resp]:after,
+/* Hinzufügung */
+rdg[type="addition"],
+/* Auslassung */
+rdg[type="omission"],
+/* Homoioteleuton */
+rdg[cause="homoioteleuton"],
+/* Homoiarkton */
+rdg[cause="homoiarkton"],
+/* saut du même */
+rdg[cause="saut_du_meme"],
+/* Löschung */
+lem[type="deletion"],
+rdg[type="deletion"],
+/* Nicht lesbarer Text */
+rdg[type="illegible"],
+/* Lücke (Beschädigung) */
+rdg[type="damage"],
+/* Lücke (freigelassen) */
+rdg[type="fenestra"],
+/* Umstellung */
+rdg[type="transposition"],
+/* vermutete Lücke */
+rdg[type="lacunam_indicavit"],
+/* Korrektur durch Schreiber/Korrektor */
+rdg[varSeq="1"][hand][style],
+rdg[varSeq="2"][hand][style],
+/* Konjektur */
+lem[type="conjecture"],
+rdg[type="conjecture"],
+/* Korrektur durch Editor:in */
+lem[type="correction"],
+/* Vorschlag für Konjektur */
+rdg[type="proposition"],
+/* Variantengruppe */
+rdgGrp:before,
+rdgGrp:after{
+    content:none;
 }

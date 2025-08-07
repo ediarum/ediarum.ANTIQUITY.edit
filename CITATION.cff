@@ -5,15 +5,18 @@ message: >-
   metadata from this file.
 type: software
 authors:
-    - family-names: Arndt	
-      given-names: Nadine 
-      orcid: "https://orcid.org/0000-0002-2257-7236"
     - family-names: Ioannu
       given-names: Johannes
       orcid: "https://orcid.org/0009-0000-3952-0730"
     - family-names: Sobkowski	
       given-names: Steven 
       orcid: "https://orcid.org/0009-0006-5098-2550"
+    - family-names: Arndt	
+      given-names: Nadine 
+      orcid: "https://orcid.org/0000-0002-2257-7236"
+    - family-names: Fechner	
+      given-names: Martin 
+      orcid: "https://orcid.org/0000-0001-9233-0653"
     - family-names: Wierzoch
       given-names: Jan
       orcid: "https://orcid.org/0000-0002-6388-4064"
@@ -28,8 +31,8 @@ abstract: >-
   model is based on the PTA-Schema (Patristic Text Archive),
   a subset of the TEI guidelines.
 license: GPL-3.0
-version: 0.6.0
-date-released: '2024-12-30'
+version: 0.9.0
+date-released: '2025-06-13'
 references: 
   - authors:
       - given-names: Martin

@@ -19,11 +19,10 @@ along with ediarum.ANTIQUITY.edit. If not, see <http://www.gnu.org/licenses/>.
 
 /* Redaktionsansicht ANTIQUITY */
 
+@import url("standard.css");
+
 @namespace xml "http://www.w3.org/XML/1998/namespace";
 @namespace telota "http://www.telota.de";
-
-/*@import url("standard.css");*/
-
 
 titleStmt title:after{
     content: " ("oxy_textfield(edit, "xml:lang",color, "black",columns, 3)")";
@@ -487,18 +486,3 @@ TEI[telota|doctype="edition"] seg[type="source"]:after{
             fontInherit, false,
             color, black)") ";    
 }
-
-
-TEI[telota|doctype="edition"] cit ref,
-TEI[telota|doctype="edition"] cit quote
-
-{
-    background-color:yellow;
-    padding-left: 10px; 
-    padding-right: 10px; 
-    padding-bottom: 6px;
-}
-
-
-
-

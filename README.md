@@ -1,6 +1,6 @@
 # ediarum.ANTIQUITY.edit
 
-Version: 0.6.0
+Version: 0.9.0
 
 © 2020-2025 by Berlin-Brandenburg Academey of Sciences and Humanities
 
@@ -16,9 +16,9 @@ Ediarum Core Team:
 
 Developer of ediarum.ANTIQUITY.edit:
 
-* Nadine Arndt
 * Johannes Ioannu
 * Steven Sobkowski
+* Nadine Arndt
 
 Former Developers/Contributors:
 
