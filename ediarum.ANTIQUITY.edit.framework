@@ -11194,7 +11194,7 @@ ${ask('Endatum im Format JJJJ-MM-TT')}</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>ANT_seg[@type=psq]</String>
+											<String>ANT_seg[@type=psq]_old</String>
 										</field>
 										<field name="name">
 											<String>Pseudo-Zitat</String>
@@ -11212,7 +11212,7 @@ ${ask('Endatum im Format JJJJ-MM-TT')}</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<String>M1 M3 Y</String>
+											<null/>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -11223,13 +11223,14 @@ ${ask('Endatum im Format JJJJ-MM-TT')}</String>
 													<field name="argValues">
 														<serializableOrderedMap>
 															<entry>
-																<String>fragment</String>
-																<String>&lt;seg xmlns="http://www.tei-c.org/ns/1.0" type="psq"/></String>
+																<String>actionIDs</String>
+																<String>ANT_seg[@type=psq]_1
+ANT_quote_add_ref</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
 													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
 													</field>
 												</actionMode>
 											</actionMode-array>
@@ -11269,13 +11270,14 @@ ${ask('Endatum im Format JJJJ-MM-TT')}</String>
 													<field name="argValues">
 														<serializableOrderedMap>
 															<entry>
-																<String>fragment</String>
-																<String>&lt;seg xmlns="http://www.tei-c.org/ns/1.0" type="allusion"/></String>
+																<String>actionIDs</String>
+																<String>ANT_seg[@type=allusion]_1
+ANT_quote_add_ref</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
 													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
 													</field>
 												</actionMode>
 											</actionMode-array>
@@ -13992,7 +13994,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:person</String>
+																<String>//tei:listPerson/tei:person</String>
 															</entry>
 															<entry>
 																<String>xpath to element of the attribute</String>
@@ -14044,7 +14046,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:person</String>
+																<String>//tei:listPerson/tei:person</String>
 															</entry>
 															<entry>
 																<String>xpath to element of the attribute</String>
@@ -14096,7 +14098,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:bibl</String>
+																<String>//tei:listBibl/tei:bibl</String>
 															</entry>
 															<entry>
 																<String>xpath to element of the attribute</String>
@@ -14148,7 +14150,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:bibl</String>
+																<String>//tei:listBibl/tei:bibl</String>
 															</entry>
 															<entry>
 																<String>xpath to element of the attribute</String>
@@ -14200,7 +14202,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:witness</String>
+																<String>//tei:listWit/tei:witness</String>
 															</entry>
 															<entry>
 																<String>xpath to element of the attribute</String>
@@ -14252,7 +14254,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:witness</String>
+																<String>//tei:listWit/tei:witness</String>
 															</entry>
 															<entry>
 																<String>xpath to element of the attribute</String>
@@ -15799,7 +15801,7 @@ ANT_lem[@copyOf]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}">${caret}&lt;/lem> &lt;rdg n="${ask('Urheber:in des Konjekturvorschlags',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}" type="proposition" cert="${ask('Wahrscheinlichkeitsgrad des Zutreffens',combobox,('low':'niedrig';'medium':'mittel';'high':'hoch'),' ')}">${ask('Vorschlag für Konjektur eintragen', generic, '')}&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -15847,6 +15849,7 @@ ANT_lem[@copyOf]</String>
 																<String>actionIDs</String>
 																<String>ANT_rdg[@type=conjecture]_1
 ANT_lem_pers/source/wit
+ANT_rdg[@type=conjecture]_2
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -15898,6 +15901,7 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_rdg[@wit @type=addition]_1
 ANT_lem_pers/source/wit
+ANT_rdg[@wit @type=addition]_2
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -15949,6 +15953,7 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_rdg[@type=omission]_1
 ANT_lem_pers/source/wit
+ANT_rdg[@type=omission]_2
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -16046,198 +16051,12 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}">${caret}&lt;/lem> &lt;rdg n="${ask('Urheber:in der nicht übernommenen Konjektur',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}" type="conjecture">${ask('nicht übernommene Konjektur eintragen', generic, '')}&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
 													<field name="operationID">
 														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
-											<String>ANT_rdg[@type=conjecture]_2</String>
-										</field>
-										<field name="name">
-											<String>Konjektur (nicht übernommen)_2</String>
-										</field>
-										<field name="description">
-											<String>Teil einer MultipleAction</String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<null/>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::rdg[@n="resp"]</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>URL</String>
-																<String>${currentFileURL}</String>
-															</entry>
-															<entry>
-																<String>attribute name</String>
-																<String>resp</String>
-															</entry>
-															<entry>
-																<String>attribute value</String>
-																<String>$ITEMS</String>
-															</entry>
-															<entry>
-																<String>item rendering</String>
-																<String>$XPATH{/abbr}</String>
-															</entry>
-															<entry>
-																<String>item separator</String>
-																<String> </String>
-															</entry>
-															<entry>
-																<String>item variable</String>
-																<String>#$XPATH{@xml:id}</String>
-															</entry>
-															<entry>
-																<String>multiple selection</String>
-																<String>true</String>
-															</entry>
-															<entry>
-																<String>namespaces</String>
-																<String>tei:http://www.tei-c.org/ns/1.0</String>
-															</entry>
-															<entry>
-																<String>node</String>
-																<String>//tei:person</String>
-															</entry>
-															<entry>
-																<String>xpath to element of the attribute</String>
-																<String>ancestor-or-self::rdg[@n="resp"]</String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>org.bbaw.telota.ediarum.RegisterChangeAttributeOperation</String>
-													</field>
-												</actionMode>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::rdg[@n="source"]</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>URL</String>
-																<String>${currentFileURL}</String>
-															</entry>
-															<entry>
-																<String>attribute name</String>
-																<String>source</String>
-															</entry>
-															<entry>
-																<String>attribute value</String>
-																<String>$ITEMS</String>
-															</entry>
-															<entry>
-																<String>item rendering</String>
-																<String>$XPATH{/abbr}</String>
-															</entry>
-															<entry>
-																<String>item separator</String>
-																<String> </String>
-															</entry>
-															<entry>
-																<String>item variable</String>
-																<String>#$XPATH{@xml:id}</String>
-															</entry>
-															<entry>
-																<String>multiple selection</String>
-																<String>true</String>
-															</entry>
-															<entry>
-																<String>namespaces</String>
-																<String>tei:http://www.tei-c.org/ns/1.0</String>
-															</entry>
-															<entry>
-																<String>node</String>
-																<String>//tei:bibl</String>
-															</entry>
-															<entry>
-																<String>xpath to element of the attribute</String>
-																<String>ancestor-or-self::rdg[@n="source"]</String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>org.bbaw.telota.ediarum.RegisterChangeAttributeOperation</String>
-													</field>
-												</actionMode>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::rdg[@n="wit"]</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>URL</String>
-																<String>${currentFileURL}</String>
-															</entry>
-															<entry>
-																<String>attribute name</String>
-																<String>wit</String>
-															</entry>
-															<entry>
-																<String>attribute value</String>
-																<String>$ITEMS</String>
-															</entry>
-															<entry>
-																<String>item rendering</String>
-																<String>$XPATH{/abbr}</String>
-															</entry>
-															<entry>
-																<String>item separator</String>
-																<String> </String>
-															</entry>
-															<entry>
-																<String>item variable</String>
-																<String>#$XPATH{@xml:id}</String>
-															</entry>
-															<entry>
-																<String>multiple selection</String>
-																<String>true</String>
-															</entry>
-															<entry>
-																<String>namespaces</String>
-																<String>tei:http://www.tei-c.org/ns/1.0</String>
-															</entry>
-															<entry>
-																<String>node</String>
-																<String>//tei:witness</String>
-															</entry>
-															<entry>
-																<String>xpath to element of the attribute</String>
-																<String>ancestor-or-self::rdg[@n="wit"]</String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>org.bbaw.telota.ediarum.RegisterChangeAttributeOperation</String>
 													</field>
 												</actionMode>
 											</actionMode-array>
@@ -16280,6 +16099,7 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_rdg[@type=proposition]_1
 ANT_lem_pers/source/wit
+ANT_rdg[@type=proposition]_2
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -16331,6 +16151,7 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_rdg[@type=deletion]_1
 ANT_lem_pers/source/wit
+ANT_rdg[@type=deletion]_2
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -16428,7 +16249,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition'),'resp')}">${caret}&lt;/lem> &lt;rdg n="${ask('Urheber:in der nicht übernommenen Lücken-Vermutung',combobox,('resp':'Konjektor:in';'source':'Edition'),'resp')}" type="lacunam_indicavit">&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition'),'resp')}">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -16476,6 +16297,7 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_rdg[@type=addition]_1
 ANT_lem_pers/source/wit
+ANT_rdg[@type=addition]_2
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -16573,7 +16395,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektorin';'source':'Edition'),'resp')}">${caret}&lt;/lem> &lt;rdg n="${ask('Urheber:in der nicht übernommenen Hinzufügung',combobox,('resp':'Konjektorin';'source':'Edition'),'resp')}" type="addition">&lt;supplied>${ask('nicht übernommene Hinzufügung eintragen', generic,' ')}&lt;/supplied>&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektorin';'source':'Edition'),'resp')}">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -16621,6 +16443,7 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_rdg[@type=lacunam_indicavit]_1
 ANT_lem_pers/source/wit
+ANT_rdg[@type=lacunam_indicavit]_2
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -16669,13 +16492,14 @@ ANT_@[remove]</String>
 													<field name="argValues">
 														<serializableOrderedMap>
 															<entry>
-																<String>fragment</String>
-																<String>&lt;seg xmlns="http://www.tei-c.org/ns/1.0" type="similar"/></String>
+																<String>actionIDs</String>
+																<String>ANT_seg[@type=similar]_1
+ANT_quote_add_ref</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
 													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
 													</field>
 												</actionMode>
 											</actionMode-array>
@@ -16715,13 +16539,14 @@ ANT_@[remove]</String>
 													<field name="argValues">
 														<serializableOrderedMap>
 															<entry>
-																<String>fragment</String>
-																<String>&lt;seg xmlns="http://www.tei-c.org/ns/1.0" type="source"/></String>
+																<String>actionIDs</String>
+																<String>ANT_seg[@type=source]_1
+ANT_quote_add_ref</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
 													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
 													</field>
 												</actionMode>
 											</actionMode-array>
@@ -16810,7 +16635,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}">${caret}&lt;/lem> &lt;rdg n="${ask('Urheber:in der Variante',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}">${ask('neue Variante eintragen', generic, '')}&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -16858,6 +16683,7 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_rdg_1
 ANT_lem_pers/source/wit
+ANT_rdg_2
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -16955,7 +16781,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition'),'resp')}">${caret}&lt;/lem> &lt;rdg n="${ask('Urheber:in der nicht übernommenen Lücken-Vermutung',combobox,('resp':'Konjektor:in';'source':'Edition'),'resp')}" type="deletion">&lt;surplus>${ask('ggf. nicht übernommene Tilgung eintragen', generic, '')}&lt;/surplus>&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition'),'resp')}">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -20886,7 +20712,7 @@ ANT_[who]</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::app[@type="variants"][1][not(note[not(@corresp)])]</String>
+														<String>ancestor-or-self::app[@type="variants"][not(note[not(@corresp)])]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -21480,8 +21306,7 @@ ANT_[who]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>actionIDs</String>
-																<String>ANT_cit_ref
-ANT_@cRef_all</String>
+																<String>ANT_quote_add_ref</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -21776,10 +21601,10 @@ ANT_@cRef-Stellenangabe</String>
 											<String>ANT_quote_add_ref</String>
 										</field>
 										<field name="name">
-											<String>ref zu quote hinzufügen</String>
+											<String>ref hinzufügen</String>
 										</field>
 										<field name="description">
-											<String>Ein ref-Element wird am Ende des quote-Elements eingefügt</String>
+											<String>Ein ref-Element wird am Ende des quote- oder seg-Elements eingefügt</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -21802,21 +21627,92 @@ ANT_@cRef-Stellenangabe</String>
 													<field name="argValues">
 														<serializableOrderedMap>
 															<entry>
-																<String>fragment</String>
-																<String>&lt;ref xmlns="http://www.tei-c.org/ns/1.0" decls="#biblical"/> </String>
-															</entry>
-															<entry>
-																<String>insertLocation</String>
-																<String>ancestor-or-self::quote</String>
-															</entry>
-															<entry>
-																<String>insertPosition</String>
-																<String>Inside as last child</String>
+																<String>actionIDs</String>
+																<String>ANT_quote_add_ref_1
+ANT_quote_add_ref_2
+ANT_quote_add_ref_3
+ANT_quote_add_ref_4</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
 													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::seg[@type="allusion"]  and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>actionIDs</String>
+																<String>ANT_quote_add_ref_1
+ANT_quote_add_ref_2
+ANT_quote_add_ref_3
+ANT_quote_add_ref_4</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::seg[@type="similar"]  and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>actionIDs</String>
+																<String>ANT_quote_add_ref_1
+ANT_quote_add_ref_2
+ANT_quote_add_ref_3
+ANT_quote_add_ref_4</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::seg[@type="source"]  and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>actionIDs</String>
+																<String>ANT_quote_add_ref_1
+ANT_quote_add_ref_2
+ANT_quote_add_ref_3
+ANT_quote_add_ref_4</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::cit and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>actionIDs</String>
+																<String>ANT_quote_add_ref_1
+ANT_quote_add_ref_2
+ANT_quote_add_ref_3
+ANT_quote_add_ref_4</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
 													</field>
 												</actionMode>
 											</actionMode-array>
@@ -22937,6 +22833,7 @@ linkapp</String>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg_1
 ANT_lem_pers/source/wit
+ANT_rdg_2
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -22986,7 +22883,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}">${caret}&lt;/lem>&lt;rdg n="${ask('Urheber:in der Variante',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}">${ask('neue Variante eintragen', generic, '')}&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -23161,6 +23058,7 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@type=addition]_1
 ANT_lem_pers/source/wit
+ANT_rdg[@type=addition]_2
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -23210,7 +23108,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lemn="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektorin';'source':'Edition'),'resp')}">${caret}&lt;/lem> &lt;rdg n="${ask('Urheber:in der nicht übernommenen Hinzufügung',combobox,('resp':'Konjektorin';'source':'Edition'),'resp')}" type="addition">&lt;supplied>${ask('nicht übernommene Hinzufügung eintragen', generic,' ')}&lt;/supplied>&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lemn="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektorin';'source':'Edition'),'resp')}">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -23259,6 +23157,7 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@type=conjecture]_1
 ANT_lem_pers/source/wit
+ANT_rdg[@type=conjecture]_2
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -23308,7 +23207,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}">${caret}&lt;/lem> &lt;rdg n="${ask('Urheber:in der nicht übernommenen Konjektur',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}" type="conjecture">${ask('nicht übernommene Konjektur eintragen', generic, '')}&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -23357,6 +23256,7 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@type=deletion]_1
 ANT_lem_pers/source/wit
+ANT_rdg[@type=deletion]_2
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -23406,7 +23306,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition'),'resp')}">${caret}&lt;/lem> &lt;rdg n="${ask('Urheber:in der nicht übernommenen Lücken-Vermutung',combobox,('resp':'Konjektor:in';'source':'Edition'),'resp')}" type="deletion">&lt;surplus>${ask('ggf. nicht übernommene Tilgung eintragen', generic, '')}&lt;/surplus>&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition'),'resp')}">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -23456,6 +23356,7 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@type=lacunam_indicavit]_1
 ANT_lem_pers/source/wit
+ANT_rdg[@type=lacunam_indicavit]_2
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -23505,7 +23406,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition'),'resp')}">${caret} &lt;rdg n="${ask('Urheber:in der nicht übernommenen Lücken-Vermutung',combobox,('resp':'Konjektor:in';'source':'Edition'),'resp')}" type="lacunam_indicavit"/>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition'),'resp')}">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -23554,6 +23455,7 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@type=omission]_1
 ANT_lem_pers/source/wit
+ANT_rdg[@type=omission]_2
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -23676,6 +23578,7 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@type=proposition]_1
 ANT_lem_pers/source/wit
+ANT_rdg[@type=proposition]_2
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -23725,7 +23628,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}">${caret}&lt;/lem> &lt;rdg n="${ask('Urheber:in des Konjekturvorschlags',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}" type="proposition" cert="${ask('Wahrscheinlichkeitsgrad des Zutreffens',combobox,('low':'niedrig';'medium':'mittel';'high':'hoch'),' ')}">${ask('Vorschlag für Konjektur eintragen', generic, '')}&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -23900,6 +23803,7 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@wit @type=addition]_1
 ANT_lem_pers/source/wit
+ANT_rdg[@wit @type=addition]_2
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -25320,7 +25224,7 @@ ANT_@[remove]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:person</String>
+																<String>//tei:listPerson/tei:person</String>
 															</entry>
 															<entry>
 																<String>xpath to element of the attribute</String>
@@ -25372,7 +25276,7 @@ ANT_@[remove]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:bibl</String>
+																<String>//tei:listBibl/tei:bibl</String>
 															</entry>
 															<entry>
 																<String>xpath to element of the attribute</String>
@@ -25424,7 +25328,7 @@ ANT_@[remove]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:witness</String>
+																<String>//tei:listWit/tei:witness</String>
 															</entry>
 															<entry>
 																<String>xpath to element of the attribute</String>
@@ -25572,7 +25476,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="wit">${caret}&lt;/lem>&lt;rdg n="wit" cause="${ask('Grund für die Auslassung',combobox,('homoioteleuton':'Homoioteleuton';'homoiarkton':'Homoiarkton';'saut_du_meme':'saut du même au même'),'')}" type="omission"/>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="wit">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -25620,6 +25524,7 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_rdg[@cause=orthographic]_1
 ANT_lem_pers/source/wit
+ANT_rdg[@cause=orthographic]_2
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -25717,7 +25622,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}">${caret}&lt;/lem> &lt;rdg  n="${ask('Urheber:in der Variante',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}" cause="orthographic">${ask('Variante eintragen', generic, '')}&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -25811,7 +25716,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="wit">${caret}&lt;/lem>&lt;rdg n="wit" cause="${ask('Grund für die Hinzufügung',combobox,('dittography':'Dittographie';),'')}" type="addition">${ask('Hinzufügung eintragen', generic, '')}&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="wit">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -25859,6 +25764,7 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_rdg[@wit @type=deletion]_1
 ANT_lem_pers/source/wit
+ANT_rdg[@wit @type=deletion]_2
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -25956,7 +25862,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="wit">${caret}&lt;/lem>&lt;rdg n="wit" type="deletion">&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="wit">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -26050,7 +25956,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="wit">${caret}&lt;/lem>&lt;rdg n="wit" type="${ask('Art der Lücke',combobox,('damage':'Beschädigung';'fenestra':'freigelassen';'deletion':'Tilgung';),'Beschädigung')}">&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="wit">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -26098,6 +26004,7 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_rdg_Luecke_1
 ANT_lem_pers/source/wit
+ANT_rdg_Luecke_2
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -26149,6 +26056,7 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_rdg[@type=illegible]_new_1
 ANT_lem_pers/source/wit
+ANT_rdg[@type=illegible]_new_2
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -26246,7 +26154,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="wit">${caret}&lt;/lem>&lt;rdg n="wit" type="illegible">&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="wit">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -26294,6 +26202,7 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_rdg[@type=transposition]_1
 ANT_lem_pers/source/wit
+ANT_rdg[@type=transposition]_2
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -26391,7 +26300,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}">${caret}&lt;/lem> &lt;rdg n="${ask('Urheber:in der Umstellung',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}" type="transposition">${ask('Umstellung eintragen', generic, '')}&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -26437,7 +26346,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="wit">${caret}&lt;/lem>&lt;rdg n="wit" cause="${ask('Grund für die Auslassung',combobox,('homoioteleuton':'Homoioteleuton';'homoiarkton':'Homoiarkton';'saut_du_meme':'saut du même au même'),'')}" type="omission"/>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="wit">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -26483,7 +26392,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="wit">${caret}&lt;/lem>&lt;rdg n="wit" cause="${ask('Grund für die Hinzufügung',combobox,('dittography':'Dittographie';),'')}" type="addition">${ask('Hinzufügung eintragen', generic, '')}&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="wit">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -26529,7 +26438,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="wit">${caret}&lt;/lem>&lt;rdg n="wit" type="deletion">&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="wit">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -26578,6 +26487,7 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@wit @type=deletion]_1
 ANT_lem_pers/source/wit
+ANT_rdg[@wit @type=deletion]_2
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -26627,7 +26537,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="wit">${caret}&lt;/lem>&lt;rdg n="wit" type="${ask('Art der Lücke',combobox,('damage':'Beschädigung';'fenestra':'freigelassen';'deletion':'Tilgung';),'Beschädigung')}">&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="wit">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -26676,6 +26586,7 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg_Luecke_1
 ANT_lem_pers/source/wit
+ANT_rdg_Luecke_2
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -26725,7 +26636,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}">${caret}&lt;/lem> &lt;rdg n="${ask('Urheber:in der Umstellung',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}" type="transposition">${ask('Umstellung eintragen', generic, '')}&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -26774,6 +26685,7 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@type=transposition]_1
 ANT_lem_pers/source/wit
+ANT_rdg[@type=transposition]_2
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -26823,7 +26735,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}">${caret}&lt;/lem> &lt;rdg  n="${ask('Urheber:in der Variante',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}" cause="orthographic">${ask('Variante eintragen', generic, '')}&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -26871,6 +26783,7 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@cause=orthographic]_1
 ANT_lem_pers/source/wit
+ANT_rdg[@cause=orthographic]_2
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -26920,7 +26833,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="wit">${caret}&lt;/lem>&lt;rdg n="wit" type="illegible">&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="wit">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -26968,6 +26881,7 @@ ANT_@[remove]</String>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@type=illegible]_1
 ANT_lem_pers/source/wit
+ANT_rdg[@type=illegible]_new_2
 var_move_caret
 ANT_rdg_pers/source/wit
 ANT_@[remove]
@@ -27611,7 +27525,7 @@ ANT_writingSession[@n]</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::rdg[1]</String>
+														<String>ancestor-or-self::rdg</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -27621,7 +27535,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
-																<String>ancestor-or-self::rdg[1]</String>
+																<String>self::rdg</String>
 															</entry>
 															<entry>
 																<String>insertPosition</String>
@@ -27635,7 +27549,7 @@ ANT_writingSession[@n]</String>
 												</actionMode>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::lem[1]</String>
+														<String>ancestor-or-self::lem</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -27645,7 +27559,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
-																<String>ancestor-or-self::lem[1]</String>
+																<String>self::lem</String>
 															</entry>
 															<entry>
 																<String>insertPosition</String>
@@ -27689,7 +27603,7 @@ ANT_writingSession[@n]</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::note[./preceding-sibling::rdg[1][@resp]]</String>
+														<String>ancestor-or-self::note[./preceding-sibling::rdg[1][@wit]]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -27707,35 +27621,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>value</String>
-																<String>${ask('Konjektor:in auswählen', editable_combobox, (${xpath_eval(for $resp in tokenize(./preceding-sibling::rdg[1]/@resp, " ") return "'" || $resp || "':'" || $resp || "';")}), '')}</String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
-													</field>
-												</actionMode>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::note[./preceding-sibling::lem[1][@resp]]</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>elementLocation</String>
-																<String>.</String>
-															</entry>
-															<entry>
-																<String>name</String>
-																<String>corresp</String>
-															</entry>
-															<entry>
-																<String>removeIfEmpty</String>
-																<String>false</String>
-															</entry>
-															<entry>
-																<String>value</String>
-																<String>${ask('Konjektor:in auswählen', editable_combobox, (${xpath_eval(for $resp in tokenize(./preceding-sibling::lem[1]/@resp, " ") return "'" || $resp || "':'" || $resp || "';")}), '')}</String>
+																<String>${ask('Textzeugen auswählen', editable_combobox, (${xpath_eval(for $wit in tokenize(./preceding-sibling::rdg[1]/@wit, " ") return "'" || $wit || "':'" || $wit || "';")}), '')}</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -27773,7 +27659,7 @@ ANT_writingSession[@n]</String>
 												</actionMode>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::note[./preceding-sibling::lem[1][@source]]</String>
+														<String>ancestor-or-self::note[./preceding-sibling::rdg[1][@resp]]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -27791,7 +27677,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>value</String>
-																<String>${ask('Edition auswählen', editable_combobox, (${xpath_eval(for $source in tokenize(./preceding-sibling::lem[1]/@source, " ") return "'" || $source || "':'" || $source || "';")}), '')}</String>
+																<String>${ask('Konjektor:in auswählen', editable_combobox, (${xpath_eval(for $resp in tokenize(./preceding-sibling::rdg[1]/@resp, " ") return "'" || $resp || "':'" || $resp || "';")}), '')}</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -27829,7 +27715,7 @@ ANT_writingSession[@n]</String>
 												</actionMode>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::note[./preceding-sibling::rdg[1][@wit]]</String>
+														<String>ancestor-or-self::note[./preceding-sibling::lem[1][@source]]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -27847,7 +27733,35 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>value</String>
-																<String>${ask('Textzeugen auswählen', editable_combobox, (${xpath_eval(for $wit in tokenize(./preceding-sibling::rdg[1]/@wit, " ") return "'" || $wit || "':'" || $wit || "';")}), '')}</String>
+																<String>${ask('Edition auswählen', editable_combobox, (${xpath_eval(for $source in tokenize(./preceding-sibling::lem[1]/@source, " ") return "'" || $source || "':'" || $source || "';")}), '')}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::note[./preceding-sibling::lem[1][@resp]]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>elementLocation</String>
+																<String>.</String>
+															</entry>
+															<entry>
+																<String>name</String>
+																<String>corresp</String>
+															</entry>
+															<entry>
+																<String>removeIfEmpty</String>
+																<String>false</String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>${ask('Konjektor:in auswählen', editable_combobox, (${xpath_eval(for $resp in tokenize(./preceding-sibling::lem[1]/@resp, " ") return "'" || $resp || "':'" || $resp || "';")}), '')}</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -27982,6 +27896,1260 @@ ANT_writingSession[@n]</String>
 													</field>
 													<field name="operationID">
 														<String>ro.sync.ecss.extensions.commons.operations.XSLTOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_quote_add_ref_1</String>
+										</field>
+										<field name="name">
+											<String>Teil einer Multiple Action</String>
+										</field>
+										<field name="description">
+											<String></String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::quote  and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;ref xmlns="http://www.tei-c.org/ns/1.0"/></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>ancestor-or-self::quote</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as last child</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::seg  and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;ref xmlns="http://www.tei-c.org/ns/1.0"/></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>ancestor-or-self::seg</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as last child</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::cit  and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;ref xmlns="http://www.tei-c.org/ns/1.0">&lt;/ref></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_quote_add_ref_2</String>
+										</field>
+										<field name="name">
+											<String>Teil einer Multiple Action</String>
+										</field>
+										<field name="description">
+											<String></String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::ref and //TEI[@telota:doctype="edition"]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>elementLocation</String>
+																<String>self::ref</String>
+															</entry>
+															<entry>
+																<String>name</String>
+																<String>${ask('Bibelzitat oder Referenztext aus PTA- oder Perseus-Repositorium?',combobox,('decls':'Ja';'source':'Nein'),'Ja')}</String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>value</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_quote_add_ref_3</String>
+										</field>
+										<field name="name">
+											<String>Teil einer Multiple Action</String>
+										</field>
+										<field name="description">
+											<String></String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::ref[@decls] and //TEI[@telota:doctype="edition"]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>elementLocation</String>
+																<String>self::ref</String>
+															</entry>
+															<entry>
+																<String>name</String>
+																<String>decls</String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>${ask('Art der Referenz angeben',combobox,('#biblical':'Bibelzitat';'#pta':'PTA-Referenztext';'#perseus':'Perseus-Referenztext'),'#biblical')}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::ref[@source] and //TEI[@telota:doctype="edition"]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>elementLocation</String>
+																<String>self::ref</String>
+															</entry>
+															<entry>
+																<String>name</String>
+																<String>source</String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>${ask('Stellenangabe eintragen (nach Form „Autorkürzel_Werkkürzel_Stelle“)', generic, '')}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_quote_add_ref_4</String>
+										</field>
+										<field name="name">
+											<String>Teil einer Multiple Action</String>
+										</field>
+										<field name="description">
+											<String></String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::ref[@decls="#biblical"] and //TEI[@telota:doctype="edition"]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>actionIDs</String>
+																<String>ANT_@cRef_all</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::ref[@decls="#pta"] and //TEI[@telota:doctype="edition"]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>elementLocation</String>
+																<String>self::ref</String>
+															</entry>
+															<entry>
+																<String>name</String>
+																<String>cRef</String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>${ask('PTA-URN angeben', generic, '')}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::ref[@decls="#perseus"] and //TEI[@telota:doctype="edition"]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>elementLocation</String>
+																<String>self::ref</String>
+															</entry>
+															<entry>
+																<String>name</String>
+																<String>cRef</String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>${ask('CTS-URN aus Perseus Digital Library  angeben', generic, '')}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_seg[@type=allusion]_1</String>
+										</field>
+										<field name="name">
+											<String>Teil einer Multiple Action</String>
+										</field>
+										<field name="description">
+											<String>Teil einer Multiple Action</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>oxy:allows-child-element("seg")  and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;seg xmlns="http://www.tei-c.org/ns/1.0" type="allusion"/></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_seg[@type=similar]_1</String>
+										</field>
+										<field name="name">
+											<String>Teil einer Multiple Action</String>
+										</field>
+										<field name="description">
+											<String></String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>oxy:allows-child-element("seg")  and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;seg xmlns="http://www.tei-c.org/ns/1.0" type="similar"/></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_seg[@type=source]_1</String>
+										</field>
+										<field name="name">
+											<String>Teil einer Multiple Action</String>
+										</field>
+										<field name="description">
+											<String></String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>oxy:allows-child-element("seg")  and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;seg xmlns="http://www.tei-c.org/ns/1.0" type="source"/></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_seg[@type=psq]</String>
+										</field>
+										<field name="name">
+											<String>Pseudo-Zitat</String>
+										</field>
+										<field name="description">
+											<String>Ausgewählter Text wird als Pseudo-Zitat markiert</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<String>M1 M3 Y</String>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>oxy:allows-child-element("seg")  and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;seg xmlns="http://www.tei-c.org/ns/1.0" type="psq"/></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_quote_add_ref - Kopie</String>
+										</field>
+										<field name="name">
+											<String>Stellenangabe ergänzen</String>
+										</field>
+										<field name="description">
+											<String>Ergänzt die Stellenangabe für ein (Bibel-)Zitat oder eine Anspielung</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::ref and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>actionIDs</String>
+																<String>ANT_quote_add_ref_2
+ANT_quote_add_ref_3
+ANT_quote_add_ref_4</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_rdg_2</String>
+										</field>
+										<field name="name">
+											<String>neue Variante_2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[parent::app/not(child::rdg)] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String> &lt;rdg xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der Variante',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}">${ask('neue Variante eintragen', generic, '')}&lt;/rdg></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>ancestor-or-self::lem</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>After</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_rdg[@cause=orthographic]_2</String>
+										</field>
+										<field name="name">
+											<String>orthographische Variante_2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[parent::app/not(child::rdg)] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der Variante',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}" cause="orthographic">${ask('Variante eintragen', generic, '')}&lt;/rdg></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>ancestor-or-self::lem</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>After</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_rdg[@wit @type=addition]_2</String>
+										</field>
+										<field name="name">
+											<String>Hinzufügung (in Handschrift)_2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[parent::app/not(child::rdg)] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;rdg xmlns="http://www.tei-c.org/ns/1.0" n="wit" cause="${ask('Grund für die Hinzufügung',combobox,('dittography':'Dittographie';),'')}" type="addition">${ask('Hinzufügung eintragen', generic, '')}&lt;/rdg></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>ancestor-or-self::lem</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>After</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_rdg_Luecke_2</String>
+										</field>
+										<field name="name">
+											<String>Lücke (in Handschrift)_2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[parent::app/not(child::rdg)] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;rdg xmlns="http://www.tei-c.org/ns/1.0" n="wit" type="${ask('Art der Lücke',combobox,('damage':'Beschädigung';'fenestra':'freigelassen';'deletion':'Tilgung';),'Beschädigung')}">&lt;/rdg></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>ancestor-or-self::lem</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>After</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_rdg[@type=omission]_2</String>
+										</field>
+										<field name="name">
+											<String>Auslassung (in Handschrift)_2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[parent::app/not(child::rdg)] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;rdg xmlns="http://www.tei-c.org/ns/1.0" n="wit" cause="${ask('Grund für die Auslassung',combobox,('homoioteleuton':'Homoioteleuton';'homoiarkton':'Homoiarkton';'saut_du_meme':'saut du même au même'),'')}" type="omission"/></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>ancestor-or-self::lem</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>After</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_rdg[@wit @type=deletion]_2</String>
+										</field>
+										<field name="name">
+											<String>Löschung (in Handschrift)_2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String></String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;rdg xmlns="http://www.tei-c.org/ns/1.0" n="wit" type="deletion"/></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>ancestor-or-self::lem</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>After</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_rdg[@type=illegible]_new_2</String>
+										</field>
+										<field name="name">
+											<String>Nicht lesbarer Text_2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[parent::app/not(child::rdg)] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;rdg xmlns="http://www.tei-c.org/ns/1.0" n="wit" type="illegible">${caret}&lt;/rdg></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>ancestor-or-self::lem</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>After</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_rdg[@type=transposition]_2</String>
+										</field>
+										<field name="name">
+											<String>Umstellung (klein)_2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[parent::app/not(child::rdg)] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;rdg xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der Umstellung',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}" type="transposition">${ask('Umstellung eintragen', generic, '')}&lt;/rdg></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>ancestor-or-self::lem</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>After</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_rdg[@type=proposition]_2</String>
+										</field>
+										<field name="name">
+											<String>Konjektur (Vorschlag)_2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[parent::app/not(child::rdg)] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in des Konjekturvorschlags',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}" type="proposition" cert="${ask('Wahrscheinlichkeitsgrad des Zutreffens',combobox,('low':'niedrig';'medium':'mittel';'high':'hoch'),' ')}">${ask('Vorschlag für Konjektur eintragen', generic, '')}${caret}&lt;/rdg></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>ancestor-or-self::lem</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>After</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_rdg[@type=conjecture]_2</String>
+										</field>
+										<field name="name">
+											<String>Konjektur (nicht übernommen)_2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[parent::app/not(child::rdg)] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Konjektur',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}" type="conjecture">${ask('nicht übernommene Konjektur eintragen', generic, '')}${caret}&lt;/rdg></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>ancestor-or-self::lem</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>After</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_rdg[@type=deletion]_2</String>
+										</field>
+										<field name="name">
+											<String>Tilgung (nicht übernommen)_2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[parent::app/not(child::rdg)] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Tilgung',combobox,('resp':'Konjektorin';'source':'Edition'),'resp')}" type="deletion">&lt;surplus>${ask('ggf. nicht übernommene Tilgung eintragen', generic, '')}&lt;/surplus>${caret}&lt;/rdg></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>ancestor-or-self::lem</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>After</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_rdg[@type=addition]_2</String>
+										</field>
+										<field name="name">
+											<String>Hinzufügung (nicht übernommen)_2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[parent::app/not(child::rdg)] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Hinzufügung',combobox,('resp':'Konjektor:in';'source':'Edition'),'resp')}" type="addition">&lt;supplied>${ask('nicht übernommene Hinzufügung eintragen', generic,' ')}&lt;/supplied>${caret}&lt;/rdg></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>ancestor-or-self::lem</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>After</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_rdg[@type=lacunam_indicavit]_2</String>
+										</field>
+										<field name="name">
+											<String>Lücke vermutet (nicht übernommen)_2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[parent::app/not(child::rdg)] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Lücken-Vermutung',combobox,('resp':'Konjektorin';'source':'Edition'),'resp')}" type="lacunam_indicavit">${caret}&lt;/rdg></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>ancestor-or-self::lem</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>After</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
 													</field>
 												</actionMode>
 											</actionMode-array>
@@ -28556,7 +29724,7 @@ ANT_writingSession[@n]</String>
 											<menuSeparator/>
 											<menuItem>
 												<field name="actionID">
-													<String>ANT_@cRef_all</String>
+													<String>ANT_quote_add_ref - Kopie</String>
 												</field>
 											</menuItem>
 											<menuSeparator/>
@@ -29600,7 +30768,7 @@ ANT_writingSession[@n]</String>
 															</toolbarItem>
 															<toolbarItem>
 																<field name="actionID">
-																	<String>ANT_@cRef_all</String>
+																	<String>ANT_quote_add_ref - Kopie</String>
 																</field>
 															</toolbarItem>
 															<toolbarSeparator/>
@@ -29625,12 +30793,12 @@ ANT_writingSession[@n]</String>
 																	<String>ANT_seg[@type=allusion]</String>
 																</field>
 															</toolbarItem>
+															<toolbarSeparator/>
 															<toolbarItem>
 																<field name="actionID">
 																	<String>ANT_seg[@type=psq]</String>
 																</field>
 															</toolbarItem>
-															<toolbarSeparator/>
 															<toolbarItem>
 																<field name="actionID">
 																	<String>ANT_seg[@type=insertion]</String>
