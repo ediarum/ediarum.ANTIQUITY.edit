@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<a:authorAction xmlns:a="http://www.oxygenxml.com/ns/author/external-action"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.oxygenxml.com/ns/author/external-action http://www.oxygenxml.com/ns/author/external-action/authorAction.xsd"
+  id="ANT_add_@cause">
+  <a:name>Grund für Variante eingeben</a:name>
+  <a:description>Legt nachträglich den Grund für die Variante fest bzw. ändert einen
+    bestehenden</a:description>
+  <a:operations>
+    <a:operation id="ChangeAttributeOperation">
+      <a:xpathCondition>self::rdg[@type="addition"] and //TEI[@telota:doctype='edition']</a:xpathCondition>
+      <a:arguments>
+        <a:argument name="elementLocation">self::rdg</a:argument>
+        <a:argument name="name">cause</a:argument>
+        <a:argument name="value">${ask('Grund für die Hinzufügung',combobox,('dittography':'Dittographie';),'')}</a:argument>
+      </a:arguments>
+    </a:operation>
+    <a:operation id="ChangeAttributeOperation">
+      <a:xpathCondition>self::rdg[not(@type)] and //TEI[@telota:doctype='edition']</a:xpathCondition>
+      <a:arguments>
+        <a:argument name="elementLocation">self::rdg</a:argument>
+        <a:argument name="name">cause</a:argument>
+        <a:argument name="value">${ask('Grund für Variante',combobox,('orthographic':'Orthographische Variante';),'')}</a:argument>
+      </a:arguments>
+    </a:operation>
+    <a:operation id="ChangeAttributeOperation">
+      <a:xpathCondition>self::rdg[@type="omission"] and //TEI[@telota:doctype='edition']</a:xpathCondition>
+      <a:arguments>
+        <a:argument name="elementLocation">self::rdg</a:argument>
+        <a:argument name="name">cause</a:argument>
+        <a:argument name="value">${ask('Grund für die Auslassung',combobox,('homoioteleuton':'Homoioteleuton';'homoiarkton':'Homoiarkton';'saut_du_meme':'saut du même au même'),'')}</a:argument>
+      </a:arguments>
+    </a:operation>
+  </a:operations>
+  <a:enabledInReadOnlyContext>false</a:enabledInReadOnlyContext>
+</a:authorAction>

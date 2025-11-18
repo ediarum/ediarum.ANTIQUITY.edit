@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<a:authorAction xmlns:a="http://www.oxygenxml.com/ns/author/external-action"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.oxygenxml.com/ns/author/external-action http://www.oxygenxml.com/ns/author/external-action/authorAction.xsd"
+  id="PTA_change_lem_to_rdg_1.5">
+  <a:name>Teil einer Multiple Action</a:name>
+  <a:description>Teil der Multiple Action zur Änderung eines Lemmas in eine Variante</a:description>
+  <a:operations>
+    <a:operation id="XSLTOperation">
+      <a:xpathCondition>ancestor-or-self::app[child::lem[@synch="change_to_rdg" and child::rdgGrp] and //TEI[@telota:doctype="edition"]</a:xpathCondition>
+      <a:arguments>
+        <a:argument name="script"><stylesheet xmlns="http://www.w3.org/1999/XSL/Transform" xpath-default-namespace="http://www.tei-c.org/ns/1.0" exclude-result-prefixes="saxon tei xs" version="3.0">
+
+
+  <template match="node() | @*">
+    <copy>
+      <apply-templates select="node() | @*"/>
+    </copy>
+  </template>
+
+  <template match="tei:app[child::lem[@synch]]/rdgGrp">
+    <anker1/>
+    <apply-templates select="node() | @*"/>
+    <anker2/>
+  </template>
+
+</stylesheet></a:argument>
+        <a:argument name="sourceLocation"/>
+        <a:argument name="targetLocation"/>
+      </a:arguments>
+    </a:operation>
+  </a:operations>
+  <a:enabledInReadOnlyContext>false</a:enabledInReadOnlyContext>
+</a:authorAction>

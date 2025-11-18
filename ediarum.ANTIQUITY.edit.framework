@@ -19888,22 +19888,6 @@ ANT_moveCaret</String>
 													<field name="argValues">
 														<serializableOrderedMap>
 															<entry>
-																<String>element</String>
-																<String>&lt;seg xmlns="http://www.tei-c.org/ns/1.0" type="insertion"/></String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.ToggleSurroundWithElementOperation</String>
-													</field>
-												</actionMode>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>oxy:allows-child-element("seg")  and //TEI[@telota:doctype='edition']</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
 																<String>fragment</String>
 																<String>&lt;seg xmlns="http://www.tei-c.org/ns/1.0" type="insertion"/></String>
 															</entry>
