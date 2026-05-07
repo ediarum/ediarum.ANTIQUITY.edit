@@ -351,9 +351,9 @@ sourceDesc listPerson person
 }
 
 /* TEXTZEUGEN METADATEN */
-listWit:not([xml|id]),
-sourceDesc listBibl,
-sourceDesc listPerson{
+sourceDesc > listWit:not([xml|id]),
+sourceDesc > listBibl,
+sourceDesc > listPerson{
     -oxy-foldable: true;
     -oxy-folded: true;
     margin-top: 2em;
@@ -363,6 +363,7 @@ sourceDesc listPerson{
 
 listWit[xml|id] witness,
 listBibl bibl,
+listBibl biblStruct,
 listPerson person{
     display:block;
     margin-top:1em;
@@ -392,7 +393,7 @@ listPerson person abbr:after{
 }
 
 /* Handschriftliche Textzeugen */
-listWit:not([xml|id]):before{
+sourceDesc > listWit:not([xml|id]):before{
     content: "Liste der Textzeugen: Handschriftliche Zeugen";
     font-weight:bold;
     font-size:110%;
@@ -413,7 +414,11 @@ listWit{
 }
 
 listWit:not([xml|id]) head{
+    margin-top:1em;
     display:block;
+    text-decoration:underline;
+    font-weight:bold;
+    font-size:110%;
 }
 
 listWit:not([xml|id]) witness{
@@ -478,7 +483,7 @@ sourceDesc listWit locus {
 
 /* frühere Editionen */
 
-sourceDesc listBibl:before{
+sourceDesc > listBibl:before{
     content: "Liste der Textzeugen: frühere Editionen";
     font-weight:bold;
     font-size:110%;
@@ -536,7 +541,7 @@ sourceDesc listBibl bibl abbr[type='siglum'] {
 }
 
 sourceDesc listBibl bibl title:before {
-  content: ", Titel: ";
+  content: "Titel: ";
   -oxy-display-tags: none;
 }
 
@@ -566,7 +571,7 @@ sourceDesc listBibl bibl pubPlace {
 }
 
 sourceDesc listBibl bibl publisher:before {
-  content: ", Verlag: ";
+  content: "Verlag: ";
   -oxy-display-tags: none;
 }
 
@@ -579,12 +584,74 @@ sourceDesc listBibl bibl date {
 }
 
 sourceDesc listBibl head {
+  margin-top:1em;
+  display: block;
+  text-decoration:underline;
+    font-weight:bold;
+    font-size:110%;
+}
+
+sourceDesc listBibl * {
   -oxy-display-tags: none;
 }
 
+/* Simple rendering for biblStruct entries (similar to bibl) */
+sourceDesc listBibl biblStruct,
+sourceDesc listBibl biblStruct * {
+  -oxy-display-tags: none;
+}
+
+sourceDesc listBibl biblStruct {
+  display: block;
+  margin-top: 1em;
+  margin-left: 1em;
+}
+
+sourceDesc listBibl biblStruct analytic,
+sourceDesc listBibl biblStruct monogr,
+sourceDesc listBibl biblStruct imprint,
+sourceDesc listBibl biblStruct editor,
+sourceDesc listBibl biblStruct author,
+sourceDesc listBibl biblStruct forename,
+sourceDesc listBibl biblStruct surname,
+sourceDesc listBibl biblStruct title,
+sourceDesc listBibl biblStruct pubPlace,
+sourceDesc listBibl biblStruct publisher,
+sourceDesc listBibl biblStruct date,
+sourceDesc listBibl biblStruct biblScope,
+sourceDesc listBibl biblStruct idno {
+  display: inline;
+}
+
+/* clean separators and labels */
+sourceDesc listBibl biblStruct title:before { content: "Titel: "; font-weight:bold;}
+sourceDesc listBibl biblStruct title:after { content: ", "; }
+
+sourceDesc listBibl biblStruct editor:before,
+sourceDesc listBibl biblStruct author:before { content: "Herausgeber: "; font-weight:bold;}
+sourceDesc listBibl biblStruct editor:after,
+sourceDesc listBibl biblStruct author:after { content: ", "; }
+
+/* sourceDesc listBibl biblStruct forename:after { content: " "; } */
+/* sourceDesc listBibl biblStruct surname:after { content: ", "; } */
+
+sourceDesc listBibl biblStruct pubPlace:before { content: "Erscheinungsort: "; font-weight:bold;}
+sourceDesc listBibl biblStruct pubPlace:after { content: ", "; }
+
+sourceDesc listBibl biblStruct publisher:before { content: "Verlag: "; font-weight:bold;}
+sourceDesc listBibl biblStruct publisher:after { content: ", "; }
+
+sourceDesc listBibl biblStruct date:before { content: "Jahr: "; font-weight:bold;}
+sourceDesc listBibl biblStruct date:after { content: ", "; }
+
+sourceDesc listBibl biblStruct biblScope:before { content: "Seiten: "; font-weight:bold;}
+sourceDesc listBibl biblStruct biblScope:after { content: ", "; font-weight:bold;}
+sourceDesc listBibl biblStruct idno:before { content: "ID: "; }
+sourceDesc listBibl biblStruct idno:after { content: ", "; }
+
 
 /* Konjektoren */
-sourceDesc listPerson:before{
+sourceDesc > listPerson:before{
     content: "Konjektor:innen";
     font-weight:bold;
     font-size:110%;
@@ -1499,9 +1566,9 @@ handShift{
 
 /* Metadaten */
 
-biblStruct{
+/* biblStruct{
     display:none;
-}
+} */
 
 
 
@@ -1514,6 +1581,42 @@ seg,quote,sic,witStart,witEnd,lacunaStart,lacunaEnd,app,rdg,lem,said,supplied,su
 /* Bibel- und anderen Zitaten (und Anspielungen) */
 TEI[telota|doctype="edition"] cit{
     background-color: #CBCF8F;
+}
+
+quote[xml|id][next]:before {
+    display: block;
+    content: "ID: " attr(xml|id) " | Verkn. mit: " attr(next);
+    text-align: right;
+    color: #423E2C;
+    font-size: 91%;
+    link: attr(next);
+}
+
+quote[xml|id][prev]:before {
+    display: block;
+    content: "ID: " attr(xml|id) " | Verkn. mit: " attr(prev);
+    text-align: right;
+    color: #423E2C;
+    font-size: 91%;
+    link: attr(prev);
+}
+
+seg[xml|id][next]:before {
+    display: block;
+    content: "ID: " attr(xml|id) " | Verkn. mit: " attr(next);
+    text-align: right;
+    color: #423E2C;
+    font-size: 91%;
+    link: attr(next);
+}
+
+seg[xml|id][prev]:before {
+    display: block;
+    content: "ID: " attr(xml|id) " | Verkn. mit: " attr(prev);
+    text-align: right;
+    color: #423E2C;
+    font-size: 91%;
+    link: attr(prev);
 }
 
 TEI[telota|doctype="edition"] quote,
@@ -1966,6 +2069,10 @@ app[type="variants"] note{
     -oxy-show-placeholder:always;
     color: #423E2C;
     background-color: #D6D2C2;
+}
+
+witDetail {
+    -oxy-display-tags: none;
 }
 
 /* Orthographische Variante */

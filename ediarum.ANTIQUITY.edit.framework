@@ -14078,7 +14078,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
-																<String>$XPATH{/abbr}</String>
+																<String>$XPATH{.}</String>
 															</entry>
 															<entry>
 																<String>item separator</String>
@@ -14130,7 +14130,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
-																<String>$XPATH{/abbr}</String>
+																<String>$XPATH{.}</String>
 															</entry>
 															<entry>
 																<String>item separator</String>
@@ -22166,6 +22166,67 @@ ${xpath_eval(concat('#',./ancestor-or-self::body/descendant::app[@n="restructure
 									</action>
 									<action>
 										<field name="id">
+											<String>ANT_overlap_move_splitter_xsl</String>
+										</field>
+										<field name="name">
+											<String>XSL Markierten Text in neuen Apparat übertragen</String>
+										</field>
+										<field name="description">
+											<String>Überträgt den markierten Text in den neuen Apparat</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String></String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>caretPosition</String>
+																<String>Preserve</String>
+															</entry>
+															<entry>
+																<String>script</String>
+																<String>
+&lt;stylesheet xmlns="http://www.w3.org/1999/XSL/Transform" version="2.0">
+  &lt;import href="${framework(ediarum.ANTIQUITY.edit)}/resources/split_app.xsl"/>
+&lt;/stylesheet></String>
+															</entry>
+															<entry>
+																<String>sourceLocation</String>
+																<String>//TEI</String>
+															</entry>
+															<entry>
+																<String>targetLocation</String>
+																<String>//TEI</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.XSLTOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
 											<String>ANT_nomSac_all_new</String>
 										</field>
 										<field name="name">
@@ -22515,6 +22576,38 @@ linkapp</String>
 														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
 													</field>
 												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::seg</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;note xmlns="http://www.tei-c.org/ns/1.0" type="splitter"/></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::quote</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;note xmlns="http://www.tei-c.org/ns/1.0" type="splitter"/></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+													</field>
+												</actionMode>
 											</actionMode-array>
 										</field>
 										<field name="enabledInReadOnlyContext">
@@ -22816,10 +22909,12 @@ linkapp</String>
 															<entry>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg_1
-ANT_lem_pers/source/wit
-ANT_rdg_2
+ANT_geschachtelt_lem_pers/source/wit
+ANT_delete_sigle
+ANT_geschachtelt_rdg_2
 var_move_caret
-ANT_rdg_pers/source/wit
+ANT_geschachtelt_rdg_pers/source/wit
+ANT_delete_sigle
 ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
@@ -23041,10 +23136,12 @@ ANT_@[remove]</String>
 															<entry>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@type=addition]_1
-ANT_lem_pers/source/wit
-ANT_rdg[@type=addition]_2
+ANT_geschachtelt_lem_pers/source/wit
+ANT_delete_sigle
+ANT_geschachtelt_rdg[@type=addition]_2
 var_move_caret
-ANT_rdg_pers/source/wit
+ANT_geschachtelt_rdg_pers/source/wit
+ANT_delete_sigle
 ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
@@ -23140,10 +23237,12 @@ ANT_@[remove]</String>
 															<entry>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@type=conjecture]_1
-ANT_lem_pers/source/wit
-ANT_rdg[@type=conjecture]_2
+ANT_geschachtelt_lem_pers/source/wit
+ANT_delete_sigle
+ANT_geschachtelt_rdg[@type=conjecture]_2
 var_move_caret
-ANT_rdg_pers/source/wit
+ANT_geschachtelt_rdg_pers/source/wit
+ANT_delete_sigle
 ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
@@ -23239,10 +23338,12 @@ ANT_@[remove]</String>
 															<entry>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@type=deletion]_1
-ANT_lem_pers/source/wit
-ANT_rdg[@type=deletion]_2
+ANT_geschachtelt_lem_pers/source/wit
+ANT_delete_sigle
+ANT_geschachtelt_rdg[@type=deletion]_2
 var_move_caret
-ANT_rdg_pers/source/wit
+ANT_geschachtelt_rdg_pers/source/wit
+ANT_delete_sigle
 ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
@@ -23339,10 +23440,12 @@ ANT_@[remove]</String>
 															<entry>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@type=lacunam_indicavit]_1
-ANT_lem_pers/source/wit
-ANT_rdg[@type=lacunam_indicavit]_2
+ANT_geschachtelt_lem_pers/source/wit
+ANT_delete_sigle
+ANT_geschachtelt_rdg[@type=lacunam_indicavit]_2
 var_move_caret
-ANT_rdg_pers/source/wit
+ANT_geschachtelt_rdg_pers/source/wit
+ANT_delete_sigle
 ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
@@ -23438,10 +23541,12 @@ ANT_@[remove]</String>
 															<entry>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@type=omission]_1
-ANT_lem_pers/source/wit
-ANT_rdg[@type=omission]_2
+ANT_geschachtelt_lem_pers/source/wit
+ANT_delete_sigle
+ANT_geschachtelt_rdg[@type=omission]_2
 var_move_caret
-ANT_rdg_pers/source/wit
+ANT_geschachtelt_rdg_pers/source/wit
+ANT_delete_sigle
 ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
@@ -23561,10 +23666,12 @@ ANT_@[remove]</String>
 															<entry>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@type=proposition]_1
-ANT_lem_pers/source/wit
-ANT_rdg[@type=proposition]_2
+ANT_geschachtelt_lem_pers/source/wit
+ANT_delete_sigle
+ANT_geschachtelt_rdg[@type=proposition]_2
 var_move_caret
-ANT_rdg_pers/source/wit
+ANT_geschachtelt_rdg_pers/source/wit
+ANT_delete_sigle
 ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
@@ -23786,10 +23893,12 @@ ANT_@[remove]</String>
 															<entry>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@wit @type=addition]_1
-ANT_lem_pers/source/wit
-ANT_rdg[@wit @type=addition]_2
+ANT_geschachtelt_lem_pers/source/wit
+ANT_delete_sigle
+ANT_geschachtelt_rdg[@wit @type=addition]_2
 var_move_caret
-ANT_rdg_pers/source/wit
+ANT_geschachtelt_rdg_pers/source/wit
+ANT_delete_sigle
 ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
@@ -25208,7 +25317,7 @@ ANT_@[remove]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:listPerson/tei:person</String>
+																<String>//tei:person</String>
 															</entry>
 															<entry>
 																<String>xpath to element of the attribute</String>
@@ -25240,7 +25349,7 @@ ANT_@[remove]</String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
-																<String>$XPATH{/abbr}</String>
+																<String>$XPATH{.}</String>
 															</entry>
 															<entry>
 																<String>item separator</String>
@@ -25260,7 +25369,7 @@ ANT_@[remove]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:listBibl/tei:bibl</String>
+																<String>//tei:bibl</String>
 															</entry>
 															<entry>
 																<String>xpath to element of the attribute</String>
@@ -25312,7 +25421,7 @@ ANT_@[remove]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:listWit/tei:witness</String>
+																<String>//tei:witness</String>
 															</entry>
 															<entry>
 																<String>xpath to element of the attribute</String>
@@ -25367,6 +25476,26 @@ ANT_@[remove]</String>
 															<entry>
 																<String>xpathLocation</String>
 																<String>following-sibling::rdg[1]</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.MoveCaretOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>self::mark</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>position</String>
+																<String>Inside, at the end</String>
+															</entry>
+															<entry>
+																<String>xpathLocation</String>
+																<String>following-sibling::lem</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -26470,10 +26599,12 @@ ANT_@[remove]</String>
 															<entry>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@wit @type=deletion]_1
-ANT_lem_pers/source/wit
-ANT_rdg[@wit @type=deletion]_2
+ANT_geschachtelt_lem_pers/source/wit
+ANT_delete_sigle
+ANT_geschachtelt_rdg[@wit @type=deletion]_2
 var_move_caret
-ANT_rdg_pers/source/wit
+ANT_geschachtelt_rdg_pers/source/wit
+ANT_delete_sigle
 ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
@@ -26569,10 +26700,12 @@ ANT_@[remove]</String>
 															<entry>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg_Luecke_1
-ANT_lem_pers/source/wit
-ANT_rdg_Luecke_2
+ANT_geschachtelt_lem_pers/source/wit
+ANT_delete_sigle
+ANT_geschachtelt_rdg_Luecke_2
 var_move_caret
-ANT_rdg_pers/source/wit
+ANT_geschachtelt_rdg_pers/source/wit
+ANT_delete_sigle
 ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
@@ -26668,10 +26801,12 @@ ANT_@[remove]</String>
 															<entry>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@type=transposition]_1
-ANT_lem_pers/source/wit
-ANT_rdg[@type=transposition]_2
+ANT_geschachtelt_lem_pers/source/wit
+ANT_delete_sigle
+ANT_geschachtelt_rdg[@type=transposition]_2
 var_move_caret
-ANT_rdg_pers/source/wit
+ANT_geschachtelt_rdg_pers/source/wit
+ANT_delete_sigle
 ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
@@ -26766,10 +26901,12 @@ ANT_@[remove]</String>
 															<entry>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@cause=orthographic]_1
-ANT_lem_pers/source/wit
-ANT_rdg[@cause=orthographic]_2
+ANT_geschachtelt_lem_pers/source/wit
+ANT_delete_sigle
+ANT_geschachtelt_rdg[@cause=orthographic]_2
 var_move_caret
-ANT_rdg_pers/source/wit
+ANT_geschachtelt_rdg_pers/source/wit
+ANT_delete_sigle
 ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
@@ -26864,10 +27001,12 @@ ANT_@[remove]</String>
 															<entry>
 																<String>actionIDs</String>
 																<String>ANT_geschachtelt_rdg[@type=illegible]_1
-ANT_lem_pers/source/wit
-ANT_rdg[@type=illegible]_new_2
+ANT_geschachtelt_lem_pers/source/wit
+ANT_delete_sigle
+ANT_geschachtelt_rdg[@type=illegible]_new_2
 var_move_caret
-ANT_rdg_pers/source/wit
+ANT_geschachtelt_rdg_pers/source/wit
+ANT_delete_sigle
 ANT_@[remove]
 ANT_@[remove]</String>
 															</entry>
@@ -29142,6 +29281,1752 @@ ANT_quote_add_ref_4</String>
 											<Boolean>false</Boolean>
 										</field>
 									</action>
+									<action>
+										<field name="id">
+											<String>ANT_overlap_choose_previous_quote</String>
+										</field>
+										<field name="name">
+											<String>Basiszitat festlegen (mit Cursor)</String>
+										</field>
+										<field name="description">
+											<String>Auswahl des Basiszitats für Folgezitat mit Cursor</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::quote</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>attributeNames</String>
+																<String>xml:id
+next
+synch</String>
+															</entry>
+															<entry>
+																<String>elementLocations</String>
+																<String>ancestor-or-self::quote[not(@xml:id)]</String>
+															</entry>
+															<entry>
+																<String>values</String>
+																<String>${id}
+#${id}
+linkapp</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::quote[@xml:id]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>attributeNames</String>
+																<String>next
+synch</String>
+															</entry>
+															<entry>
+																<String>elementLocations</String>
+																<String>ancestor-or-self::quote[@xml:id]</String>
+															</entry>
+															<entry>
+																<String>values</String>
+																<String>#${id}
+linkapp</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_overlap_set_ref_quote</String>
+										</field>
+										<field name="name">
+											<String>Folgezitat setzen (mit Cursor)</String>
+										</field>
+										<field name="description">
+											<String>Setzt das Folgezitat für das zuvor gelegten Basiszitat inkl.
+    Kindelemente</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>//quote[@synch="linkapp"]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>actionIDs</String>
+																<String>ANT_overlap_set_ref_quote_1
+ANT_overlap_set_ref_quote_2</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_overlap_set_ref_quote_1</String>
+										</field>
+										<field name="name">
+											<String>Teil einer Multiple Action</String>
+										</field>
+										<field name="description">
+											<String>Teil einer Multiple Action</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String></String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;quote xmlns="http://www.tei-c.org/ns/1.0" type="${xpath_eval(
+    normalize-space(./ancestor-or-self::body/descendant::quote[@synch="linkapp"]/@type)
+  )}"
+  xml:id="${xpath_eval(
+    let $next := normalize-space(./ancestor-or-self::body/descendant::quote[@synch="linkapp"]/@next)
+    return if (starts-with($next, '#')) 
+      then substring($next, 2) 
+      else $next
+  )}" 
+  prev="${xpath_eval(
+     concat('#', normalize-space(./ancestor-or-self::body/descendant::quote[@synch="linkapp"]/@xml:id))
+  )}">
+${xpath_eval(
+  let $linkapp := ./ancestor-or-self::body/descendant::quote[@synch="linkapp"]
+  return string-join(
+    for $child in $linkapp/*
+    return concat("&lt;", name($child), 
+      string-join(
+        for $attr in $child/@*
+        return concat(" ", name($attr), '="', $attr, '"')
+      , ""),
+      "/>")
+    , ''))}
+&lt;/quote></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_overlap_set_ref_quote_2</String>
+										</field>
+										<field name="name">
+											<String>Teil einer Multiple Action</String>
+										</field>
+										<field name="description">
+											<String>Teil einer Multiple Action</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String></String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>elementLocation</String>
+																<String>//quote[@synch='linkapp']</String>
+															</entry>
+															<entry>
+																<String>name</String>
+																<String>synch</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_overlap_add_quote_at_cursor</String>
+										</field>
+										<field name="name">
+											<String>Zitat an gewünschter Stelle einfügen</String>
+										</field>
+										<field name="description">
+											<String>Fügt ein Zitat an der Stelle des Cursors ein</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>//TEI//note[@type="splitter"]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;quote xmlns="http://www.tei-c.org/ns/1.0" type="${xpath_eval(
+    normalize-space(./ancestor-or-self::body/descendant::quote[descendant::note[@type='splitter']]/@type)
+  )}" xml:id="${id}" n="splitter"/></String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>After</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_overlap_choose_previous_seg</String>
+										</field>
+										<field name="name">
+											<String>Basissegment festlegen (mit Cursor)</String>
+										</field>
+										<field name="description">
+											<String>Auswahl des Basissegments für Folgesegment mit Cursor</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::seg</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>attributeNames</String>
+																<String>xml:id
+next
+synch</String>
+															</entry>
+															<entry>
+																<String>elementLocations</String>
+																<String>ancestor-or-self::seg[not(@xml:id)]</String>
+															</entry>
+															<entry>
+																<String>values</String>
+																<String>${id}
+#${id}
+linkapp</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::seg[@xml:id]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>attributeNames</String>
+																<String>next
+synch</String>
+															</entry>
+															<entry>
+																<String>elementLocations</String>
+																<String>ancestor-or-self::seg[@xml:id]</String>
+															</entry>
+															<entry>
+																<String>values</String>
+																<String>#${id}
+linkapp</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_overlap_set_ref_seg</String>
+										</field>
+										<field name="name">
+											<String>Folgesegment setzen (mit Cursor)</String>
+										</field>
+										<field name="description">
+											<String>Setzt das Folgesegment für das zuvor gelegte Basissegment inkl.
+    Kindelemente</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>//seg[@synch="linkapp"]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>actionIDs</String>
+																<String>ANT_overlap_set_ref_seg_1
+ANT_overlap_set_ref_seg_2</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_overlap_set_ref_seg_1</String>
+										</field>
+										<field name="name">
+											<String>Teil einer Multiple Action</String>
+										</field>
+										<field name="description">
+											<String>Teil einer Multiple Action</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String></String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;seg xmlns="http://www.tei-c.org/ns/1.0" type="${xpath_eval(
+    normalize-space(./ancestor-or-self::body/descendant::seg[@synch="linkapp"]/@type)
+  )}"
+  xml:id="${xpath_eval(
+    let $next := normalize-space(./ancestor-or-self::body/descendant::seg[@synch="linkapp"]/@next)
+    return if (starts-with($next, '#')) 
+      then substring($next, 2) 
+      else $next
+  )}" 
+  prev="${xpath_eval(
+    concat('#', normalize-space(./ancestor-or-self::body/descendant::seg[@synch="linkapp"]/@xml:id))
+  )}">
+${xpath_eval(
+  let $linkapp := ./ancestor-or-self::body/descendant::seg[@synch="linkapp"]
+  return string-join(
+    for $child in $linkapp/*
+    return concat("&lt;", name($child), 
+      string-join(
+        for $attr in $child/@*
+        return concat(" ", name($attr), '="', $attr, '"')
+      , ""),
+      "/>")
+    , ''))}
+&lt;/seg></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_overlap_set_ref_seg_2</String>
+										</field>
+										<field name="name">
+											<String>Teil einer Multiple Action</String>
+										</field>
+										<field name="description">
+											<String>Teil einer Multiple Action</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String></String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>elementLocation</String>
+																<String>//seg[@synch='linkapp']</String>
+															</entry>
+															<entry>
+																<String>name</String>
+																<String>synch</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_overlap_add_next_to_quote</String>
+										</field>
+										<field name="name">
+											<String>Dem splittenden Zitat ein @next hinzufügen</String>
+										</field>
+										<field name="description">
+											<String>Fügt dem zu splittenden Zitat ein @next-Attribut mit Verweis auf das neue Zitat hinzu</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>//note[@type="splitter"]/ancestor::quote[not(@xml:id) and not(@next)][1]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>attributeNames</String>
+																<String>xml:id
+next</String>
+															</entry>
+															<entry>
+																<String>elementLocations</String>
+																<String>//note[@type="splitter"]/ancestor::quote[not(@xml:id) and not(@next)][1]</String>
+															</entry>
+															<entry>
+																<String>values</String>
+																<String>${id}
+${xpath_eval(concat('#',./ancestor-or-self::body/descendant::quote[@n="splitter"]/@xml:id/normalize-space()))}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>//note[@type="splitter"]/ancestor::quote[@xml:id and not(@next)][1]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>attributeNames</String>
+																<String>next</String>
+															</entry>
+															<entry>
+																<String>elementLocations</String>
+																<String>//note[@type="splitter"]/ancestor::quote[@xml:id and not(@next)][1]</String>
+															</entry>
+															<entry>
+																<String>values</String>
+																<String>${xpath_eval(concat('#',./ancestor-or-self::body/descendant::quote[@n="splitter"]/@xml:id/normalize-space()))}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_overlap_split_quote_with_text</String>
+										</field>
+										<field name="name">
+											<String>Zitat teilen</String>
+										</field>
+										<field name="description">
+											<String>Teilt einen Zitat, der markierten Text enthält, auf und fügt ein neues Zitat
+    an der aktuellen Cursorstelle ein mit dem markierten Text</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<String>M1 M2 T</String>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>//note[@type="splitter"]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>actionIDs</String>
+																<String>ANT_overlap_add_quote_at_cursor
+ANT_overlap_add_next_to_quote
+ANT_overlap_move_splitter_xsl</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_overlap_add_seg_at_cursor</String>
+										</field>
+										<field name="name">
+											<String>Segment an gewünschter Stelle einfügen</String>
+										</field>
+										<field name="description">
+											<String>Fügt ein Segment an der Stelle des Cursors ein</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>//TEI//note[@type="splitter"]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;seg xmlns="http://www.tei-c.org/ns/1.0" type="${xpath_eval(
+    normalize-space(./ancestor-or-self::body/descendant::seg[descendant::note[@type='splitter'] and @next]/@type)
+  )}" xml:id="${id}" n="splitter"/></String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>After</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_overlap_add_next_to_seg</String>
+										</field>
+										<field name="name">
+											<String>Dem splittenden Segment ein @next hinzufügen</String>
+										</field>
+										<field name="description">
+											<String>Fügt dem zu splittenden Segment ein @next-Attribut mit Verweis auf das neue Segment hinzu</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>//note[@type="splitter"]/ancestor::seg[not(@xml:id) and not(@next)][1]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>attributeNames</String>
+																<String>xml:id
+next</String>
+															</entry>
+															<entry>
+																<String>elementLocations</String>
+																<String>//note[@type="splitter"]/ancestor::seg[not(@xml:id) and not(@next)][1]</String>
+															</entry>
+															<entry>
+																<String>values</String>
+																<String>${id}
+${xpath_eval(concat('#',./ancestor-or-self::body/descendant::seg[@n="splitter"]/@xml:id/normalize-space()))}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>//note[@type="splitter"]/ancestor::seg[@xml:id and not(@next)][1]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>attributeNames</String>
+																<String>next</String>
+															</entry>
+															<entry>
+																<String>elementLocations</String>
+																<String>//note[@type="splitter"]/ancestor::seg[@xml:id and not(@next)][1]</String>
+															</entry>
+															<entry>
+																<String>values</String>
+																<String>${xpath_eval(concat('#',./ancestor-or-self::body/descendant::seg[@n="splitter"]/@xml:id/normalize-space()))}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_overlap_split_seg_with_text</String>
+										</field>
+										<field name="name">
+											<String>Segment teilen</String>
+										</field>
+										<field name="description">
+											<String>Teilt ein Segment, das markierten Text enthält, auf und fügt ein neues Segment
+    an der aktuellen Cursorstelle ein mit dem markierten Text</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<String>M1 M2 T</String>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>//note[@type="splitter"]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>actionIDs</String>
+																<String>ANT_overlap_add_seg_at_cursor
+ANT_overlap_add_next_to_seg
+ANT_overlap_move_splitter_xsl</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_geschachtelt_lem_pers/source/wit</String>
+										</field>
+										<field name="name">
+											<String>Wahl resp/source/wit</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[@n="resp"] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>name</String>
+																<String>resp</String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>${xpath_eval(if(.//ancestor::lem[@resp][1]) then (.//ancestor::lem[@resp][1]/@resp)else if(.//ancestor::lem[@wit][1]) then (.//ancestor::lem[@wit][1]/@wit)else if(.//ancestor::lem[@source][1]) then (.//ancestor::lem[@source][1]/@source)else())}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[@n="source"] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>name</String>
+																<String>source</String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>${xpath_eval(if(.//ancestor::lem[@resp][1]) then (.//ancestor::lem[@resp][1]/@resp)else if(.//ancestor::lem[@wit][1]) then (.//ancestor::lem[@wit][1]/@wit)else if(.//ancestor::lem[@source][1]) then (.//ancestor::lem[@source][1]/@source)else())}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[@n="wit"] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>name</String>
+																<String>wit</String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>${xpath_eval(if(.//ancestor::lem[@resp][1]) then (.//ancestor::lem[@resp][1]/@resp)else if(.//ancestor::lem[@wit][1]) then (.//ancestor::lem[@wit][1]/@wit)else if(.//ancestor::lem[@source][1]) then (.//ancestor::lem[@source][1]/@source)else())}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_geschachtelt_rdg_pers/source/wit</String>
+										</field>
+										<field name="name">
+											<String>Wahl resp/source/wit</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::rdg[@n="resp"] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>name</String>
+																<String>resp</String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>${xpath_eval(if(.//ancestor::lem[@resp][1]) then (.//ancestor::lem[@resp][1]/@resp)else if(.//ancestor::lem[@wit][1]) then (.//ancestor::lem[@wit][1]/@wit)else if(.//ancestor::lem[@source][1]) then (.//ancestor::lem[@source][1]/@source)else())}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::rdg[@n="source"] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>name</String>
+																<String>source</String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>${xpath_eval(if(.//ancestor::lem[@resp][1]) then (.//ancestor::lem[@resp][1]/@resp)else if(.//ancestor::lem[@wit][1]) then (.//ancestor::lem[@wit][1]/@wit)else if(.//ancestor::lem[@source][1]) then (.//ancestor::lem[@source][1]/@source)else())}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::rdg[@n="wit"] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>name</String>
+																<String>wit</String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>${xpath_eval(if(.//ancestor::lem[@resp][1]) then (.//ancestor::lem[@resp][1]/@resp)else if(.//ancestor::lem[@wit][1]) then (.//ancestor::lem[@wit][1]/@wit)else if(.//ancestor::lem[@source][1]) then (.//ancestor::lem[@source][1]/@source)else())}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_geschachtelt_rdg_2</String>
+										</field>
+										<field name="name">
+											<String>neue geschachtelte Variante_2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[parent::app/not(child::rdg)] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String> &lt;rdg xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der Variante',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}">${ask('neue Variante eintragen', generic, '')}&lt;/rdg></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>./parent::app</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as last child</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_geschachtelt_rdg_Luecke_2</String>
+										</field>
+										<field name="name">
+											<String>Lücke (in Handschrift)_2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[parent::app/not(child::rdg)] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;rdg xmlns="http://www.tei-c.org/ns/1.0" n="wit" type="${ask('Art der Lücke',combobox,('damage':'Beschädigung';'fenestra':'freigelassen';'deletion':'Tilgung';),'Beschädigung')}">&lt;/rdg></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>./parent::app</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as last child</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_geschachtelt_rdg[@cause=orthographic]_2</String>
+										</field>
+										<field name="name">
+											<String>orthographische Variante_2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[parent::app/not(child::rdg)] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der Variante',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}" cause="orthographic">${ask('Variante eintragen', generic, '')}&lt;/rdg></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>./parent::app</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as last child</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_geschachtelt_rdg[@type=addition]_2</String>
+										</field>
+										<field name="name">
+											<String>Hinzufügung (nicht übernommen)_2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[parent::app/not(child::rdg)] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Hinzufügung',combobox,('resp':'Konjektor:in';'source':'Edition'),'resp')}" type="addition">&lt;supplied>${ask('nicht übernommene Hinzufügung eintragen', generic,' ')}&lt;/supplied>${caret}&lt;/rdg></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>./parent::app</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as last child</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_geschachtelt_rdg[@type=conjecture]_2</String>
+										</field>
+										<field name="name">
+											<String>Konjektur (nicht übernommen)_2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[parent::app/not(child::rdg)] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Konjektur',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}" type="conjecture">${ask('nicht übernommene Konjektur eintragen', generic, '')}${caret}&lt;/rdg></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>./parent::app</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as last child</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_geschachtelt_rdg[@type=deletion]_2</String>
+										</field>
+										<field name="name">
+											<String>Tilgung (nicht übernommen)_2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[parent::app/not(child::rdg)] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Tilgung',combobox,('resp':'Konjektorin';'source':'Edition'),'resp')}" type="deletion">&lt;surplus>${ask('ggf. nicht übernommene Tilgung eintragen', generic, '')}&lt;/surplus>${caret}&lt;/rdg></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>./parent::app</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as last child</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_geschachtelt_rdg[@type=illegible]_new_2</String>
+										</field>
+										<field name="name">
+											<String>Nicht lesbarer Text_2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[parent::app/not(child::rdg)] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;rdg xmlns="http://www.tei-c.org/ns/1.0" n="wit" type="illegible">${caret}&lt;/rdg></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>./parent::app</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as last child</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_geschachtelt_rdg[@type=lacunam_indicavit]_2</String>
+										</field>
+										<field name="name">
+											<String>Lücke vermutet (nicht übernommen)_2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[parent::app/not(child::rdg)] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Lücken-Vermutung',combobox,('resp':'Konjektorin';'source':'Edition'),'resp')}" type="lacunam_indicavit">${caret}&lt;/rdg></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>./parent::app</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as last child</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_geschachtelt_rdg[@type=omission]_2</String>
+										</field>
+										<field name="name">
+											<String>Auslassung (in Handschrift)_2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[parent::app/not(child::rdg)] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;rdg xmlns="http://www.tei-c.org/ns/1.0" n="wit" cause="${ask('Grund für die Auslassung',combobox,('homoioteleuton':'Homoioteleuton';'homoiarkton':'Homoiarkton';'saut_du_meme':'saut du même au même'),'')}" type="omission"/></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>./parent::app</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as last child</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_geschachtelt_rdg[@type=proposition]_2</String>
+										</field>
+										<field name="name">
+											<String>Konjektur (Vorschlag)_2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[parent::app/not(child::rdg)] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in des Konjekturvorschlags',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}" type="proposition" cert="${ask('Wahrscheinlichkeitsgrad des Zutreffens',combobox,('low':'niedrig';'medium':'mittel';'high':'hoch'),' ')}">${ask('Vorschlag für Konjektur eintragen', generic, '')}${caret}&lt;/rdg></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>./parent::app</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as last child</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_geschachtelt_rdg[@type=transposition]_2</String>
+										</field>
+										<field name="name">
+											<String>Umstellung (klein)_2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[parent::app/not(child::rdg)] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;rdg xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der Umstellung',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}" type="transposition">${ask('Umstellung eintragen', generic, '')}&lt;/rdg></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>./parent::app</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as last child</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_geschachtelt_rdg[@wit @type=addition]_2</String>
+										</field>
+										<field name="name">
+											<String>Hinzufügung (in Handschrift)_2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[parent::app/not(child::rdg)] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;rdg xmlns="http://www.tei-c.org/ns/1.0" n="wit" cause="${ask('Grund für die Hinzufügung',combobox,('dittography':'Dittographie';),'')}" type="addition">${ask('Hinzufügung eintragen', generic, '')}&lt;/rdg></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>./parent::app</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as last child</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_geschachtelt_rdg[@wit @type=deletion]_2</String>
+										</field>
+										<field name="name">
+											<String>Löschung (in Handschrift)_2</String>
+										</field>
+										<field name="description">
+											<String>Teil einer MultipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String></String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;rdg xmlns="http://www.tei-c.org/ns/1.0" n="wit" type="deletion"/></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>./parent::app</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as last child</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
 								</action-array>
 							</field>
 							<field name="menubarDescriptor">
@@ -30654,6 +32539,97 @@ ANT_quote_add_ref_4</String>
 															<toolbarItem>
 																<field name="actionID">
 																	<String>ANT_overlap_add_app_selection</String>
+																</field>
+															</toolbarItem>
+														</toolbarEntry-array>
+													</field>
+												</toolbar>
+												<toolbar>
+													<field name="id">
+														<String>Zitat teilen</String>
+													</field>
+													<field name="type">
+														<Integer>3</Integer>
+													</field>
+													<field name="largeIconPath">
+														<String></String>
+													</field>
+													<field name="smallIconPath">
+														<String></String>
+													</field>
+													<field name="toolbarEntriesDescriptorList">
+														<toolbarEntry-array>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_overlap_choose_previous_quote</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_overlap_set_ref_quote</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_overlap_mark_text_for_splitting</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_overlap_split_quote_with_text</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_overlap_add_quote_at_cursor</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_overlap_add_next_to_quote</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_overlap_move_splitter_xsl</String>
+																</field>
+															</toolbarItem>
+														</toolbarEntry-array>
+													</field>
+												</toolbar>
+												<toolbar>
+													<field name="id">
+														<String>Segment teilen</String>
+													</field>
+													<field name="type">
+														<Integer>3</Integer>
+													</field>
+													<field name="largeIconPath">
+														<String></String>
+													</field>
+													<field name="smallIconPath">
+														<String></String>
+													</field>
+													<field name="toolbarEntriesDescriptorList">
+														<toolbarEntry-array>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_overlap_choose_previous_seg</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_overlap_set_ref_seg</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_overlap_mark_text_for_splitting</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_overlap_split_seg_with_text</String>
 																</field>
 															</toolbarItem>
 														</toolbarEntry-array>
