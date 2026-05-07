@@ -13974,7 +13974,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
-																<String>$XPATH{/abbr}</String>
+																<String>$XPATH{@xml:id}</String>
 															</entry>
 															<entry>
 																<String>item separator</String>
@@ -13994,7 +13994,8 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:listPerson/tei:person</String>
+																<String>//*[self::tei:persName[parent::tei:editor[parent::tei:titleStmt]]
+  or self::tei:person[parent::tei:listPerson]]</String>
 															</entry>
 															<entry>
 																<String>xpath to element of the attribute</String>
@@ -14026,7 +14027,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
-																<String>$XPATH{/abbr}</String>
+																<String>$XPATH{@xml:id}</String>
 															</entry>
 															<entry>
 																<String>item separator</String>
@@ -14046,7 +14047,8 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:listPerson/tei:person</String>
+																<String>//*[self::tei:persName[parent::tei:editor[parent::tei:titleStmt]]
+  or self::tei:person[parent::tei:listPerson]]</String>
 															</entry>
 															<entry>
 																<String>xpath to element of the attribute</String>
@@ -14078,7 +14080,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
-																<String>$XPATH{.}</String>
+																<String> $XPATH{@xml:id}</String>
 															</entry>
 															<entry>
 																<String>item separator</String>
@@ -14098,7 +14100,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:listBibl/tei:bibl</String>
+																<String>//tei:listBibl/*[self::tei:bibl or self::tei:biblStruct]</String>
 															</entry>
 															<entry>
 																<String>xpath to element of the attribute</String>
@@ -14130,7 +14132,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
-																<String>$XPATH{.}</String>
+																<String>$XPATH{@xml:id}</String>
 															</entry>
 															<entry>
 																<String>item separator</String>
@@ -14150,7 +14152,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:listBibl/tei:bibl</String>
+																<String>//tei:listBibl/*[self::tei:bibl or self::tei:biblStruct]</String>
 															</entry>
 															<entry>
 																<String>xpath to element of the attribute</String>
@@ -16657,7 +16659,7 @@ ANT_quote_add_ref</String>
 											<String>neue Variante</String>
 										</field>
 										<field name="description">
-											<String>Fügt eine neue Variante in Apparateintrag ein</String>
+											<String>Fügt einen neuen Apparat ein oder wandelt markierten Text in ein Lemma um. In einem bestehenden Apparat wird eine neue Variante ohne @type ergänzt. Textzeugen für Lemma und Variante werden aus den Metadaten ausgelesen: &lt;app type="variants">&lt;lem @wit/source/resp>&lt;/lem> &lt;rdg @wit/source/resp">&lt;/rdg>&lt;/app> n="lem/source/wit">&lt;/rdg>&lt;/app></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -25297,7 +25299,7 @@ ANT_@[remove]</String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
-																<String>$XPATH{/abbr}</String>
+																<String>$XPATH{@xml:id}</String>
 															</entry>
 															<entry>
 																<String>item separator</String>
@@ -25317,7 +25319,8 @@ ANT_@[remove]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:person</String>
+																<String>//*[self::tei:persName[parent::tei:editor[parent::tei:titleStmt]]
+  or self::tei:person[parent::tei:listPerson]]</String>
 															</entry>
 															<entry>
 																<String>xpath to element of the attribute</String>
@@ -25349,7 +25352,7 @@ ANT_@[remove]</String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
-																<String>$XPATH{.}</String>
+																<String>$XPATH{@xml:id}</String>
 															</entry>
 															<entry>
 																<String>item separator</String>
@@ -25369,7 +25372,7 @@ ANT_@[remove]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:bibl</String>
+																<String>//tei:listBibl/*[self::tei:bibl or self::tei:biblStruct]</String>
 															</entry>
 															<entry>
 																<String>xpath to element of the attribute</String>
