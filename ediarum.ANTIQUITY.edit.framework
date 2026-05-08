@@ -7751,7 +7751,7 @@ ANT_handNote_count</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>ANT_gap[transcription]</String>
+											<String>ANT_gap[transcription]_old</String>
 										</field>
 										<field name="name">
 											<String>Nicht lesbarer Text</String>
@@ -7851,7 +7851,7 @@ or ancestor-or-self::quote and //TEI[@telota:doctype='transcription']</String>
 											<String>Zerstörung durch Schreiber</String>
 										</field>
 										<field name="description">
-											<String>Zerstörung von Text durch den Schreiber</String>
+											<String>Zerstörung von Text durch den Schreiber: setzt ein del mit @rend="erasure" und ein darin enthaltenes gap mit @reason="illegible", sowie @unit und @quantity (wenn Ausmaß bekannt), oder @extent="unknown" (falls unbekannt)</String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/del_gap.gif</String>
@@ -7874,29 +7874,14 @@ or ancestor-or-self::quote and //TEI[@telota:doctype='transcription']</String>
 													<field name="argValues">
 														<serializableOrderedMap>
 															<entry>
-																<String>fragment</String>
-																<String>&lt;del xmlns="http://www.tei-c.org/ns/1.0" rend="erasure">&lt;gap reason="illegible" quantity="${ask('Anzahl der nicht lesbaren Wörter', generic, '1')}" unit="character" />&lt;/del>${caret}</String>
+																<String>actionIDs</String>
+																<String>ANT_del_gap1
+ANT_gap_@extent</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
 													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
-													</field>
-												</actionMode>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>oxy:allows-child-element("del")</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>fragment</String>
-																<String>&lt;del xmlns="http://www.tei-c.org/ns/1.0" rend="erasure">&lt;gap reason="illegible" quantity="${ask('Anzahl der nicht lesbaren Wörter', generic, '1')}" unit="character" />&lt;/del>${caret}</String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
 													</field>
 												</actionMode>
 											</actionMode-array>
@@ -7907,7 +7892,7 @@ or ancestor-or-self::quote and //TEI[@telota:doctype='transcription']</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>ANT_gap[tr/ed]</String>
+											<String>ANT_gap[tr/ed]_old</String>
 										</field>
 										<field name="name">
 											<String>Lücke im Text</String>
@@ -11364,7 +11349,7 @@ ANT_quote_add_ref</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;div  xmlns="http://www.tei-c.org/ns/1.0"  type="textpart" subtype="${ask('Unterabschnitt der Edition', combobox, ('book':'Buch';'homily':'Homilie';'chapter':'Kapitel';'subdok':'Unterdokument';'praefatio':'Praefatio';'section':'Abschnitt';'fragment':'Fragment';'commented':'Kommentierter Text';'commentary':'Kommentierung';'hypopsalmos':'Hypopsalmos';'hypothesis':'Hypothesis';'perioche':'Perioche';),'section', @subtype)}" n="${answer(@subtype)}">&lt;head>&lt;title>&lt;/title>&lt;/head>&lt;p>&lt;/p>&lt;/div></String>
+																<String>&lt;div  xmlns="http://www.tei-c.org/ns/1.0"  type="textpart" subtype="${ask('Unterabschnitt der Edition', combobox, ('book':'Buch';'homily':'Homilie';'chapter':'Kapitel';'subdok':'Unterdokument';'section':'Abschnitt';'fragment':'Fragment';'commented':'Kommentierter Text';'commentary':'Kommentierung';'hypopsalmos':'Hypopsalmos';'hypothesis':'Hypothesis';'perioche':'Perioche';),'section', @subtype)}" n="${answer(@subtype)}">&lt;head>&lt;title>&lt;/title>&lt;/head>&lt;p>&lt;/p>&lt;/div></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -11595,6 +11580,30 @@ ANT_quote_add_ref</String>
 															<entry>
 																<String>value</String>
 																<String>${ask('Bibelstelle in der Form Buch_Kapitel_Vers')}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::div[@n='subsection']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>elementLocation</String>
+																<String>ancestor-or-self::div[@n='subsection']</String>
+															</entry>
+															<entry>
+																<String>name</String>
+																<String>n</String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>${ask('Nummerierung des neuen Unterabschnitts')}</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -17391,7 +17400,7 @@ ANT_pb/@edRef_insert</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;gap xmlns="http://www.tei-c.org/ns/1.0" reason="missing" unit="${ask('Einheit', combobox, ('character':'Zeichen';'word':'Wörter';'line':'Zeilen';'page':'Seiten';), '')}" quantity="${ask('Anzahl der unleserlichen Zeichen', generic, '1')}" >${caret}&lt;/gap></String>
+																<String>&lt;gap xmlns="http://www.tei-c.org/ns/1.0" reason="missing" unit="${ask('Einheit', combobox, ('character':'Zeichen';'word':'Wörter';'line':'Zeilen';'page':'Seiten';), '')}" quantity="${ask('Anzahl der nicht lesbaren Einheiten', generic, '1')}" >${caret}&lt;/gap></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -17407,7 +17416,7 @@ ANT_pb/@edRef_insert</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;gap xmlns="http://www.tei-c.org/ns/1.0" reason="${ask('Grund der Lücke', combobox, ('damage':'physische Beschädigung';'fenestra':'vom Schreiber freigelassen';), 'damage')}" unit="${ask('Einheit', combobox, ('character':'Zeichen';'word':'Wörter';'line':'Zeilen';'page':'Seiten';), '')}"  quantity="${ask('Anzahl der unleserlichen Zeichen', generic, '1')}">${caret}&lt;/gap></String>
+																<String>&lt;gap xmlns="http://www.tei-c.org/ns/1.0" reason="${ask('Grund der Lücke', combobox, ('damage':'physische Beschädigung';'fenestra':'vom Schreiber freigelassen';), 'damage')}"  unit="${ask('Einheit', combobox, ('character':'Zeichen';'word':'Wörter';'line':'Zeilen';'page':'Seiten';), '')}" quantity="${ask('Anzahl der nicht lesbaren Einheiten', generic, '1')}">${caret}&lt;/gap></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -19731,7 +19740,7 @@ ANT_moveCaret</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;gap xmlns="http://www.tei-c.org/ns/1.0" reason="${ask('Grund der Unleserlichkeit', combobox, ('illegible':'nicht lesbar';' damage':'Verlust durch Schaden';), 'illegible')}" unit="${ask('Einheit', combobox, ('character':'Zeichen';'word':'Wörter';'line':'Zeilen';), '')}"  quantity="${ask('Anzahl der unleserlichen Zeichen', generic, '1')}">${caret}&lt;/gap></String>
+																<String>&lt;gap xmlns="http://www.tei-c.org/ns/1.0" reason="${ask('Grund der Unleserlichkeit', combobox, ('illegible':'nicht lesbar';' damage':'Verlust durch Schaden';), 'illegible')}"  unit="${ask('Einheit', combobox, ('character':'Zeichen';'word':'Wörter';'line':'Zeilen';'page':'Seiten';), '')}" quantity="${ask('Anzahl der nicht lesbaren Einheiten', generic, '1')}">${caret}&lt;/gap></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -31178,6 +31187,491 @@ ANT_overlap_move_splitter_xsl</String>
 													</field>
 													<field name="operationID">
 														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_gap_@extent</String>
+										</field>
+										<field name="name">
+											<String>Aumaß der Lücke</String>
+										</field>
+										<field name="description">
+											<String>Aumaß der Lücke angeben wenn @extent="known"</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>//gap[@extent="known"] and //TEI[@telota:doctype='transcription']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>attributeNames</String>
+																<String>unit
+quantity
+extent</String>
+															</entry>
+															<entry>
+																<String>elementLocations</String>
+																<String>//gap[@extent="known"]</String>
+															</entry>
+															<entry>
+																<String>values</String>
+																<String>${ask('Einheit', combobox, ('character':'Zeichen';'word':'Wörter';'line':'Zeilen';'page':'Seiten';), '')}
+${ask('Anzahl der nicht lesbaren Einheiten', generic, '1')}
+</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_del_gap1</String>
+										</field>
+										<field name="name">
+											<String>Zerstörung durch Schreiber_1</String>
+										</field>
+										<field name="description">
+											<String>Teil einer Multiple Action</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>oxy:allows-child-element('del')</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;del xmlns="http://www.tei-c.org/ns/1.0" rend="erasure">&lt;gap reason="illegible"  extent="${ask('Ausmaß bekannt', combobox, ('known':'Ja';'unknown':'Nein';), '')}" />&lt;/del>${caret}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>oxy:allows-child-element("del")</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;del xmlns="http://www.tei-c.org/ns/1.0" rend="erasure">&lt;gap reason="illegible"  extent="${ask('Ausmaß bekannt', combobox, ('known':'Ja';'unknown':'Nein';), '')}" />&lt;/del>${caret}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_del_gap_old</String>
+										</field>
+										<field name="name">
+											<String>Zerstörung durch Schreiber</String>
+										</field>
+										<field name="description">
+											<String>Zerstörung von Text durch den Schreiber</String>
+										</field>
+										<field name="largeIconPath">
+											<String>${framework}/icons/del_gap.gif</String>
+										</field>
+										<field name="smallIconPath">
+											<String>${framework}/icons/del_gap16.gif</String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>oxy:allows-child-element('del')</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;del xmlns="http://www.tei-c.org/ns/1.0" rend="erasure">&lt;gap reason="illegible"  unit="${ask('Einheit', combobox, ('character':'Zeichen';'word':'Wörter';'line':'Zeilen';'page':'Seiten';), '')}" quantity="${ask('Anzahl der nicht lesbaren Einheiten', generic, '1')}" />&lt;/del>${caret}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>oxy:allows-child-element("del")</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;del xmlns="http://www.tei-c.org/ns/1.0" rend="erasure">&lt;gap reason="illegible"  unit="${ask('Einheit', combobox, ('character':'Zeichen';'word':'Wörter';'line':'Zeilen';'page':'Seiten';), '')}" quantity="${ask('Anzahl der nicht lesbaren Einheiten', generic, '1')}" />&lt;/del>${caret}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_gap[transcription]</String>
+										</field>
+										<field name="name">
+											<String>Nicht lesbarer Text</String>
+										</field>
+										<field name="description">
+											<String>Nicht lesbarer Text in Transkription: setzt ein gap mit @reason, sowie @unit und @quantity (wenn Ausmaß bekannt), oder @extent="unknown" (falls unbekannt)</String>
+										</field>
+										<field name="largeIconPath">
+											<String>${framework}/icons/gap.gif</String>
+										</field>
+										<field name="smallIconPath">
+											<String>${framework}/icons/gap16.gif</String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>oxy:allows-child-element('gap') and ancestor::TEI[@telota:doctype="transcription"]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>actionIDs</String>
+																<String>ANT_gap[transcription]1
+ANT_gap_@extent</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_gap[transcription]1</String>
+										</field>
+										<field name="name">
+											<String>Nicht lesbarer Text</String>
+										</field>
+										<field name="description">
+											<String>Teil einer Multiple Action</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>oxy:allows-child-element('gap') and ancestor::TEI[@telota:doctype="transcription"]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;gap xmlns="http://www.tei-c.org/ns/1.0" reason="${ask('Grund der Unleserlichkeit', combobox, ('illegible':'nicht lesbar';' damage':'Verlust durch Schaden';), 'illegible')}"  extent="${ask('Ausmaß bekannt', combobox, ('known':'Ja';'unknown':'Nein';), '')}">${caret}&lt;/gap></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_gap[tr/ed]1</String>
+										</field>
+										<field name="name">
+											<String>Lücke im Text</String>
+										</field>
+										<field name="description">
+											<String>Teil einer multipleAction</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>oxy:allows-child-element('gap') and ancestor::TEI[@telota:doctype="edition"]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;gap xmlns="http://www.tei-c.org/ns/1.0" reason="missing" extent="${ask('Ausmaß bekannt', combobox, ('unknown':'Nein';'known':'Ja';), '')}" >${caret}&lt;/gap></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>oxy:allows-child-element('gap') and ancestor::TEI[@telota:doctype="transcription"]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;gap xmlns="http://www.tei-c.org/ns/1.0" reason="missing" extent="${ask('Ausmaß bekannt', combobox, ('unknown':'Nein';'known':'Ja';), '')}" >${caret}&lt;/gap></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_gap[tr/ed]</String>
+										</field>
+										<field name="name">
+											<String>Lücke im Text</String>
+										</field>
+										<field name="description">
+											<String>Lücke im Text durch physische Beschädigung oder vom Schreiber freigelassen: setzt ein gap mit @reason="missing",  sowie @unit und @quantity (wenn Ausmaß bekannt), oder @extent="unknown" (falls unbekannt)</String>
+										</field>
+										<field name="largeIconPath">
+											<String>${framework}/icons/gap_luecke_24.png</String>
+										</field>
+										<field name="smallIconPath">
+											<String>${framework}/icons/gap_luecke_16.png</String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>oxy:allows-child-element('gap')</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>actionIDs</String>
+																<String>ANT_gap[tr/ed]1
+ANT_gap_@extent</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_writingSession_edition_praefatio</String>
+										</field>
+										<field name="name">
+											<String>ANT_writingSession_edition_praefatio</String>
+										</field>
+										<field name="description">
+											<String>Teil einer Multiple Action</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String></String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;div  xmlns="http://www.tei-c.org/ns/1.0"  type="subsection" n="subsection">&lt;head>&lt;title>&lt;/title>&lt;/head>&lt;p>${caret}&lt;/p>&lt;/div></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>//div[@type="praefatio"]/div[@type="section"]</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as last child</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_writingSession_edition_praefatio_all</String>
+										</field>
+										<field name="name">
+											<String>ANT_writingSession_edition_praefatio_all</String>
+										</field>
+										<field name="description">
+											<String>Setzt ein div mit @type="subsection" innerhalb der Praefatio</String>
+										</field>
+										<field name="largeIconPath">
+											<String>${framework}/icons/new_section_24.png</String>
+										</field>
+										<field name="smallIconPath">
+											<String>${framework}/icons/new_section_16.png</String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String></String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>actionIDs</String>
+																<String>ANT_writingSession_edition_praefatio
+ANT_writingSession[@n]</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
 													</field>
 												</actionMode>
 											</actionMode-array>
