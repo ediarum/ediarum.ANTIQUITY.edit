@@ -13973,6 +13973,10 @@ ANT_writingSession[@n]</String>
 																<String>$ITEMS</String>
 															</entry>
 															<entry>
+																<String>dialog title</String>
+																<String></String>
+															</entry>
+															<entry>
 																<String>item rendering</String>
 																<String>$XPATH{@xml:id}</String>
 															</entry>
@@ -14024,6 +14028,10 @@ ANT_writingSession[@n]</String>
 															<entry>
 																<String>attribute value</String>
 																<String>$ITEMS</String>
+															</entry>
+															<entry>
+																<String>dialog title</String>
+																<String></String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
@@ -14079,6 +14087,10 @@ ANT_writingSession[@n]</String>
 																<String>$ITEMS</String>
 															</entry>
 															<entry>
+																<String>dialog title</String>
+																<String></String>
+															</entry>
+															<entry>
 																<String>item rendering</String>
 																<String> $XPATH{@xml:id}</String>
 															</entry>
@@ -14129,6 +14141,10 @@ ANT_writingSession[@n]</String>
 															<entry>
 																<String>attribute value</String>
 																<String>$ITEMS</String>
+															</entry>
+															<entry>
+																<String>dialog title</String>
+																<String></String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
@@ -14183,6 +14199,10 @@ ANT_writingSession[@n]</String>
 																<String>$ITEMS</String>
 															</entry>
 															<entry>
+																<String>dialog title</String>
+																<String></String>
+															</entry>
+															<entry>
 																<String>item rendering</String>
 																<String>$XPATH{/abbr}</String>
 															</entry>
@@ -14233,6 +14253,10 @@ ANT_writingSession[@n]</String>
 															<entry>
 																<String>attribute value</String>
 																<String>$ITEMS</String>
+															</entry>
+															<entry>
+																<String>dialog title</String>
+																<String></String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
@@ -25298,6 +25322,10 @@ ANT_@[remove]</String>
 																<String>$ITEMS</String>
 															</entry>
 															<entry>
+																<String>dialog title</String>
+																<String></String>
+															</entry>
+															<entry>
 																<String>item rendering</String>
 																<String>$XPATH{@xml:id}</String>
 															</entry>
@@ -25351,6 +25379,10 @@ ANT_@[remove]</String>
 																<String>$ITEMS</String>
 															</entry>
 															<entry>
+																<String>dialog title</String>
+																<String></String>
+															</entry>
+															<entry>
 																<String>item rendering</String>
 																<String>$XPATH{@xml:id}</String>
 															</entry>
@@ -25401,6 +25433,10 @@ ANT_@[remove]</String>
 															<entry>
 																<String>attribute value</String>
 																<String>$ITEMS</String>
+															</entry>
+															<entry>
+																<String>dialog title</String>
+																<String></String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
@@ -30174,7 +30210,7 @@ ANT_overlap_move_splitter_xsl</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::lem[@n="resp"] and //TEI[@telota:doctype='edition']</String>
+														<String>ancestor-or-self::lem[@n="resp"] and //TEI[@telota:doctype='edition'] and ancestor::lem[not(@n)]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -30194,7 +30230,27 @@ ANT_overlap_move_splitter_xsl</String>
 												</actionMode>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::lem[@n="source"] and //TEI[@telota:doctype='edition']</String>
+														<String>ancestor-or-self::lem[@n="resp"] and //TEI[@telota:doctype='edition'] and ancestor::rdg[not(@n)]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>name</String>
+																<String>resp</String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>${xpath_eval(if(.//ancestor::rdg[@resp][1]) then (.//ancestor::rdg[@resp][1]/@resp)else if(.//ancestor::rdg[@wit][1]) then (.//ancestor::rdg[@wit][1]/@wit)else if(.//ancestor::rdg[@source][1]) then (.//ancestor::rdg[@source][1]/@source)else())}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[@n="source"] and //TEI[@telota:doctype='edition'] and ancestor::lem[not(@n)]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -30214,7 +30270,27 @@ ANT_overlap_move_splitter_xsl</String>
 												</actionMode>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::lem[@n="wit"] and //TEI[@telota:doctype='edition']</String>
+														<String>ancestor-or-self::lem[@n="source"] and //TEI[@telota:doctype='edition'] and ancestor::rdg[not(@n)]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>name</String>
+																<String>source</String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>${xpath_eval(if(.//ancestor::rdg[@resp][1]) then (.//ancestor::rdg[@resp][1]/@resp)else if(.//ancestor::rdg[@wit][1]) then (.//ancestor::rdg[@wit][1]/@wit)else if(.//ancestor::rdg[@source][1]) then (.//ancestor::rdg[@source][1]/@source)else())}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[@n="wit"] and //TEI[@telota:doctype='edition'] and ancestor::lem[not(@n)]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -30225,6 +30301,26 @@ ANT_overlap_move_splitter_xsl</String>
 															<entry>
 																<String>value</String>
 																<String>${xpath_eval(if(.//ancestor::lem[@resp][1]) then (.//ancestor::lem[@resp][1]/@resp)else if(.//ancestor::lem[@wit][1]) then (.//ancestor::lem[@wit][1]/@wit)else if(.//ancestor::lem[@source][1]) then (.//ancestor::lem[@source][1]/@source)else())}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::lem[@n="wit"] and //TEI[@telota:doctype='edition'] and ancestor::rdg[not(@n)]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>name</String>
+																<String>wit</String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>${xpath_eval(if(.//ancestor::rdg[@resp][1]) then (.//ancestor::rdg[@resp][1]/@resp)else if(.//ancestor::rdg[@wit][1]) then (.//ancestor::rdg[@wit][1]/@wit)else if(.//ancestor::rdg[@source][1]) then (.//ancestor::rdg[@source][1]/@source)else())}</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -30264,7 +30360,7 @@ ANT_overlap_move_splitter_xsl</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::rdg[@n="resp"] and //TEI[@telota:doctype='edition']</String>
+														<String>ancestor-or-self::rdg[@n="resp"] and //TEI[@telota:doctype='edition'] and ancestor::lem[not(@n)]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -30284,7 +30380,27 @@ ANT_overlap_move_splitter_xsl</String>
 												</actionMode>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::rdg[@n="source"] and //TEI[@telota:doctype='edition']</String>
+														<String>ancestor-or-self::rdg[@n="resp"] and //TEI[@telota:doctype='edition'] and ancestor::rdg[not(@n)]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>name</String>
+																<String>resp</String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>${xpath_eval(if(.//ancestor::rdg[@resp][1]) then (.//ancestor::rdg[@resp][1]/@resp)else if(.//ancestor::rdg[@wit][1]) then (.//ancestor::rdg[@wit][1]/@wit)else if(.//ancestor::rdg[@source][1]) then (.//ancestor::rdg[@source][1]/@source)else())}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::rdg[@n="source"] and //TEI[@telota:doctype='edition'] and ancestor::lem[not(@n)]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -30304,7 +30420,27 @@ ANT_overlap_move_splitter_xsl</String>
 												</actionMode>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::rdg[@n="wit"] and //TEI[@telota:doctype='edition']</String>
+														<String>ancestor-or-self::rdg[@n="source"] and //TEI[@telota:doctype='edition'] and ancestor::rdg[not(@n)]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>name</String>
+																<String>source</String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>${xpath_eval(if(.//ancestor::rdg[@resp][1]) then (.//ancestor::rdg[@resp][1]/@resp)else if(.//ancestor::rdg[@wit][1]) then (.//ancestor::rdg[@wit][1]/@wit)else if(.//ancestor::rdg[@source][1]) then (.//ancestor::rdg[@source][1]/@source)else())}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::rdg[@n="wit"] and //TEI[@telota:doctype='edition'] and ancestor::lem[not(@n)]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -30315,6 +30451,26 @@ ANT_overlap_move_splitter_xsl</String>
 															<entry>
 																<String>value</String>
 																<String>${xpath_eval(if(.//ancestor::lem[@resp][1]) then (.//ancestor::lem[@resp][1]/@resp)else if(.//ancestor::lem[@wit][1]) then (.//ancestor::lem[@wit][1]/@wit)else if(.//ancestor::lem[@source][1]) then (.//ancestor::lem[@source][1]/@source)else())}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::rdg[@n="wit"] and //TEI[@telota:doctype='edition'] and ancestor::rdg[not(@n)]</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>name</String>
+																<String>wit</String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>${xpath_eval(if(.//ancestor::rdg[@resp][1]) then (.//ancestor::rdg[@resp][1]/@resp)else if(.//ancestor::rdg[@wit][1]) then (.//ancestor::rdg[@wit][1]/@wit)else if(.//ancestor::rdg[@source][1]) then (.//ancestor::rdg[@source][1]/@source)else())}</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
