@@ -19997,7 +19997,7 @@ ANT_moveCaret</String>
 											<String>ANT_sp_all</String>
 										</field>
 										<field name="name">
-											<String>Dialog</String>
+											<String>Dialog auszeichnen</String>
 										</field>
 										<field name="description">
 											<String>Dialoge auszeichnen</String>
@@ -31641,7 +31641,7 @@ ANT_gap_@extent</String>
 											<String>ANT_writingSession_edition_praefatio_all</String>
 										</field>
 										<field name="description">
-											<String>Setzt ein div mit @type="subsection" innerhalb der Praefatio</String>
+											<String>Neuen Unterabschnitt in der Praefatio beginnen</String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/new_section_24.png</String>
@@ -31766,7 +31766,12 @@ ANT_writingSession[@n]</String>
 														<menuSeparator/>
 														<menuItem>
 															<field name="actionID">
-																<String>ANT_writingSession_transcription</String>
+																<String>ANT_writingSession_edition_praefatio_all</String>
+															</field>
+														</menuItem>
+														<menuItem>
+															<field name="actionID">
+																<String>ANT_writingSession_transcription_all</String>
 															</field>
 														</menuItem>
 														<menuItem>
@@ -32514,15 +32519,15 @@ ANT_writingSession[@n]</String>
 											</toolbarItem>
 											<toolbarItem>
 												<field name="actionID">
-													<String>ANT_gap[ed/tr]</String>
-												</field>
-											</toolbarItem>
-											<toolbarItem>
-												<field name="actionID">
 													<String>ANT_del_gap</String>
 												</field>
 											</toolbarItem>
 											<toolbarSeparator/>
+											<toolbarItem>
+												<field name="actionID">
+													<String>ANT_gap[ed/tr]</String>
+												</field>
+											</toolbarItem>
 											<toolbarItem>
 												<field name="actionID">
 													<String>ANT_supplied</String>
@@ -32591,108 +32596,12 @@ ANT_writingSession[@n]</String>
 												</field>
 											</toolbar>
 											<toolbarSeparator/>
-											<toolbar>
-												<field name="id">
-													<String>Transkription: Weiteres</String>
-												</field>
-												<field name="type">
-													<Integer>3</Integer>
-												</field>
-												<field name="largeIconPath">
-													<String></String>
-												</field>
-												<field name="smallIconPath">
-													<String></String>
-												</field>
-												<field name="toolbarEntriesDescriptorList">
-													<toolbarEntry-array>
-														<toolbarItem>
-															<field name="actionID">
-																<String>ANT_author</String>
-															</field>
-														</toolbarItem>
-														<toolbarItem>
-															<field name="actionID">
-																<String>ANT_@hand</String>
-															</field>
-														</toolbarItem>
-														<toolbarItem>
-															<field name="actionID">
-																<String>ANT_@hand[unknown]</String>
-															</field>
-														</toolbarItem>
-														<toolbarItem>
-															<field name="actionID">
-																<String>ANT_handshift</String>
-															</field>
-														</toolbarItem>
-													</toolbarEntry-array>
-												</field>
-											</toolbar>
 										</toolbarEntry-array>
 									</field>
 								</toolbar>
 							</field>
 							<field name="additionalToolbarsDescriptors">
 								<toolbar-array>
-									<toolbar>
-										<field name="id">
-											<String>Metadaten</String>
-										</field>
-										<field name="type">
-											<Integer>2</Integer>
-										</field>
-										<field name="largeIconPath">
-											<null/>
-										</field>
-										<field name="smallIconPath">
-											<null/>
-										</field>
-										<field name="toolbarEntriesDescriptorList">
-											<toolbarEntry-array>
-												<toolbar>
-													<field name="id">
-														<String>Transkription: Metadaten</String>
-													</field>
-													<field name="type">
-														<Integer>3</Integer>
-													</field>
-													<field name="largeIconPath">
-														<String></String>
-													</field>
-													<field name="smallIconPath">
-														<String></String>
-													</field>
-													<field name="toolbarEntriesDescriptorList">
-														<toolbarEntry-array>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_altIdentifier</String>
-																</field>
-															</toolbarItem>
-															<toolbarSeparator/>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_handDesc_all</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_handNote[manus_recentior]_all</String>
-																</field>
-															</toolbarItem>
-															<toolbarSeparator/>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_msDesc/physDesc</String>
-																</field>
-															</toolbarItem>
-														</toolbarEntry-array>
-													</field>
-												</toolbar>
-											</toolbarEntry-array>
-										</field>
-									</toolbar>
 									<toolbar>
 										<field name="id">
 											<String>Sonderzeichen</String>
@@ -32782,6 +32691,110 @@ ANT_writingSession[@n]</String>
 									</toolbar>
 									<toolbar>
 										<field name="id">
+											<String>Transkription</String>
+										</field>
+										<field name="type">
+											<Integer>2</Integer>
+										</field>
+										<field name="largeIconPath">
+											<null/>
+										</field>
+										<field name="smallIconPath">
+											<null/>
+										</field>
+										<field name="toolbarEntriesDescriptorList">
+											<toolbarEntry-array>
+												<toolbar>
+													<field name="id">
+														<String>Transkription (Metadaten)</String>
+													</field>
+													<field name="type">
+														<Integer>3</Integer>
+													</field>
+													<field name="largeIconPath">
+														<String></String>
+													</field>
+													<field name="smallIconPath">
+														<String></String>
+													</field>
+													<field name="toolbarEntriesDescriptorList">
+														<toolbarEntry-array>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_msDesc/physDesc</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_altIdentifier</String>
+																</field>
+															</toolbarItem>
+															<toolbarSeparator/>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_handDesc_all</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_handNote[manus_recentior]_all</String>
+																</field>
+															</toolbarItem>
+															<toolbarSeparator/>
+														</toolbarEntry-array>
+													</field>
+												</toolbar>
+												<toolbar>
+													<field name="id">
+														<String>Transkription (Weiteres)</String>
+													</field>
+													<field name="type">
+														<Integer>3</Integer>
+													</field>
+													<field name="largeIconPath">
+														<String></String>
+													</field>
+													<field name="smallIconPath">
+														<String></String>
+													</field>
+													<field name="toolbarEntriesDescriptorList">
+														<toolbarEntry-array>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_@hand</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_subst[hand]</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_@hand[unknown]</String>
+																</field>
+															</toolbarItem>
+															<toolbarSeparator/>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_handshift</String>
+																</field>
+															</toolbarItem>
+															<toolbarSeparator/>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_author</String>
+																</field>
+															</toolbarItem>
+															<toolbarSeparator/>
+														</toolbarEntry-array>
+													</field>
+												</toolbar>
+											</toolbarEntry-array>
+										</field>
+									</toolbar>
+									<toolbar>
+										<field name="id">
 											<String>Website</String>
 										</field>
 										<field name="type">
@@ -32800,6 +32813,7 @@ ANT_writingSession[@n]</String>
 														<String>website</String>
 													</field>
 												</toolbarItem>
+												<toolbarSeparator/>
 											</toolbarEntry-array>
 										</field>
 									</toolbar>
@@ -32823,12 +32837,13 @@ ANT_writingSession[@n]</String>
 														<String>ediarum_manual</String>
 													</field>
 												</toolbarItem>
+												<toolbarSeparator/>
 											</toolbarEntry-array>
 										</field>
 									</toolbar>
 									<toolbar>
 										<field name="id">
-											<String>Editionsfeatures</String>
+											<String>Edition</String>
 										</field>
 										<field name="type">
 											<Integer>2</Integer>
@@ -32883,66 +32898,13 @@ ANT_writingSession[@n]</String>
 																	<String>ANT_var_listPerson</String>
 																</field>
 															</toolbarItem>
-														</toolbarEntry-array>
-													</field>
-												</toolbar>
-												<toolbar>
-													<field name="id">
-														<String>Emendation</String>
-													</field>
-													<field name="type">
-														<Integer>3</Integer>
-													</field>
-													<field name="largeIconPath">
-														<String></String>
-													</field>
-													<field name="smallIconPath">
-														<String></String>
-													</field>
-													<field name="toolbarEntriesDescriptorList">
-														<toolbarEntry-array>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_conjecture</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_correction</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_deletion</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_addition</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_sic</String>
-																</field>
-															</toolbarItem>
 															<toolbarSeparator/>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_rdg[source]</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_rdg[resp]</String>
-																</field>
-															</toolbarItem>
 														</toolbarEntry-array>
 													</field>
 												</toolbar>
 												<toolbar>
 													<field name="id">
-														<String>Variante hinzufügen</String>
+														<String>Variantenapparat</String>
 													</field>
 													<field name="type">
 														<Integer>3</Integer>
@@ -33062,12 +33024,24 @@ ANT_writingSession[@n]</String>
 																	<String>ANT_rdg[resp]</String>
 																</field>
 															</toolbarItem>
+															<toolbarSeparator/>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_app_note_after_var_all</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_app_note</String>
+																</field>
+															</toolbarItem>
+															<toolbarSeparator/>
 														</toolbarEntry-array>
 													</field>
 												</toolbar>
 												<toolbar>
 													<field name="id">
-														<String>Variante in Variante</String>
+														<String>Variantenapparat (geschachtelt)</String>
 													</field>
 													<field name="type">
 														<Integer>3</Integer>
@@ -33085,11 +33059,23 @@ ANT_writingSession[@n]</String>
 																	<String>ANT_geschachtelt_rdg</String>
 																</field>
 															</toolbarItem>
+															<toolbarSeparator/>
 															<toolbarItem>
 																<field name="actionID">
 																	<String>ANT_geschachtelt_rdg[@cause=orthographic]</String>
 																</field>
 															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_geschachtelt_rdg[@type=illegible]</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_geschachtelt_rdg[@type=transposition]</String>
+																</field>
+															</toolbarItem>
+															<toolbarSeparator/>
 															<toolbarItem>
 																<field name="actionID">
 																	<String>ANT_geschachtelt_rdg[@wit @type=addition]</String>
@@ -33107,28 +33093,13 @@ ANT_writingSession[@n]</String>
 															</toolbarItem>
 															<toolbarItem>
 																<field name="actionID">
-																	<String>ANT_geschachtelt_rdg[@type=illegible]</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
 																	<String>ANT_geschachtelt_rdg_Luecke</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_geschachtelt_rdg[@type=transposition]</String>
 																</field>
 															</toolbarItem>
 															<toolbarSeparator/>
 															<toolbarItem>
 																<field name="actionID">
 																	<String>ANT_geschachtelt_rdg[@type=conjecture]</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_geschachtelt_rdg[@type=proposition]</String>
 																</field>
 															</toolbarItem>
 															<toolbarItem>
@@ -33146,12 +33117,19 @@ ANT_writingSession[@n]</String>
 																	<String>ANT_geschachtelt_rdg[@type=lacunam_indicavit]</String>
 																</field>
 															</toolbarItem>
+															<toolbarSeparator/>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_geschachtelt_rdg[@type=proposition]</String>
+																</field>
+															</toolbarItem>
+															<toolbarSeparator/>
 														</toolbarEntry-array>
 													</field>
 												</toolbar>
 												<toolbar>
 													<field name="id">
-														<String>Überlappungen</String>
+														<String>Variantenapparat (Überlappungen)</String>
 													</field>
 													<field name="type">
 														<Integer>3</Integer>
@@ -33169,6 +33147,7 @@ ANT_writingSession[@n]</String>
 																	<String>ANT_surround_app_with_app</String>
 																</field>
 															</toolbarItem>
+															<toolbarSeparator/>
 															<toolbarItem>
 																<field name="actionID">
 																	<String>ANT_overlap_mark_text_for_splitting</String>
@@ -33179,6 +33158,7 @@ ANT_writingSession[@n]</String>
 																	<String>ANT_overlap_split_app_with_text</String>
 																</field>
 															</toolbarItem>
+															<toolbarSeparator/>
 															<toolbarItem>
 																<field name="actionID">
 																	<String>ANT_overlap_choose_previous_app</String>
@@ -33194,12 +33174,152 @@ ANT_writingSession[@n]</String>
 																	<String>ANT_overlap_add_app_selection</String>
 																</field>
 															</toolbarItem>
+															<toolbarSeparator/>
 														</toolbarEntry-array>
 													</field>
 												</toolbar>
 												<toolbar>
 													<field name="id">
-														<String>Zitat teilen</String>
+														<String>Emendation</String>
+													</field>
+													<field name="type">
+														<Integer>3</Integer>
+													</field>
+													<field name="largeIconPath">
+														<String></String>
+													</field>
+													<field name="smallIconPath">
+														<String></String>
+													</field>
+													<field name="toolbarEntriesDescriptorList">
+														<toolbarEntry-array>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_conjecture</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_correction</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_deletion</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_addition</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_sic</String>
+																</field>
+															</toolbarItem>
+															<toolbarSeparator/>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_rdg[source]</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_rdg[resp]</String>
+																</field>
+															</toolbarItem>
+															<toolbarSeparator/>
+														</toolbarEntry-array>
+													</field>
+												</toolbar>
+												<toolbar>
+													<field name="id">
+														<String>Zitate</String>
+													</field>
+													<field name="type">
+														<Integer>3</Integer>
+													</field>
+													<field name="largeIconPath">
+														<String></String>
+													</field>
+													<field name="smallIconPath">
+														<String></String>
+													</field>
+													<field name="toolbarEntriesDescriptorList">
+														<toolbarEntry-array>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_quote_all</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_seg[@type=psq]</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_quote_add_ref - Kopie</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_seg[@type=insertion]</String>
+																</field>
+															</toolbarItem>
+															<toolbarSeparator/>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_cit</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_cit_ref_all</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_cit_quote</String>
+																</field>
+															</toolbarItem>
+															<toolbarSeparator/>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_seg[@type=allusion]</String>
+																</field>
+															</toolbarItem>
+															<toolbarSeparator/>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_sp_all</String>
+																</field>
+															</toolbarItem>
+															<toolbarSeparator/>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_said</String>
+																</field>
+															</toolbarItem>
+															<toolbarSeparator/>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_seg[@type=similar]</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_seg[@type=source]</String>
+																</field>
+															</toolbarItem>
+															<toolbarSeparator/>
+														</toolbarEntry-array>
+													</field>
+												</toolbar>
+												<toolbar>
+													<field name="id">
+														<String>Zitate (Überlappungen)</String>
 													</field>
 													<field name="type">
 														<Integer>3</Integer>
@@ -33222,6 +33342,7 @@ ANT_writingSession[@n]</String>
 																	<String>ANT_overlap_set_ref_quote</String>
 																</field>
 															</toolbarItem>
+															<toolbarSeparator/>
 															<toolbarItem>
 																<field name="actionID">
 																	<String>ANT_overlap_mark_text_for_splitting</String>
@@ -33237,22 +33358,25 @@ ANT_writingSession[@n]</String>
 																	<String>ANT_overlap_add_quote_at_cursor</String>
 																</field>
 															</toolbarItem>
+															<toolbarSeparator/>
 															<toolbarItem>
 																<field name="actionID">
 																	<String>ANT_overlap_add_next_to_quote</String>
 																</field>
 															</toolbarItem>
+															<toolbarSeparator/>
 															<toolbarItem>
 																<field name="actionID">
 																	<String>ANT_overlap_move_splitter_xsl</String>
 																</field>
 															</toolbarItem>
+															<toolbarSeparator/>
 														</toolbarEntry-array>
 													</field>
 												</toolbar>
 												<toolbar>
 													<field name="id">
-														<String>Segment teilen</String>
+														<String>Segmente (Überlappungen)</String>
 													</field>
 													<field name="type">
 														<Integer>3</Integer>
@@ -33275,6 +33399,7 @@ ANT_writingSession[@n]</String>
 																	<String>ANT_overlap_set_ref_seg</String>
 																</field>
 															</toolbarItem>
+															<toolbarSeparator/>
 															<toolbarItem>
 																<field name="actionID">
 																	<String>ANT_overlap_mark_text_for_splitting</String>
@@ -33285,6 +33410,7 @@ ANT_writingSession[@n]</String>
 																	<String>ANT_overlap_split_seg_with_text</String>
 																</field>
 															</toolbarItem>
+															<toolbarSeparator/>
 														</toolbarEntry-array>
 													</field>
 												</toolbar>
@@ -33323,124 +33449,16 @@ ANT_writingSession[@n]</String>
 																	<String>ANT_lacunaEnd</String>
 																</field>
 															</toolbarItem>
+															<toolbarSeparator/>
 															<toolbarItem>
 																<field name="actionID">
 																	<String>ANT_rdg[wit]</String>
 																</field>
 															</toolbarItem>
+															<toolbarSeparator/>
 														</toolbarEntry-array>
 													</field>
 												</toolbar>
-												<toolbar>
-													<field name="id">
-														<String>Varianten kommentieren</String>
-													</field>
-													<field name="type">
-														<Integer>3</Integer>
-													</field>
-													<field name="largeIconPath">
-														<String></String>
-													</field>
-													<field name="smallIconPath">
-														<String></String>
-													</field>
-													<field name="toolbarEntriesDescriptorList">
-														<toolbarEntry-array>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_app_note_after_var_all</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_app_note</String>
-																</field>
-															</toolbarItem>
-														</toolbarEntry-array>
-													</field>
-												</toolbar>
-												<toolbar>
-													<field name="id">
-														<String>Zitate</String>
-													</field>
-													<field name="type">
-														<Integer>3</Integer>
-													</field>
-													<field name="largeIconPath">
-														<String>${framework}/icons/quote_24.png</String>
-													</field>
-													<field name="smallIconPath">
-														<String>${framework}/icons/quote_16.png</String>
-													</field>
-													<field name="toolbarEntriesDescriptorList">
-														<toolbarEntry-array>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_quote_all</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_quote_add_ref - Kopie</String>
-																</field>
-															</toolbarItem>
-															<toolbarSeparator/>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_cit</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_cit_ref_all</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_cit_quote</String>
-																</field>
-															</toolbarItem>
-															<toolbarSeparator/>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_seg[@type=allusion]</String>
-																</field>
-															</toolbarItem>
-															<toolbarSeparator/>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_seg[@type=psq]</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_seg[@type=insertion]</String>
-																</field>
-															</toolbarItem>
-															<toolbarSeparator/>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_seg[@type=similar]</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_seg[@type=source]</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_said</String>
-																</field>
-															</toolbarItem>
-														</toolbarEntry-array>
-													</field>
-												</toolbar>
-												<toolbarItem>
-													<field name="actionID">
-														<String>ANT_sp_all</String>
-													</field>
-												</toolbarItem>
 											</toolbarEntry-array>
 										</field>
 									</toolbar>
