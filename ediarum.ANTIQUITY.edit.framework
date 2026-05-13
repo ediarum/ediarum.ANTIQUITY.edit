@@ -599,6 +599,10 @@ or ancestor-or-self::p[parent::physDesc]</String>
 																<String>${ediarum_project_domain}${ediarum_projects_directory}${ediarum_project_name}${ediarum_index_person}</String>
 															</entry>
 															<entry>
+																<String>dialog title</String>
+																<String>Person auswählen</String>
+															</entry>
+															<entry>
 																<String>element</String>
 																<String>&lt;persName xmlns='http://www.tei-c.org/ns/1.0'  key='$ITEMS'>&lt;/persName></String>
 															</entry>
@@ -674,6 +678,10 @@ or ancestor-or-self::note[parent::notesStmt]</String>
 															<entry>
 																<String>URL</String>
 																<String>${ediarum_project_domain}${ediarum_projects_directory}${ediarum_project_name}${ediarum_index_place}</String>
+															</entry>
+															<entry>
+																<String>dialog title</String>
+																<String>Ort auswählen</String>
 															</entry>
 															<entry>
 																<String>element</String>
@@ -4571,6 +4579,10 @@ or ancestor-or-self::p[parent::physDesc]</String>
 															<entry>
 																<String>URL</String>
 																<String>${ediarum_project_domain}${ediarum_projects_directory}${ediarum_project_name}${ediarum_index_org}</String>
+															</entry>
+															<entry>
+																<String>dialog title</String>
+																<String>Organisation auswählen</String>
 															</entry>
 															<entry>
 																<String>element</String>
@@ -12030,7 +12042,7 @@ ANT_writingSession[@n]</String>
 											<String>Handschrift hinzufügen</String>
 										</field>
 										<field name="description">
-											<String>Fügt in einer Variante eine Handschrift hinzu</String>
+											<String>Fügt in einer Variante eine Handschrift hinzu | @wit</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -12063,6 +12075,10 @@ ANT_writingSession[@n]</String>
 															<entry>
 																<String>attribute value</String>
 																<String>${xpath_eval(@wit)} $ITEMS</String>
+															</entry>
+															<entry>
+																<String>dialog title</String>
+																<String>Textzeuge Variante auswählen (Handschrift)</String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
@@ -12115,6 +12131,10 @@ ANT_writingSession[@n]</String>
 															<entry>
 																<String>attribute value</String>
 																<String>${xpath_eval(@wit)} $ITEMS</String>
+															</entry>
+															<entry>
+																<String>dialog title</String>
+																<String>Textzeuge Lemma auswählen (Handschrift)</String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
@@ -13983,7 +14003,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>dialog title</String>
-																<String></String>
+																<String>Textzeuge Variante auswählen (Konjektor:in)</String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
@@ -14040,7 +14060,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>dialog title</String>
-																<String></String>
+																<String>Textzeuge Variante auswählen (Konjektor:in)</String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
@@ -14097,7 +14117,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>dialog title</String>
-																<String></String>
+																<String>Textzeuge Variante auswählen (Edition)</String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
@@ -14153,7 +14173,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>dialog title</String>
-																<String></String>
+																<String>Textzeuge Variante auswählen (Edition)</String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
@@ -14209,7 +14229,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>dialog title</String>
-																<String></String>
+																<String>Textzeuge Variante auswählen (Handschrift)</String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
@@ -14265,7 +14285,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>dialog title</String>
-																<String></String>
+																<String>Textzeuge Variante auswählen (Handschrift)</String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
@@ -14800,7 +14820,7 @@ ANT_addition_2</String>
 											<String>Edition hinzufügen</String>
 										</field>
 										<field name="description">
-											<String>Fügt in einer Variante eine ältere Edition hinzu</String>
+											<String>Fügt in einer Variante eine ältere Edition hinzu | @source</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -14835,6 +14855,10 @@ ANT_addition_2</String>
 																<String>${xpath_eval(@source)} $ITEMS </String>
 															</entry>
 															<entry>
+																<String>dialog title</String>
+																<String>Textzeuge Variante auswählen (Edition)</String>
+															</entry>
+															<entry>
 																<String>item rendering</String>
 																<String>$XPATH{/abbr}</String>
 															</entry>
@@ -14856,7 +14880,7 @@ ANT_addition_2</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:bibl</String>
+																<String>//tei:listBibl/*[self::tei:bibl or self::tei:biblStruct]</String>
 															</entry>
 															<entry>
 																<String>xpath to element of the attribute</String>
@@ -14887,6 +14911,10 @@ ANT_addition_2</String>
 																<String> ${xpath_eval(@source)} $ITEMS</String>
 															</entry>
 															<entry>
+																<String>dialog title</String>
+																<String>Textzeuge Lemma auswählen (Edition)</String>
+															</entry>
+															<entry>
 																<String>item rendering</String>
 																<String>$XPATH{/abbr}</String>
 															</entry>
@@ -14908,7 +14936,7 @@ ANT_addition_2</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:bibl</String>
+																<String>//tei:listBibl/*[self::tei:bibl or self::tei:biblStruct]</String>
 															</entry>
 															<entry>
 																<String>xpath to element of the attribute</String>
@@ -14934,7 +14962,7 @@ ANT_addition_2</String>
 											<String>Konjektor:in hinzufügen</String>
 										</field>
 										<field name="description">
-											<String>Fügt in einer Variante eine Konjektor:in bzw. einen Konjektor hinzu</String>
+											<String>Fügt in einer Variante eine Konjektor:in bzw. einen Konjektor hinzu | @resp</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -14969,6 +14997,10 @@ ANT_addition_2</String>
 																<String>${xpath_eval(@resp)} $ITEMS</String>
 															</entry>
 															<entry>
+																<String>dialog title</String>
+																<String>Textzeuge Variante auswählen (Konjektor:in)</String>
+															</entry>
+															<entry>
 																<String>item rendering</String>
 																<String>$XPATH{/abbr}</String>
 															</entry>
@@ -14990,7 +15022,8 @@ ANT_addition_2</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:person</String>
+																<String>//*[self::tei:persName[parent::tei:editor[parent::tei:titleStmt]]
+  or self::tei:person[parent::tei:listPerson]]</String>
 															</entry>
 															<entry>
 																<String>xpath to element of the attribute</String>
@@ -15021,6 +15054,10 @@ ANT_addition_2</String>
 																<String>${xpath_eval(@resp)} $ITEMS</String>
 															</entry>
 															<entry>
+																<String>dialog title</String>
+																<String>Textzeuge Lemma auswählen (Handschrift)</String>
+															</entry>
+															<entry>
 																<String>item rendering</String>
 																<String>$XPATH{/abbr}</String>
 															</entry>
@@ -15042,7 +15079,8 @@ ANT_addition_2</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:person</String>
+																<String>//*[self::tei:persName[parent::tei:editor[parent::tei:titleStmt]]
+  or self::tei:person[parent::tei:listPerson]]</String>
 															</entry>
 															<entry>
 																<String>xpath to element of the attribute</String>
@@ -21382,6 +21420,10 @@ ANT_[who]</String>
 																<String>${xpath_eval(ancestor-or-self::ref/@cRef)}:$ITEMS</String>
 															</entry>
 															<entry>
+																<String>dialog title</String>
+																<String></String>
+															</entry>
+															<entry>
 																<String>item rendering</String>
 																<String>$XPATH{//label}</String>
 															</entry>
@@ -21430,6 +21472,10 @@ ANT_[who]</String>
 																<String>${xpath_eval(ancestor-or-self::ref/@cRef)}:$ITEMS</String>
 															</entry>
 															<entry>
+																<String>dialog title</String>
+																<String></String>
+															</entry>
+															<entry>
 																<String>item rendering</String>
 																<String>$XPATH{//label}</String>
 															</entry>
@@ -21476,6 +21522,10 @@ ANT_[who]</String>
 															<entry>
 																<String>attribute value</String>
 																<String>${xpath_eval(ancestor-or-self::ref/@cRef)}:$ITEMS</String>
+															</entry>
+															<entry>
+																<String>dialog title</String>
+																<String></String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
@@ -23016,11 +23066,10 @@ ANT_@[remove]</String>
 											<String>ANT_rdg[@hand]</String>
 										</field>
 										<field name="name">
-											<String>Urheber der Variante zuweisen</String>
+											<String>Urheber der Variante zuweisen (Korrektur)</String>
 										</field>
 										<field name="description">
-											<String>Fügt bei einer Korrektur in der Handschrift im Varianteneintrag den Urheber der
-    Variante hinzu</String>
+											<String>Fügt bei einer Korrektur in der Handschrift im Varianteneintrag den Urheber der Variante hinzu | @hand="m1 | m2 | ... | unknown"</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -23844,11 +23893,10 @@ ANT_@[remove]</String>
 											<String>ANT_rdg[@varSeq]_new</String>
 										</field>
 										<field name="name">
-											<String>Reihenfolge einer Variante festlegen</String>
+											<String>Reihenfolge einer Variante festlegen (Korrektur)</String>
 										</field>
 										<field name="description">
-											<String>Fügt bei einer Korrektur in der Handschrift im Varianteneintrag die Position in der
-    Reihenfolge der Korrektur ein</String>
+											<String>Fügt bei einer Korrektur in der Handschrift im Varianteneintrag die Position in der Reihenfolge der Korrektur ein | @varSeq="1 | 2 | ..."</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -25332,7 +25380,7 @@ ANT_@[remove]</String>
 															</entry>
 															<entry>
 																<String>dialog title</String>
-																<String></String>
+																<String>Textzeuge Lemma auswählen (Konjektor:in)</String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
@@ -25389,7 +25437,7 @@ ANT_@[remove]</String>
 															</entry>
 															<entry>
 																<String>dialog title</String>
-																<String></String>
+																<String>Textzeuge Lemma auswählen (Edition)</String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
@@ -25445,7 +25493,7 @@ ANT_@[remove]</String>
 															</entry>
 															<entry>
 																<String>dialog title</String>
-																<String></String>
+																<String>Textzeuge Lemma auswählen (Handschrift)</String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
@@ -32132,9 +32180,15 @@ ANT_writingSession[@n]</String>
 									</field>
 									<field name="menuEntriesDescriptorList">
 										<menuEntry-array>
+											<menuItem>
+												<field name="actionID">
+													<String>paragraph</String>
+												</field>
+											</menuItem>
+											<menuSeparator/>
 											<menu>
 												<field name="label">
-													<String>Metadaten</String>
+													<String>Verweise</String>
 												</field>
 												<field name="accessKey">
 													<String></String>
@@ -32151,27 +32205,16 @@ ANT_writingSession[@n]</String>
 														</menuItem>
 														<menuItem>
 															<field name="actionID">
+																<String>ANT_bibl/@facs</String>
+															</field>
+														</menuItem>
+														<menuSeparator/>
+														<menuItem>
+															<field name="actionID">
 																<String>ANT_author</String>
 															</field>
 														</menuItem>
-													</menuEntry-array>
-												</field>
-												<field name="context">
-													<null/>
-												</field>
-											</menu>
-											<menu>
-												<field name="label">
-													<String>Variantenapparat (Metadaten)</String>
-												</field>
-												<field name="accessKey">
-													<String></String>
-												</field>
-												<field name="iconPath">
-													<String></String>
-												</field>
-												<field name="menuEntriesDescriptorList">
-													<menuEntry-array>
+														<menuSeparator/>
 														<menuItem>
 															<field name="actionID">
 																<String>ANT_var_get_witness/@source_Konjektor:in</String>
@@ -32187,19 +32230,46 @@ ANT_writingSession[@n]</String>
 																<String>ANT_witness[@corresp]</String>
 															</field>
 														</menuItem>
+														<menuSeparator/>
+														<menuItem>
+															<field name="actionID">
+																<String>ANT_add_del[hand] -</String>
+															</field>
+														</menuItem>
+														<menuItem>
+															<field name="actionID">
+																<String>ANT_subst[hand]</String>
+															</field>
+														</menuItem>
+														<menuSeparator/>
 														<menuItem>
 															<field name="actionID">
 																<String>ANT_note_konjektor_in</String>
 															</field>
 														</menuItem>
+														<menuSeparator/>
+													</menuEntry-array>
+												</field>
+												<field name="context">
+													<null/>
+												</field>
+											</menu>
+											<menuSeparator/>
+											<menu>
+												<field name="label">
+													<String>Foliierung &amp; Datierung</String>
+												</field>
+												<field name="accessKey">
+													<String></String>
+												</field>
+												<field name="iconPath">
+													<String></String>
+												</field>
+												<field name="menuEntriesDescriptorList">
+													<menuEntry-array>
 														<menuItem>
 															<field name="actionID">
 																<String>ANT_witness_locus</String>
-															</field>
-														</menuItem>
-														<menuItem>
-															<field name="actionID">
-																<String>ANT_bibl/@facs</String>
 															</field>
 														</menuItem>
 														<menuItem>
@@ -32213,6 +32283,7 @@ ANT_writingSession[@n]</String>
 													<null/>
 												</field>
 											</menu>
+											<menuSeparator/>
 											<menu>
 												<field name="label">
 													<String>Variantenapparat</String>
@@ -32225,107 +32296,91 @@ ANT_writingSession[@n]</String>
 												</field>
 												<field name="menuEntriesDescriptorList">
 													<menuEntry-array>
-														<menuItem>
-															<field name="actionID">
-																<String>ANT_rdg[wit]</String>
+														<menu>
+															<field name="label">
+																<String>Textzeugen</String>
 															</field>
-														</menuItem>
-														<menuItem>
-															<field name="actionID">
-																<String>ANT_rdg[source]</String>
+															<field name="accessKey">
+																<String></String>
 															</field>
-														</menuItem>
-														<menuItem>
-															<field name="actionID">
-																<String>ANT_rdg[resp]</String>
+															<field name="iconPath">
+																<String></String>
 															</field>
-														</menuItem>
-														<menuItem>
-															<field name="actionID">
-																<String>ANT_add_del[hand] -</String>
+															<field name="menuEntriesDescriptorList">
+																<menuEntry-array>
+																	<menuItem>
+																		<field name="actionID">
+																			<String>ANT_rdg[wit]</String>
+																		</field>
+																	</menuItem>
+																	<menuItem>
+																		<field name="actionID">
+																			<String>ANT_rdg[source]</String>
+																		</field>
+																	</menuItem>
+																	<menuItem>
+																		<field name="actionID">
+																			<String>ANT_rdg[resp]</String>
+																		</field>
+																	</menuItem>
+																</menuEntry-array>
 															</field>
-														</menuItem>
-														<menuItem>
-															<field name="actionID">
-																<String>ANT_subst[hand]</String>
+															<field name="context">
+																<null/>
 															</field>
-														</menuItem>
-													</menuEntry-array>
-												</field>
-												<field name="context">
-													<null/>
-												</field>
-											</menu>
-											<menu>
-												<field name="label">
-													<String>größere Korrektur durch Schreiber</String>
-												</field>
-												<field name="accessKey">
-													<String></String>
-												</field>
-												<field name="iconPath">
-													<String></String>
-												</field>
-												<field name="menuEntriesDescriptorList">
-													<menuEntry-array>
-														<menuItem>
-															<field name="actionID">
-																<String>ANT_rdg[@hand]</String>
+														</menu>
+														<menuSeparator/>
+														<menu>
+															<field name="label">
+																<String>Überlappungen</String>
 															</field>
-														</menuItem>
-														<menuItem>
-															<field name="actionID">
-																<String>ANT_rdg[@varSeq]_new</String>
+															<field name="accessKey">
+																<String></String>
 															</field>
-														</menuItem>
-													</menuEntry-array>
-												</field>
-												<field name="context">
-													<null/>
-												</field>
-											</menu>
-											<menu>
-												<field name="label">
-													<String>Überlappungen</String>
-												</field>
-												<field name="accessKey">
-													<String></String>
-												</field>
-												<field name="iconPath">
-													<String></String>
-												</field>
-												<field name="menuEntriesDescriptorList">
-													<menuEntry-array>
-														<menuItem>
-															<field name="actionID">
-																<String>ANT_surround_app_with_app</String>
+															<field name="iconPath">
+																<String></String>
 															</field>
-														</menuItem>
-														<menuItem>
-															<field name="actionID">
-																<String>ANT_overlap_mark_text_for_splitting</String>
+															<field name="menuEntriesDescriptorList">
+																<menuEntry-array>
+																	<menuItem>
+																		<field name="actionID">
+																			<String>ANT_surround_app_with_app</String>
+																		</field>
+																	</menuItem>
+																	<menuSeparator/>
+																	<menuItem>
+																		<field name="actionID">
+																			<String>ANT_overlap_mark_text_for_splitting</String>
+																		</field>
+																	</menuItem>
+																	<menuItem>
+																		<field name="actionID">
+																			<String>ANT_overlap_split_app_with_text</String>
+																		</field>
+																	</menuItem>
+																	<menuSeparator/>
+																	<menuItem>
+																		<field name="actionID">
+																			<String>ANT_overlap_choose_previous_app</String>
+																		</field>
+																	</menuItem>
+																	<menuItem>
+																		<field name="actionID">
+																			<String>ANT_overlap_set_ref_app</String>
+																		</field>
+																	</menuItem>
+																	<menuItem>
+																		<field name="actionID">
+																			<String>ANT_overlap_add_app_selection</String>
+																		</field>
+																	</menuItem>
+																</menuEntry-array>
 															</field>
-														</menuItem>
-														<menuItem>
-															<field name="actionID">
-																<String>ANT_overlap_split_app_with_text</String>
+															<field name="context">
+																<null/>
 															</field>
-														</menuItem>
-														<menuItem>
-															<field name="actionID">
-																<String>ANT_overlap_choose_previous_app</String>
-															</field>
-														</menuItem>
-														<menuItem>
-															<field name="actionID">
-																<String>ANT_overlap_set_ref_app</String>
-															</field>
-														</menuItem>
-														<menuItem>
-															<field name="actionID">
-																<String>ANT_overlap_add_app_selection</String>
-															</field>
-														</menuItem>
+														</menu>
+														<menuSeparator/>
 													</menuEntry-array>
 												</field>
 												<field name="context">
@@ -32333,6 +32388,25 @@ ANT_writingSession[@n]</String>
 												</field>
 											</menu>
 											<menuSeparator/>
+											<menu>
+												<field name="label">
+													<String>Zitate &amp; Segmente</String>
+												</field>
+												<field name="accessKey">
+													<String></String>
+												</field>
+												<field name="iconPath">
+													<String></String>
+												</field>
+												<field name="menuEntriesDescriptorList">
+													<menuEntry-array>
+														<menuSeparator/>
+													</menuEntry-array>
+												</field>
+												<field name="context">
+													<null/>
+												</field>
+											</menu>
 											<menuItem>
 												<field name="actionID">
 													<String>@cert[low]</String>
@@ -32341,12 +32415,6 @@ ANT_writingSession[@n]</String>
 											<menuItem>
 												<field name="actionID">
 													<String>@cert[remove]</String>
-												</field>
-											</menuItem>
-											<menuSeparator/>
-											<menuItem>
-												<field name="actionID">
-													<String>paragraph</String>
 												</field>
 											</menuItem>
 											<menuSeparator/>
@@ -33322,6 +33390,17 @@ ANT_writingSession[@n]</String>
 															<toolbarSeparator/>
 															<toolbarItem>
 																<field name="actionID">
+																	<String>ANT_rdg[@hand]</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_rdg[@varSeq]_new</String>
+																</field>
+															</toolbarItem>
+															<toolbarSeparator/>
+															<toolbarItem>
+																<field name="actionID">
 																	<String>ANT_rdg[source]</String>
 																</field>
 															</toolbarItem>
@@ -33454,24 +33533,6 @@ ANT_writingSession[@n]</String>
 																	<String>ANT_overlap_split_quote_with_text</String>
 																</field>
 															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_overlap_add_quote_at_cursor</String>
-																</field>
-															</toolbarItem>
-															<toolbarSeparator/>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_overlap_add_next_to_quote</String>
-																</field>
-															</toolbarItem>
-															<toolbarSeparator/>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_overlap_move_splitter_xsl</String>
-																</field>
-															</toolbarItem>
-															<toolbarSeparator/>
 														</toolbarEntry-array>
 													</field>
 												</toolbar>
@@ -33550,13 +33611,6 @@ ANT_writingSession[@n]</String>
 																	<String>ANT_lacunaEnd</String>
 																</field>
 															</toolbarItem>
-															<toolbarSeparator/>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_rdg[wit]</String>
-																</field>
-															</toolbarItem>
-															<toolbarSeparator/>
 														</toolbarEntry-array>
 													</field>
 												</toolbar>
