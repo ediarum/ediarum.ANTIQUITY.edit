@@ -1452,6 +1452,8 @@ g{
     background-color:lightblue;
 }
 
+/* Sonderzeichen */
+
 g[type='diple']{
     /*content:"›";*/
     content:"\203a";
@@ -1463,9 +1465,56 @@ g[type='doubled_diple']{
 }
 
 g[type='paragraphos']{
-    /*content:"—"; = 2014 = Geviertstrich, Gedankenstrich = 2013*/
-    content:"\2014";
+    /*content:"⸏"; = 2014 = Geviertstrich, Gedankenstrich = 2013*/
+    content:"\2E0F";
 }
+
+g[type='asteriskos']{
+    content:"\002A";
+}
+
+g[type='forked_paragraphos']{
+    content:"\2E10";
+}
+
+g[type='reversed_forked_paragraphos']{
+    content:"\2E11";
+}
+
+g[type='reference_mark']{
+    content:"\203B";
+}
+
+g[type='four_dot_mark']{
+    content:"\205B";
+}
+
+g[type='dotted_cross']{
+    content:"\205C";
+}
+
+g[type='editorial_coronis']{
+    content:"\2E0E";
+}
+
+g[type='dotted_obelos']{
+    content:"\2E13";
+}
+
+g[type='downwards_ancora']{
+    content:"\2E14";
+}
+
+g[type='upwards_ancora']{
+    content:"\2E15";
+}
+
+g[type='dotted_right_pointing_angle']{
+    content:"\2E16";
+}
+
+
+
 
 text hi[rend='initial']{
     -oxy-display-tags: none;

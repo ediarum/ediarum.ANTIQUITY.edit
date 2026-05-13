@@ -32720,7 +32720,7 @@ ANT_writingSession[@n]</String>
 											<toolbarEntry-array>
 												<toolbar>
 													<field name="id">
-														<String>Symbole</String>
+														<String>Symbole (Unicode)</String>
 													</field>
 													<field name="type">
 														<Integer>3</Integer>
