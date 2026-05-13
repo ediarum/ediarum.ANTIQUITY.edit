@@ -1425,10 +1425,16 @@ div[type='textpart'][subtype='commented']:before{
     content: "Kommentar " attr(n);
 }
 
-TEI[telota|doctype='edition'] div[type='praefatio'] div[type='section'] p:after{
-    content: oxy_editor(type, button, actionID, ANT_writingSession_edition_praefatio_all, transparent, true, color, black, text-align, right)" ";
+TEI[telota|doctype='edition'] div[type='praefatio'] div[type='section']:after{
+    content: oxy_editor(type, button, actionID, ANT_writingSession_edition_praefatio_subsection, transparent, true, color, black, text-align, right)" ";
     display:block;
 }
+
+TEI[telota|doctype='edition'] div[type='praefatio']:after{
+    content: oxy_editor(type, button, actionID, ANT_writingSession_edition_praefatio_section, transparent, true, color, black, text-align, right)" ";
+    display:block;
+}
+
 
 TEI[telota|doctype='transcription'] div[type='textpart']:after{
     content: oxy_editor(type, button, actionID, ANT_writingSession_transcription_all, transparent, true, color, black, text-align, right)" ";

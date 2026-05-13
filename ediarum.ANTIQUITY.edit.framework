@@ -19740,7 +19740,7 @@ ANT_moveCaret</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;gap xmlns="http://www.tei-c.org/ns/1.0" reason="${ask('Grund der Unleserlichkeit', combobox, ('illegible':'nicht lesbar';' damage':'Verlust durch Schaden';), 'illegible')}"  unit="${ask('Einheit', combobox, ('character':'Zeichen';'word':'Wörter';'line':'Zeilen';'page':'Seiten';), '')}" quantity="${ask('Anzahl der nicht lesbaren Einheiten', generic, '1')}">${caret}&lt;/gap></String>
+																<String>&lt;gap xmlns="http://www.tei-c.org/ns/1.0" reason="${ask('Grund der Unleserlichkeit', combobox, ('illegible':'nicht lesbar';'damage':'Verlust durch Schaden';), 'illegible')}"  unit="${ask('Einheit', combobox, ('character':'Zeichen';'word':'Wörter';'line':'Zeilen';'page':'Seiten';), '')}" quantity="${ask('Anzahl der nicht lesbaren Einheiten', generic, '1')}">${caret}&lt;/gap></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -31581,10 +31581,10 @@ ANT_gap_@extent</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>ANT_writingSession_edition_praefatio</String>
+											<String>ANT_writingSession_edition_praefatio_subsection1</String>
 										</field>
 										<field name="name">
-											<String>ANT_writingSession_edition_praefatio</String>
+											<String>ANT_writingSession_edition_praefatio_subsection1</String>
 										</field>
 										<field name="description">
 											<String>Teil einer Multiple Action</String>
@@ -31615,7 +31615,7 @@ ANT_gap_@extent</String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
-																<String>//div[@type="praefatio"]/div[@type="section"]</String>
+																<String>.</String>
 															</entry>
 															<entry>
 																<String>insertPosition</String>
@@ -31635,10 +31635,10 @@ ANT_gap_@extent</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>ANT_writingSession_edition_praefatio_all</String>
+											<String>ANT_writingSession_edition_praefatio_subsection</String>
 										</field>
 										<field name="name">
-											<String>ANT_writingSession_edition_praefatio_all</String>
+											<String>ANT_writingSession_edition_praefatio_subsection</String>
 										</field>
 										<field name="description">
 											<String>Neuen Unterabschnitt in der Praefatio beginnen</String>
@@ -31665,7 +31665,108 @@ ANT_gap_@extent</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>actionIDs</String>
-																<String>ANT_writingSession_edition_praefatio
+																<String>ANT_writingSession_edition_praefatio_subsection1
+ANT_writingSession[@n]</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_writingSession_edition_praefatio_section1</String>
+										</field>
+										<field name="name">
+											<String>ANT_writingSession_edition_praefatio_section1</String>
+										</field>
+										<field name="description">
+											<String>Teil einer Multiple Action</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String></String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;div  xmlns="http://www.tei-c.org/ns/1.0"  type="section" n="section">&lt;head>&lt;title>&lt;/title>&lt;/head>&lt;p>${caret}&lt;/p>&lt;/div></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>//div[@type="praefatio"]</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as last child</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.InsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_writingSession_edition_praefatio_section</String>
+										</field>
+										<field name="name">
+											<String>ANT_writingSession_edition_praefatio_section</String>
+										</field>
+										<field name="description">
+											<String>Neuen Abschnitt in der Praefatio beginnen</String>
+										</field>
+										<field name="largeIconPath">
+											<String>${framework}/icons/new_section_24.png</String>
+										</field>
+										<field name="smallIconPath">
+											<String>${framework}/icons/new_section_16.png</String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String></String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>actionIDs</String>
+																<String>ANT_writingSession_edition_praefatio_section1
 ANT_writingSession[@n]</String>
 															</entry>
 														</serializableOrderedMap>
@@ -31766,7 +31867,7 @@ ANT_writingSession[@n]</String>
 														<menuSeparator/>
 														<menuItem>
 															<field name="actionID">
-																<String>ANT_writingSession_edition_praefatio_all</String>
+																<String>ANT_writingSession_edition_praefatio_subsection</String>
 															</field>
 														</menuItem>
 														<menuItem>
