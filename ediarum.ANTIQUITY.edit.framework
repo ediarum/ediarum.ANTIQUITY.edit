@@ -157,7 +157,7 @@
 											<String>Neuer Absatz</String>
 										</field>
 										<field name="description">
-											<String>Neuer Absatz</String>
+											<String>Neuer Absatz | &lt;p></String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/paragraph20.png</String>
@@ -315,7 +315,7 @@
 											<String>Listenpunkt einfügen</String>
 										</field>
 										<field name="description">
-											<String>Listenpunkt einfügen</String>
+											<String>Listenpunkt einfügen | setzt ein &lt;item> in einem bestehenden &lt;list></String>
 										</field>
 										<field name="largeIconPath">
 											<String>/images/ListItem20.gif</String>
@@ -409,7 +409,7 @@
 											<String>Liste einfügen</String>
 										</field>
 										<field name="description">
-											<String>Liste einfügen</String>
+											<String>Liste einfügen | setzt ein &lt;list> mit &lt;item></String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/unorderedList20.png</String>
@@ -2278,7 +2278,7 @@ self::*:table][1][self::*:row][namespace-uri()='http://www.tei-c.org/ns/1.0']</S
 											<String>Hochstellen</String>
 										</field>
 										<field name="description">
-											<String>Hochstellen</String>
+											<String>Hochstellen | &lt;hi rend="superscript"></String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/superscript20.png</String>
@@ -4424,7 +4424,7 @@ or ancestor-or-self::note[parent::notesStmt] </String>
 											<String>Beschreibung des Manuskripts</String>
 										</field>
 										<field name="description">
-											<String>Beschreibung der materiellen Eigenschaften der Handschrift</String>
+											<String>Beschreibung der materiellen Eigenschaften der Handschrift | setzt ein &amp;lt;physDesc&amp;gt; mit leerem &amp;lt;p&amp;gt;</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -6924,7 +6924,7 @@ or ancestor-or-self::list[@rendition='#et']</String>
 											<String>Link auf Digitalisat</String>
 										</field>
 										<field name="description">
-											<String></String>
+											<String>Verlinkung via URL des Digitalisats | setzt @facs mit URL in &lt;pb> oder &lt;cb></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -7002,7 +7002,7 @@ or ancestor-or-self::list[@rendition='#et']</String>
 											<String>Spaltenumbruch</String>
 										</field>
 										<field name="description">
-											<String>Markiert Beginn einer Spalte</String>
+											<String>Markiert Beginn einer Spalte | &lt;cb/></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -7052,7 +7052,7 @@ or ancestor-or-self::list[@rendition='#et']</String>
 											<String>Streichung</String>
 										</field>
 										<field name="description">
-											<String>Streichung durch den Schreiber</String>
+											<String>Streichung durch den Schreiber | setzt &lt;del rend="overwrite | strikethrough | erasure | expunction"> in Transkription; &lt;del hand="m1 | m2 | ..."> in Edition</String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/del.gif</String>
@@ -7344,7 +7344,7 @@ or ancestor-or-self::list[@rendition='#et']</String>
 											<String>Hand hinzufügen</String>
 										</field>
 										<field name="description">
-											<String>Fügt eine neue Hand hinzu.</String>
+											<String>Fügt eine neue Hand hinzu | setzt &lt;handDesc> mit &lt;handNote xml:id="generierte ID" hands="Anzahl Hände"> für Kurzbeschreibung des Schreibers</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -7391,7 +7391,7 @@ ANT_handNote_count</String>
 											<String>Verweis auf Hand</String>
 										</field>
 										<field name="description">
-											<String>Verweis auf eine Hand setzen</String>
+											<String>Verweis auf eine Hand setzen | setzt @hand in &lt;add>, &lt;del> und &lt;note> Elementen</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -7629,7 +7629,7 @@ ANT_handNote_count</String>
 											<String>Korrektur durch Schreiber</String>
 										</field>
 										<field name="description">
-											<String>Getilgtes Wort mit gleichzeitiger Korrektur durch den Schreiber im Manuskript</String>
+											<String>Getilgtes Wort mit gleichzeitiger Korrektur durch den Schreiber im Manuskript | setzt &lt;subst> mit &lt;del rend="overwrite | strikethrough | erasure | expunction | unmarked | marker"> und &lt;add place="above | inline | margin"> in Transkription; &lt;subst> mit &lt;del> und &lt;add place="above | inline | margin" hand="m1 | m2 | ..."> in Edition</String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/del_overwrite.gif</String>
@@ -7816,7 +7816,7 @@ ANT_remove_attributes</String>
 											<String>Unsichere Lesung</String>
 										</field>
 										<field name="description">
-											<String>Unsichere Lesung von Zeichen</String>
+											<String>Unsichere Lesung von Zeichen | setzt &lt;unclear reason="damage | illegible | retraced" cert="low | high"/></String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/unclear.gif</String>
@@ -7863,7 +7863,7 @@ or ancestor-or-self::quote and //TEI[@telota:doctype='transcription']</String>
 											<String>Zerstörung durch Schreiber</String>
 										</field>
 										<field name="description">
-											<String>Zerstörung von Text durch den Schreiber: setzt ein del mit @rend="erasure" und ein darin enthaltenes gap mit @reason="illegible", sowie @unit und @quantity (wenn Ausmaß bekannt), oder @extent="unknown" (falls unbekannt)</String>
+											<String>Zerstörung von Text durch den Schreiber | setzt &lt;del> mit @rend="erasure" und ein darin enthaltenes gap mit @reason="illegible", sowie @unit und @quantity (wenn Ausmaß bekannt), oder @extent="unknown" (falls unbekannt)</String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/del_gap.gif</String>
@@ -7957,7 +7957,7 @@ ANT_remove_attributes</String>
 											<String>Initiale/Ekthesis</String>
 										</field>
 										<field name="description">
-											<String>Initiale/Ekthesis</String>
+											<String>Initiale/Ekthesis | &lt;hi rend="initial | ekthesis"></String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/initiale_24.png</String>
@@ -8003,7 +8003,7 @@ ANT_remove_attributes</String>
 											<String>Rubrizierter Text</String>
 										</field>
 										<field name="description">
-											<String>Rubrizierter Text</String>
+											<String>Rubrizierter Text | &lt;hi rend="rubricated"></String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/rubricated_24.png</String>
@@ -8049,7 +8049,7 @@ ANT_remove_attributes</String>
 											<String>Unterstrichen</String>
 										</field>
 										<field name="description">
-											<String>Unterstrichene Textstelle</String>
+											<String>Unterstrichene Textstelle &lt;hi rend="underline"></String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/underlined20.png</String>
@@ -8095,7 +8095,7 @@ ANT_remove_attributes</String>
 											<String>Überstrichen</String>
 										</field>
 										<field name="description">
-											<String>Überstrichene Textstelle</String>
+											<String>Überstrichene Textstelle | &lt;hi rend="overline"></String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/overline_24.png</String>
@@ -8525,7 +8525,7 @@ ANT_remove_attributes</String>
 											<String>Foliowechsel/Seitenumbruch</String>
 										</field>
 										<field name="description">
-											<String>Foliowechsel/Seitenumbruch</String>
+											<String>Foliowechsel/Seitenumbruch | &lt;pb n="Folio-/Seitenanzahl"/></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -8572,7 +8572,7 @@ ANT_moveCaret</String>
 											<String>Foliowechsel mit Link</String>
 										</field>
 										<field name="description">
-											<String>Foliowechsel mit Link zum Digitalisat</String>
+											<String>Foliowechsel mit Link zum Digitalisat | &lt;pb n="Folio-/Seitenanzahl" facs="URL Faksimile"/></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -8619,7 +8619,7 @@ ANT_moveCaret</String>
 											<String>Marginalie</String>
 										</field>
 										<field name="description">
-											<String>Marginalie</String>
+											<String>Marginalie | setzt &lt;note place="top | top_inner | top_center | top_outer | bottom | bottom_inner | bottom_center | bottom_outer | margin_inner | margin_outer"></String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/margin_3_24.png</String>
@@ -8845,7 +8845,7 @@ ANT_moveCaret</String>
 											<String>Jüngere Hand hinzufügen</String>
 										</field>
 										<field name="description">
-											<String>Fügt eine jüngere Hand ein. Voraussetzung ist, dass bereits eine (ältere) Hand definiert wurde.</String>
+											<String>Fügt eine jüngere Hand ein. Voraussetzung ist, dass bereits eine (ältere) Hand definiert wurde. | setzt &lt;handNote xml:id="mr" hands="Anzahl Hände"> für jüngere Hand</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -9404,7 +9404,7 @@ ANT_moveCaret</String>
 											<String>Weiterer Nachweis</String>
 										</field>
 										<field name="description">
-											<String>Weiteren Nachweis, wie z.B. die Diktyon- oder eine Katalognummer, notieren</String>
+											<String>Weiteren Nachweis, wie z.B. die Diktyon- oder eine Katalognummer, notieren | setzt &lt;altIdentifier type="diktyon | ..."> mit &lt;idno> für Signatur</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -9880,7 +9880,7 @@ ANT_moveCaret</String>
 											<String>Beschreibung der Handschrift</String>
 										</field>
 										<field name="description">
-											<String>Beschreibung der materiellen Eigenschaften der Handschrift</String>
+											<String>Beschreibung der materiellen Eigenschaften der Handschrift | setzt ein &lt;physDesc> (falls nicht vorhanden) mit einem &lt;objectDesc> und &lt;layoutDesc> mit &lt;layout></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -10029,7 +10029,7 @@ ANT_moveCaret</String>
 											<String>Zeilenumbruch</String>
 										</field>
 										<field name="description">
-											<String>Zeilenumbruch einfügen</String>
+											<String>Zeilenumbruch einfügen | &lt;lb/></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -10079,7 +10079,7 @@ ANT_moveCaret</String>
 											<String>Zeilenumbruch im Wort</String>
 										</field>
 										<field name="description">
-											<String>Zeilenumbruch einfügen, der ein Wort trennt - allerdings ohne Trennzeichen</String>
+											<String>Zeilenumbruch einfügen, der ein Wort trennt - allerdings ohne Trennzeichen | &lt;lb break="no"/></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -10931,7 +10931,7 @@ ${ask('Endatum im Format JJJJ-MM-TT')}</String>
 											<String>Foliowechsel im Wort</String>
 										</field>
 										<field name="description">
-											<String>Seitenumbruch einfügen, der ein Wort trennt - allerdings ohne Trennzeichen</String>
+											<String>Seitenumbruch einfügen, der ein Wort trennt - allerdings ohne Trennzeichen | &lt;pb n="Folio-/Seitenanzahl" break="no"/></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -10981,7 +10981,7 @@ ${ask('Endatum im Format JJJJ-MM-TT')}</String>
 											<String>Spaltenumbruch im Wort</String>
 										</field>
 										<field name="description">
-											<String>Spaltenumbruch einfügen, der ein Wort trennt - allerdings ohne Trennzeichen</String>
+											<String>Spaltenumbruch einfügen, der ein Wort trennt - allerdings ohne Trennzeichen | &lt;cb break="no"/></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -15106,7 +15106,7 @@ ANT_addition_2</String>
 											<String>Korrektur durch Schreiber/Korrektor</String>
 										</field>
 										<field name="description">
-											<String>Fügt bei einer Korrektur in der Handschrift im Varianteneintrag die Position in der Reihenfolge der Korrektur, den Urheber der Korrektur und den Ort der Korrektur ein</String>
+											<String>Fügt bei einer Korrektur in der Handschrift im Varianteneintrag die Position in der Reihenfolge der Korrektur, den Urheber der Korrektur und den Ort der Korrektur ein | @varSeq="Position Korrektur" @hand="m1 | m2 | ..."</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -15177,7 +15177,7 @@ ${ask('Urheber der Variante/Korrektur',combobox,('m1':'Schreiber';'m2':'Korrekto
 											<String>Umstellung (groß, erstens: Auslassung)</String>
 										</field>
 										<field name="description">
-											<String>Erster Schritt: Fügt bei einer Umstellung in einer Handschrift dem Apparateintrag, an der Stelle, an der Text ausgelassen wurde, eine Identifizierung zu</String>
+											<String>Erster Schritt: Fügt bei einer Umstellung in einer Handschrift dem Apparateintrag, an der Stelle, an der Text ausgelassen wurde, eine Identifizierung zu | @xml:id="Apparat_ID" und @next="Apparat_ID"</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -15237,7 +15237,7 @@ ${id}</String>
 											<String>Umstellung (groß, zweitens: Hinzufügung)</String>
 										</field>
 										<field name="description">
-											<String>Zweiter Schritt: Fügt bei einer Umstellung in einer Handschrift dem Apparateintrag, an der Stelle, an der Text eingefügt wurde, eine Identifizierung zu</String>
+											<String>Zweiter Schritt: Fügt bei einer Umstellung in einer Handschrift dem Apparateintrag, an der Stelle, an der Text eingefügt wurde, eine Identifizierung zu | @xml:id="Apparat_ID"</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -15948,7 +15948,7 @@ ANT_@[remove]</String>
 											<String>Hinzufügung (in Handschrift)</String>
 										</field>
 										<field name="description">
-											<String>Fügt eine Hinzufügung in einer Handschrift als Variante in Apparateintrag ein.</String>
+											<String>Fügt eine Hinzufügung in einer Handschrift als Variante in Apparateintrag ein | @type="addition"</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -16000,7 +16000,7 @@ ANT_@[remove]</String>
 											<String>Auslassung (in Handschrift)</String>
 										</field>
 										<field name="description">
-											<String>Fügt eine Auslassung in einer Handschrift als Variante in Apparateintrag ein.</String>
+											<String>Fügt eine Auslassung in einer Handschrift als Variante in Apparateintrag ein | @type="omission"</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -16922,7 +16922,7 @@ ANT_@[remove]</String>
 											<String>Variantengruppe einfügen</String>
 										</field>
 										<field name="description">
-											<String>Fasst mehrere Varianten zu einer Variantengruppe zusammen.</String>
+											<String>Fasst mehrere Varianten zu einer Variantengruppe zusammen | &lt;rdgGrp></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -16968,7 +16968,7 @@ ANT_@[remove]</String>
 											<String>Handschriftlichen Zeugen hinzufügen</String>
 										</field>
 										<field name="description">
-											<String>fügt in den Metadaten einen handschriftlichen Zeugen hinzu</String>
+											<String>fügt in den Metadaten einen handschriftlichen Zeugen hinzu | setzt &lt;witness xml:id="Handschrift_ID"> mit &lt;name>, &lt;origDate> und &lt;locus></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -17901,7 +17901,7 @@ ${ask('Ungefährer Zeitraum: Enddatum im Format JJJJ-MM-TT')}</String>
 											<String>Zeugen frühere Editionen hinzufügen</String>
 										</field>
 										<field name="description">
-											<String>fügt in den Metadaten einen Zeugen einer frühere Editionen hinzu</String>
+											<String>fügt in den Metadaten einen Zeugen einer frühere Editionen hinzu | setzt &lt;bibl xml:id="Zeugen_ID"> mit &lt;abbr type="siglum">, &lt;editor>, &lt;title>, &lt;pubPlace>, &lt;publisher> und &lt;date when="Veröffentlichungsjahr"></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -18090,7 +18090,7 @@ ${ask('Ungefährer Zeitraum: Enddatum im Format JJJJ-MM-TT')}</String>
 											<String>Handschriftliche Zeugengruppe hinzufügen</String>
 										</field>
 										<field name="description">
-											<String>fügt in den Metadaten eine handschriftliche Zeugengruppe hinzu</String>
+											<String>fügt in den Metadaten eine handschriftliche Zeugengruppe hinzu | setzt &lt;listWit xml:id="Handschriftengruppe_ID"> mit &lt;head>, &lt;abbr type="siglum"> und &lt;witness> mit Kindelementen</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -18609,7 +18609,7 @@ ${ask('Ende: Folia bzw. Seiten der Handschrift')}</String>
 											<String>Konjektor:innen hinzufügen</String>
 										</field>
 										<field name="description">
-											<String>fügt in den Metadaten eine:n Konjektor:innen hinzu</String>
+											<String>fügt in den Metadaten eine:n Konjektor:innen hinzu | setzt &lt;listPerson> (falls nicht vorhanden), sowie &lt;person> mit &lt;abbr type="siglum">, &lt;forename> und &lt;surname></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -18765,7 +18765,7 @@ ${ask('Ende: Folia bzw. Seiten der Handschrift')}</String>
 											<String>Gruppe von Zeugen frühere Editionen hinzufügen</String>
 										</field>
 										<field name="description">
-											<String>fügt in den Metadaten eine Gruppe von Zeugen einer frühere Editionen hinzu</String>
+											<String>fügt in den Metadaten eine Gruppe von Zeugen einer frühere Editionen hinzu | setzt &lt;listBibl> mit &lt;head> und &lt;bibl> mit Kindelementen</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -18983,7 +18983,7 @@ ${ask('Urheber der Tilgung',combobox,('m1':'Schreiber';'m2':'Korrektor 1';'m3':'
 											<String>Verweis auf Hand (Ersetzung)</String>
 										</field>
 										<field name="description">
-											<String>Fügt in einer Ersetzung den Verweis auf die Hand hinzu</String>
+											<String>Fügt in einer Ersetzung den Verweis auf die Hand hinzu |  setzt @hand in &lt;add> oder &lt;del> in einem &lt;subst></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -19160,7 +19160,7 @@ ANT_@[remove]</String>
 											<String>Korrektur durch Hinzufügung von Diakritika</String>
 										</field>
 										<field name="description">
-											<String>Korrektur durch Hinzufügung von Diakritika</String>
+											<String>Korrektur durch Hinzufügung von Diakritika | setzt &lt;subst> mit &lt;del rend="repurposed"> und &lt;add place="inline"></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -19206,7 +19206,7 @@ ANT_@[remove]</String>
 											<String>Korrektur durch Überschreiben bzw. Nachzeichnen des ursprünglichen Textes</String>
 										</field>
 										<field name="description">
-											<String>Korrektur durch Überschreiben bzw. Nachzeichnen des ursprünglichen Textes</String>
+											<String>Korrektur durch Überschreiben bzw. Nachzeichnen des ursprünglichen Textes | &lt;retrace></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -19268,7 +19268,7 @@ ANT_@[remove]</String>
 											<String>Bogenanfang</String>
 										</field>
 										<field name="description">
-											<String>Bogenanfang</String>
+											<String>Bogenanfang | &lt;gb n="Nummerierung Bogenanfang"/></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -19315,7 +19315,7 @@ ANT_moveCaret</String>
 											<String>Bogenanfang im Wort</String>
 										</field>
 										<field name="description">
-											<String>Bogenanfang einfügen, der ein Wort trennt - allerdings ohne Trennzeichen</String>
+											<String>Bogenanfang einfügen, der ein Wort trennt - allerdings ohne Trennzeichen | &lt;gb n="Nummerierung Bogenanfang" break="no"/></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -19365,7 +19365,7 @@ ANT_moveCaret</String>
 											<String>Bogenanfang mit Link</String>
 										</field>
 										<field name="description">
-											<String>Bogenanfang mit Link zum Digitalisat</String>
+											<String>Bogenanfang mit Link zum Digitalisat | &lt;gb n="Nummerierung Bogenanfang" facs="URL Faksimile/></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -19516,7 +19516,7 @@ ANT_moveCaret</String>
 											<String>Überschrift ergänzen</String>
 										</field>
 										<field name="description">
-											<String>ergänzt eine Überschrift in einer Liste</String>
+											<String>ergänzt eine Überschrift in einer Liste | setzt &lt;head> mit Überschrift für bestehendes &lt;list></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -19570,7 +19570,7 @@ ANT_moveCaret</String>
 											<String>Zahl</String>
 										</field>
 										<field name="description">
-											<String>Zahlen, z. B. Abkürzungen, die Zahlen bezeichnen</String>
+											<String>Zahlen, z. B. Abkürzungen, die Zahlen bezeichnen | &lt;num></String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/zahl.png</String>
@@ -19616,7 +19616,7 @@ ANT_moveCaret</String>
 											<String>Fehlendes Wort</String>
 										</field>
 										<field name="description">
-											<String>Fehlendes Wort oder Satzzeichen, durch Herausgeber ergänzt</String>
+											<String>Fehlendes Wort oder Satzzeichen, durch Herausgeber ergänzt | &lt;supplied></String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/supplied.gif</String>
@@ -19800,7 +19800,7 @@ ANT_moveCaret</String>
 											<String>Abkürzung/Ligatur</String>
 										</field>
 										<field name="description">
-											<String>Abkürzungen/Ligaturen markieren</String>
+											<String>Abkürzungen/Ligaturen markieren | &lt;abbr type="suspension"></String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/abbr.gif</String>
@@ -19846,7 +19846,7 @@ ANT_moveCaret</String>
 											<String>Majuskeln</String>
 										</field>
 										<field name="description">
-											<String>Durch Verwendung von Großbuchstaben hervorgehobener Text (z.B. Lemmata in Kommentaren)</String>
+											<String>Durch Verwendung von Großbuchstaben hervorgehobener Text (z.B. Lemmata in Kommentaren) | &lt;hi rend="majuscle"></String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/majuskel_24.png</String>
@@ -20683,7 +20683,7 @@ ANT_delete_helperStructure_script</String>
 											<String>Variante kommentieren</String>
 										</field>
 										<field name="description">
-											<String>Eine einzelne Variante kommentieren</String>
+											<String>Eine einzelne Variante kommentieren | &lt;note corresp="Textzeuge"></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -20751,7 +20751,7 @@ ANT_[who]</String>
 											<String>Variantenapparat kommentieren</String>
 										</field>
 										<field name="description">
-											<String>Einen Kommentar zu einem Variantenapparat verfassen</String>
+											<String>Einen Kommentar zu einem Variantenapparat verfassen | &lt;note resp="Personen_ID"></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -20776,6 +20776,10 @@ ANT_[who]</String>
 															<entry>
 																<String>URL</String>
 																<String>${currentFileURL}</String>
+															</entry>
+															<entry>
+																<String>dialogTitle</String>
+																<String>Verantworliche Person für Kommentar auswählen</String>
 															</entry>
 															<entry>
 																<String>element</String>
@@ -20857,7 +20861,7 @@ ANT_[who]</String>
 											<String>Foliowechsel</String>
 										</field>
 										<field name="description">
-											<String>Foliowechsel</String>
+											<String>Foliowechsel | &lt;pb n="Folio-/Seitenanzahl"/></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -20907,7 +20911,7 @@ ANT_[who]</String>
 											<String>Foliowechsel mit Link</String>
 										</field>
 										<field name="description">
-											<String>Foliowechsel mit Link zum Digitalisat</String>
+											<String>Foliowechsel mit Link zum Digitalisat | &lt;pb n="Folio-/Seitenanzahl" facs="URL Faksimile"/></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -22318,7 +22322,7 @@ ${xpath_eval(concat('#',./ancestor-or-self::body/descendant::app[@n="restructure
 											<String>Nomen Sacrum</String>
 										</field>
 										<field name="description">
-											<String></String>
+											<String>Nomen Sacrum markieren und auflösen | setzt &lt;choice> mit &lt;abbr type="nomSac"> und &lt;hi rend="overline">; sowie &lt;expan> mit Art der Auflösung</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -22842,6 +22846,10 @@ linkapp</String>
 															<entry>
 																<String>URL</String>
 																<String>${framework(ediarum.ANTIQUITY.edit)}/resources/nominaSacra.xml</String>
+															</entry>
+															<entry>
+																<String>dialogTitle</String>
+																<String>Auflösung Nomen Sacrum auswählen</String>
 															</entry>
 															<entry>
 																<String>element</String>
@@ -25707,7 +25715,7 @@ ANT_@[remove]</String>
 											<String>orthographische Variante</String>
 										</field>
 										<field name="description">
-											<String>Fügt orthographische Variante in Apparateintrag ein</String>
+											<String>Fügt orthographische Variante in Apparateintrag ein | @cause="orthographic"</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -25947,7 +25955,7 @@ ANT_@[remove]</String>
 											<String>Löschung (in Handschrift)</String>
 										</field>
 										<field name="description">
-											<String>Fügt eine Löschung in einer Handschrift als Variante in Apparateintrag ein</String>
+											<String>Fügt eine Löschung in einer Handschrift als Variante in Apparateintrag ein | @type="deletion"</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -26187,7 +26195,7 @@ ANT_@[remove]</String>
 											<String>Lücke (in Handschrift)</String>
 										</field>
 										<field name="description">
-											<String>Fügt Lücke (Beschädigung/freigelassen/Tilgung) als Variante in Apparateintrag ein</String>
+											<String>Fügt Lücke (Beschädigung/freigelassen/Tilgung) als Variante in Apparateintrag ein | @type="damage | fenestra | deletion"</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -26239,7 +26247,7 @@ ANT_@[remove]</String>
 											<String>Nicht lesbarer Text</String>
 										</field>
 										<field name="description">
-											<String>Fügt nicht lesbaren Text als Variante in Apparateintrag ein</String>
+											<String>Fügt nicht lesbaren Text als Variante in Apparateintrag ein | @type=""illegible"</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -26385,7 +26393,7 @@ ANT_@[remove]</String>
 											<String>Umstellung (klein)</String>
 										</field>
 										<field name="description">
-											<String>Fügt für eine kleine Umstellung eine Variante in Apparateintrag ein</String>
+											<String>Fügt für eine kleine Umstellung eine Variante in Apparateintrag ein | @type="transposition"</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -31433,7 +31441,7 @@ ${ask('Anzahl der nicht lesbaren Einheiten', generic, '1')}
 											<String>Nicht lesbarer Text</String>
 										</field>
 										<field name="description">
-											<String>Nicht lesbarer Text in Transkription: setzt ein gap mit @reason, sowie @unit und @quantity (wenn Ausmaß bekannt), oder @extent="unknown" (falls unbekannt)</String>
+											<String>Nicht lesbarer Text in Transkription | setzt &lt;gap> mit @reason, sowie @unit und @quantity (wenn Ausmaß bekannt), oder @extent="unknown" (falls unbekannt)</String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/gap.gif</String>
@@ -31588,7 +31596,7 @@ ANT_gap_@extent</String>
 											<String>Lücke im Text</String>
 										</field>
 										<field name="description">
-											<String>Lücke im Text durch physische Beschädigung oder vom Schreiber freigelassen: setzt ein gap mit @reason="missing",  sowie @unit und @quantity (wenn Ausmaß bekannt), oder @extent="unknown" (falls unbekannt)</String>
+											<String>Lücke im Text durch physische Beschädigung oder vom Schreiber freigelassen | setzt &lt;gap> mit @reason="missing",  sowie @unit und @quantity (wenn Ausmaß bekannt), oder @extent="unknown" (falls unbekannt)</String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/gap_luecke_24.png</String>
@@ -33290,57 +33298,6 @@ ANT_writingSession[@n]</String>
 															<toolbarItem>
 																<field name="actionID">
 																	<String>ANT_geschachtelt_rdg[@type=proposition]</String>
-																</field>
-															</toolbarItem>
-															<toolbarSeparator/>
-														</toolbarEntry-array>
-													</field>
-												</toolbar>
-												<toolbar>
-													<field name="id">
-														<String>Variantenapparat (Überlappungen)</String>
-													</field>
-													<field name="type">
-														<Integer>3</Integer>
-													</field>
-													<field name="largeIconPath">
-														<String></String>
-													</field>
-													<field name="smallIconPath">
-														<String></String>
-													</field>
-													<field name="toolbarEntriesDescriptorList">
-														<toolbarEntry-array>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_surround_app_with_app</String>
-																</field>
-															</toolbarItem>
-															<toolbarSeparator/>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_overlap_mark_text_for_splitting</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_overlap_split_app_with_text</String>
-																</field>
-															</toolbarItem>
-															<toolbarSeparator/>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_overlap_choose_previous_app</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_overlap_set_ref_app</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_overlap_add_app_selection</String>
 																</field>
 															</toolbarItem>
 															<toolbarSeparator/>
