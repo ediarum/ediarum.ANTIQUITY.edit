@@ -11244,7 +11244,7 @@ ANT_quote_add_ref</String>
 											<String>Anspielung</String>
 										</field>
 										<field name="description">
-											<String>Ausgewählter Text wird als Anspielung markiert</String>
+											<String>Ausgewählter Text wird als Anspielung markiert | &lt;seg type="allusion"></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -11684,7 +11684,7 @@ ANT_writingSession[@n]</String>
 											<String>Crux</String>
 										</field>
 										<field name="description">
-											<String>sicher verderbter, nicht emendierbarer Text</String>
+											<String>sicher verderbter, nicht emendierbarer Text | &lt;sic></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -11730,7 +11730,7 @@ ANT_writingSession[@n]</String>
 											<String>Beginn einer Handschrift (Textzeugengruppe)</String>
 										</field>
 										<field name="description">
-											<String>Markiert den Beginn eines Textzeugen</String>
+											<String>Markiert den Beginn eines Textzeugen | setzt &lt;app type="witnesses"> mit &lt;rdg> und &lt;witStart></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -11786,7 +11786,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:witness</String>
+																<String>//tei:listWit/tei:witness</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -11808,7 +11808,7 @@ ANT_writingSession[@n]</String>
 											<String>Ende einer Handschrift (Textzeugengruppe)</String>
 										</field>
 										<field name="description">
-											<String>Markiert das Ende eines Textzeugen</String>
+											<String>Markiert das Ende eines Textzeugen | setzt &lt;app type="witnesses"> mit &lt;rdg> und &lt;witEnd></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -11864,7 +11864,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:witness</String>
+																<String>//tei:listWit/tei:witness</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -11886,7 +11886,7 @@ ANT_writingSession[@n]</String>
 											<String>Beginn einer Lücke in einer Handschrift (Textzeugengruppe)</String>
 										</field>
 										<field name="description">
-											<String>Markiert den Beginn einer Lücke eines Textzeugen</String>
+											<String>Markiert den Beginn einer Lücke eines Textzeugen | setzt &lt;app type="witnesses"> mit &lt;rdg> und &lt;lacunaStart></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -11942,7 +11942,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:witness</String>
+																<String>//tei:listWit/tei:witness</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -11964,7 +11964,7 @@ ANT_writingSession[@n]</String>
 											<String>Ende einer Lücke in einer Handschrift (Textzeugengruppe)</String>
 										</field>
 										<field name="description">
-											<String>Markiert das Ende einer Lücke eines Textzeugen</String>
+											<String>Markiert das Ende einer Lücke eines Textzeugen | setzt &lt;app type="witnesses"> mit &lt;rdg> und &lt;lacunaEnd></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -12020,7 +12020,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:witness</String>
+																<String>//tei:listWit/tei:witness</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -14362,6 +14362,10 @@ ANT_writingSession[@n]</String>
 																<String>${currentFileURL}</String>
 															</entry>
 															<entry>
+																<String>dialogTitle</String>
+																<String>Konjektor:in (Lemma) auswählen</String>
+															</entry>
+															<entry>
 																<String>element</String>
 																<String>&lt;lem xmlns="http://www.tei-c.org/ns/1.0" resp="$ITEMS" type="conjecture">${ask('Konjektur eintragen', generic, ' ')}&lt;/lem></String>
 															</entry>
@@ -14371,7 +14375,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
-																<String>$XPATH{/abbr}</String>
+																<String>$XPATH{@xml:id}</String>
 															</entry>
 															<entry>
 																<String>item separator</String>
@@ -14391,7 +14395,8 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:person</String>
+																<String>//*[self::tei:persName[parent::tei:editor[parent::tei:titleStmt]]
+  or self::tei:person[parent::tei:listPerson]]</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -14465,7 +14470,7 @@ ANT_writingSession[@n]</String>
 											<String>Konjektur</String>
 										</field>
 										<field name="description">
-											<String>richtet für eine Konjektur einen Apparateintrag ein</String>
+											<String>richtet für eine Konjektur einen Apparateintrag ein | setzt &lt;app type="variants"> mit &lt;lem resp="Konjektor:in" type="conjecture"> und &lt;rdg resp|source|wit=""></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -14542,6 +14547,10 @@ ANT_conjecture_2
 																<String>${currentFileURL}</String>
 															</entry>
 															<entry>
+																<String>dialogTitle</String>
+																<String>Konjektor:in (Lemma) auswählen</String>
+															</entry>
+															<entry>
 																<String>element</String>
 																<String>&lt;lem xmlns="http://www.tei-c.org/ns/1.0" resp="$ITEMS" type="correction">${ask('Korrektur eintragen', generic, ' ')}&lt;/lem></String>
 															</entry>
@@ -14551,7 +14560,7 @@ ANT_conjecture_2
 															</entry>
 															<entry>
 																<String>item rendering</String>
-																<String>$XPATH{/abbr}</String>
+																<String>$XPATH{@xml:id}</String>
 															</entry>
 															<entry>
 																<String>item separator</String>
@@ -14571,7 +14580,8 @@ ANT_conjecture_2
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:person</String>
+																<String>//*[self::tei:persName[parent::tei:editor[parent::tei:titleStmt]]
+  or self::tei:person[parent::tei:listPerson]]</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -14593,7 +14603,7 @@ ANT_conjecture_2
 											<String>Korrektur</String>
 										</field>
 										<field name="description">
-											<String>richtet für eine Korrektur einen Apparateintrag ein</String>
+											<String>richtet für eine Korrektur einen Apparateintrag ein | setzt &lt;app type="variants"> mit &lt;lem resp="Konjektor:in" type="correction"> und &lt;rdg resp|source|wit=""></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -14670,6 +14680,10 @@ ANT_correction_2
 																<String>${currentFileURL}</String>
 															</entry>
 															<entry>
+																<String>dialogTitle</String>
+																<String>Konjektor:in (Lemma) auswählen</String>
+															</entry>
+															<entry>
 																<String>element</String>
 																<String>&lt;lem xmlns="http://www.tei-c.org/ns/1.0" resp="$ITEMS" type="deletion"/></String>
 															</entry>
@@ -14679,7 +14693,7 @@ ANT_correction_2
 															</entry>
 															<entry>
 																<String>item rendering</String>
-																<String>$XPATH{/abbr}</String>
+																<String>$XPATH{@xml:id}</String>
 															</entry>
 															<entry>
 																<String>item separator</String>
@@ -14699,7 +14713,8 @@ ANT_correction_2
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:person</String>
+																<String>//*[self::tei:persName[parent::tei:editor[parent::tei:titleStmt]]
+  or self::tei:person[parent::tei:listPerson]]</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -14771,7 +14786,7 @@ ANT_lem[@type=deletion]
 											<String>Hinzufügung</String>
 										</field>
 										<field name="description">
-											<String>richtet für eine Hinzufügung einen Apparateintrag ein</String>
+											<String>richtet für eine Hinzufügung einen Apparateintrag ein | setzt &lt;app type="variants"> mit &lt;lem resp="Konjektor:in" type="addition">&lt;supplied> und &lt;rdg resp|source|wit=""></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -15896,7 +15911,7 @@ ANT_lem[@copyOf]</String>
 											<String>Konjektur (nicht übernommen)</String>
 										</field>
 										<field name="description">
-											<String>Fügt eine nicht übernommene Konjektur als Variante in Apparateintrag ein</String>
+											<String>Fügt eine nicht übernommene Konjektur als Variante in Apparateintrag ein | @type="conjecture"</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -16146,7 +16161,7 @@ ANT_@[remove]</String>
 											<String>Konjektur (Vorschlag)</String>
 										</field>
 										<field name="description">
-											<String>Fügt einen Vorschlag für eine Konjektur als Variante in Apparateintrag ein</String>
+											<String>Fügt einen Vorschlag für eine Konjektur als Variante in Apparateintrag ein | @type="proposition"</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -16198,7 +16213,7 @@ ANT_@[remove]</String>
 											<String>Tilgung (nicht übernommen)</String>
 										</field>
 										<field name="description">
-											<String>Fügt eine nicht übernommene Tilgung aus einer Edition oder von einer Konjektorin bzw. einem Konjektor als Variante in Apparateintrag ein</String>
+											<String>Fügt eine nicht übernommene Tilgung aus einer Edition oder von einer Konjektorin bzw. einem Konjektor als Variante in Apparateintrag ein | @type="deletion"</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -16344,7 +16359,7 @@ ANT_@[remove]</String>
 											<String>Hinzufügung (nicht übernommen)</String>
 										</field>
 										<field name="description">
-											<String>Fügt eine nicht übernommeneHinzufügug aus einer Edition oder von einer Konjektorin bzw. einem Konjektor als Variante in Apparateintrag ein</String>
+											<String>Fügt eine nicht übernommene Hinzufügug aus einer Edition oder von einer Konjektorin bzw. einem Konjektor als Variante in Apparateintrag ein | @type="addition"</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -16490,7 +16505,7 @@ ANT_@[remove]</String>
 											<String>Lücke vermutet (nicht übernommen)</String>
 										</field>
 										<field name="description">
-											<String>Fügt eine nicht übernommene vermutete Lücke aus einer Edition oder von einer Konjektorin bzw. einem Konjektor als Variante in Apparateintrag ein</String>
+											<String>Fügt eine nicht übernommene vermutete Lücke aus einer Edition oder von einer Konjektorin bzw. einem Konjektor als Variante in Apparateintrag ein | @type="lacunam_indicavit"</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -16542,7 +16557,7 @@ ANT_@[remove]</String>
 											<String>Simile</String>
 										</field>
 										<field name="description">
-											<String>Ausgewählter Text wird als Simile markiert</String>
+											<String>Ausgewählter Text wird als Simile markiert | setzt &lt;seg type="similar"> und &lt;ref decls="" cRef"=""></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -16589,7 +16604,7 @@ ANT_quote_add_ref</String>
 											<String>Quelle</String>
 										</field>
 										<field name="description">
-											<String>Ausgewählter Text wird als Quelle markiert</String>
+											<String>Ausgewählter Text wird als Quelle markiert | setzt &lt;seg type="source"> mit &lt;ref decls="" cRef=""></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -19938,7 +19953,7 @@ ANT_moveCaret</String>
 											<String>Einschub im Zitat</String>
 										</field>
 										<field name="description">
-											<String>Ausgewählter Text wird als Einschub im Zitat (wie z.B. „sagte“) markiert</String>
+											<String>Ausgewählter Text wird als Einschub im Zitat (wie z.B. „sagte“) markiert | &lt;seg type="insertion"></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -20038,7 +20053,7 @@ ANT_moveCaret</String>
 											<String>Dialog auszeichnen</String>
 										</field>
 										<field name="description">
-											<String>Dialoge auszeichnen</String>
+											<String>Dialoge auszeichnen | setzt &lt;sp> mit &lt;speaker></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -21151,7 +21166,7 @@ ANT_[who]</String>
 											<String>Explizites Zitat 1 (Grundstruktur)</String>
 										</field>
 										<field name="description">
-											<String>Markiert das explizite Zitat mit der Grundstruktur</String>
+											<String>Markiert das explizite Zitat mit der Grundstruktur | &lt;cit></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -21243,7 +21258,7 @@ ANT_[who]</String>
 											<String>Explizites Zitat 3 (Zitat des explizites Zitates)</String>
 										</field>
 										<field name="description">
-											<String>Markiert das Zitat des explizites Zitates</String>
+											<String>Markiert das Zitat des explizites Zitates | &lt;quote></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -21343,7 +21358,7 @@ ANT_[who]</String>
 											<String>Explizites Zitat 2 (Autor/anführende Phrase des expliziten Zitates)</String>
 										</field>
 										<field name="description">
-											<String>Markiert den Autor/die anführende Phrase des expliziten Zitates</String>
+											<String>Markiert den Autor/die anführende Phrase des expliziten Zitates | &lt;ref decls="" cRef=""></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -21425,7 +21440,7 @@ ANT_[who]</String>
 															</entry>
 															<entry>
 																<String>dialog title</String>
-																<String></String>
+																<String>Buch (Bibel) auswählen</String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
@@ -21477,7 +21492,7 @@ ANT_[who]</String>
 															</entry>
 															<entry>
 																<String>dialog title</String>
-																<String></String>
+																<String>Buch (Bibel) auswählen</String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
@@ -21529,7 +21544,7 @@ ANT_[who]</String>
 															</entry>
 															<entry>
 																<String>dialog title</String>
-																<String></String>
+																<String>Buch (Bibel) auswählen</String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
@@ -21802,7 +21817,7 @@ ANT_quote_add_ref_4</String>
 											<String>Zitat</String>
 										</field>
 										<field name="description">
-											<String>Ausgewählter Text wird als Zitat (markiert, nicht-markiert, paraphrasierend, Lemma-Zitat) ausgezeichnet</String>
+											<String>Ausgewählter Text wird als Zitat (markiert, nicht-markiert, paraphrasierend, Lemma-Zitat) ausgezeichnet | setzt &lt;quote type="marked | unmarked | paraphrasis | lemma"> mit &lt;ref decls="" cRef=""></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -27219,6 +27234,10 @@ ANT_@[remove]</String>
 																<String>${currentFileURL}</String>
 															</entry>
 															<entry>
+																<String>dialogTitle</String>
+																<String>Konjektor:in (Lemma) auswählen</String>
+															</entry>
+															<entry>
 																<String>element</String>
 																<String>&lt;lem xmlns="http://www.tei-c.org/ns/1.0" resp="$ITEMS" type="addition">&lt;supplied>${ask('Hinzufügung eintragen', generic, ' ')}&lt;/supplied>&lt;/lem></String>
 															</entry>
@@ -27228,7 +27247,7 @@ ANT_@[remove]</String>
 															</entry>
 															<entry>
 																<String>item rendering</String>
-																<String>$XPATH{/abbr}</String>
+																<String>$XPATH{@xml:id}</String>
 															</entry>
 															<entry>
 																<String>item separator</String>
@@ -27248,7 +27267,8 @@ ANT_@[remove]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:person</String>
+																<String>//*[self::tei:persName[parent::tei:editor[parent::tei:titleStmt]]
+  or self::tei:person[parent::tei:listPerson]]</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -28597,7 +28617,7 @@ ANT_writingSession[@n]</String>
 											<String>Pseudo-Zitat</String>
 										</field>
 										<field name="description">
-											<String>Ausgewählter Text wird als Pseudo-Zitat markiert</String>
+											<String>Ausgewählter Text wird als Pseudo-Zitat markiert | &lt;seg type="psq"></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -28643,7 +28663,7 @@ ANT_writingSession[@n]</String>
 											<String>Stellenangabe ergänzen</String>
 										</field>
 										<field name="description">
-											<String>Ergänzt die Stellenangabe für ein (Bibel-)Zitat oder eine Anspielung</String>
+											<String>Ergänzt die Stellenangabe für ein (Bibel-)Zitat oder eine Anspielung | &lt;ref decls="" cRef=""></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -32398,7 +32418,7 @@ ANT_writingSession[@n]</String>
 											<menuSeparator/>
 											<menu>
 												<field name="label">
-													<String>Zitate &amp; Segmente</String>
+													<String>Zitate</String>
 												</field>
 												<field name="accessKey">
 													<String></String>
@@ -32408,13 +32428,112 @@ ANT_writingSession[@n]</String>
 												</field>
 												<field name="menuEntriesDescriptorList">
 													<menuEntry-array>
-														<menuSeparator/>
+														<menu>
+															<field name="label">
+																<String>Überlappungen</String>
+															</field>
+															<field name="accessKey">
+																<String></String>
+															</field>
+															<field name="iconPath">
+																<String></String>
+															</field>
+															<field name="menuEntriesDescriptorList">
+																<menuEntry-array>
+																	<menuItem>
+																		<field name="actionID">
+																			<String>ANT_overlap_choose_previous_app</String>
+																		</field>
+																	</menuItem>
+																	<menuItem>
+																		<field name="actionID">
+																			<String>ANT_overlap_set_ref_quote</String>
+																		</field>
+																	</menuItem>
+																	<menuSeparator/>
+																	<menuItem>
+																		<field name="actionID">
+																			<String>ANT_overlap_mark_text_for_splitting</String>
+																		</field>
+																	</menuItem>
+																	<menuItem>
+																		<field name="actionID">
+																			<String>ANT_overlap_split_quote_with_text</String>
+																		</field>
+																	</menuItem>
+																	<menuSeparator/>
+																</menuEntry-array>
+															</field>
+															<field name="context">
+																<null/>
+															</field>
+														</menu>
 													</menuEntry-array>
 												</field>
 												<field name="context">
 													<null/>
 												</field>
 											</menu>
+											<menuSeparator/>
+											<menu>
+												<field name="label">
+													<String>Segmente</String>
+												</field>
+												<field name="accessKey">
+													<String></String>
+												</field>
+												<field name="iconPath">
+													<String></String>
+												</field>
+												<field name="menuEntriesDescriptorList">
+													<menuEntry-array>
+														<menu>
+															<field name="label">
+																<String>Überlappungen</String>
+															</field>
+															<field name="accessKey">
+																<String></String>
+															</field>
+															<field name="iconPath">
+																<String></String>
+															</field>
+															<field name="menuEntriesDescriptorList">
+																<menuEntry-array>
+																	<menuItem>
+																		<field name="actionID">
+																			<String>ANT_overlap_choose_previous_seg</String>
+																		</field>
+																	</menuItem>
+																	<menuItem>
+																		<field name="actionID">
+																			<String>ANT_overlap_set_ref_seg</String>
+																		</field>
+																	</menuItem>
+																	<menuSeparator/>
+																	<menuItem>
+																		<field name="actionID">
+																			<String>ANT_overlap_mark_text_for_splitting</String>
+																		</field>
+																	</menuItem>
+																	<menuItem>
+																		<field name="actionID">
+																			<String>ANT_overlap_split_seg_with_text</String>
+																		</field>
+																	</menuItem>
+																	<menuSeparator/>
+																</menuEntry-array>
+															</field>
+															<field name="context">
+																<null/>
+															</field>
+														</menu>
+													</menuEntry-array>
+												</field>
+												<field name="context">
+													<null/>
+												</field>
+											</menu>
+											<menuSeparator/>
 											<menuItem>
 												<field name="actionID">
 													<String>@cert[low]</String>
@@ -32442,6 +32561,7 @@ ANT_writingSession[@n]</String>
 													<String>ediarum_unwrap</String>
 												</field>
 											</menuItem>
+											<menuSeparator/>
 										</menuEntry-array>
 									</field>
 									<field name="context">
@@ -33448,85 +33568,6 @@ ANT_writingSession[@n]</String>
 															<toolbarItem>
 																<field name="actionID">
 																	<String>ANT_seg[@type=source]</String>
-																</field>
-															</toolbarItem>
-															<toolbarSeparator/>
-														</toolbarEntry-array>
-													</field>
-												</toolbar>
-												<toolbar>
-													<field name="id">
-														<String>Zitate (Überlappungen)</String>
-													</field>
-													<field name="type">
-														<Integer>3</Integer>
-													</field>
-													<field name="largeIconPath">
-														<String></String>
-													</field>
-													<field name="smallIconPath">
-														<String></String>
-													</field>
-													<field name="toolbarEntriesDescriptorList">
-														<toolbarEntry-array>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_overlap_choose_previous_quote</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_overlap_set_ref_quote</String>
-																</field>
-															</toolbarItem>
-															<toolbarSeparator/>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_overlap_mark_text_for_splitting</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_overlap_split_quote_with_text</String>
-																</field>
-															</toolbarItem>
-														</toolbarEntry-array>
-													</field>
-												</toolbar>
-												<toolbar>
-													<field name="id">
-														<String>Segmente (Überlappungen)</String>
-													</field>
-													<field name="type">
-														<Integer>3</Integer>
-													</field>
-													<field name="largeIconPath">
-														<String></String>
-													</field>
-													<field name="smallIconPath">
-														<String></String>
-													</field>
-													<field name="toolbarEntriesDescriptorList">
-														<toolbarEntry-array>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_overlap_choose_previous_seg</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_overlap_set_ref_seg</String>
-																</field>
-															</toolbarItem>
-															<toolbarSeparator/>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_overlap_mark_text_for_splitting</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_overlap_split_seg_with_text</String>
 																</field>
 															</toolbarItem>
 															<toolbarSeparator/>
