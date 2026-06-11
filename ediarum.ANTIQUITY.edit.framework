@@ -33657,9 +33657,7 @@ ANT_writingSession[@n]</String>
 						</authorExtension>
 					</field>
 					<field name="templatesLocations">
-						<String-array>
-							<String>${frameworkDir}/templates</String>
-						</String-array>
+						<String-array/>
 					</field>
 					<field name="xmlCatalogs">
 						<String-array/>
