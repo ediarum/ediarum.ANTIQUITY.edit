@@ -22900,7 +22900,7 @@ linkapp</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//${ask('Art der Auflösung?', combobox, ('beforePunctuation':'vor Interpunktion';'beforeWord':'vor folgendem Wort';), 'beforePunctuation')}</String>
+																<String>//${ask('Art der Auflösung?', combobox, ('beforeWord':'vor folgendem Wort';'beforePunctuation':'vor Interpunktion'), 'beforeWord')}</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
