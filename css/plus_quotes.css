@@ -39,27 +39,27 @@ oxy|processing-instruction[oxy_comment_start]
 /* Zitat */
 
 quote{
-    -oxy-placeholder-content:"[Zitat eintragen]"   
+    -oxy-placeholder-content:"${i18n(css_css.plus_quotes.string.0)}"   
 }
 
 
 /* Pseudo-Zitat */
 
 seg[type="psq"]{
-    -oxy-placeholder-content:"[Pseudo-Zitat eintragen]"
+    -oxy-placeholder-content:"${i18n(css_css.plus_quotes.string.1)}"
 }
 /* Anspielung */
 
 seg[type="allusion"]{
-    -oxy-placeholder-content:"[Text der Anspielung eintragen]"
+    -oxy-placeholder-content:"${i18n(css_css.plus_quotes.string.2)}"
 }
 
 seg[type="similar"]{
-    -oxy-placeholder-content:"[Text der Simile eintragen]"
+    -oxy-placeholder-content:"${i18n(css_css.plus_quotes.string.3)}"
 }
 
 seg[type="source"]{
-    -oxy-placeholder-content:"[Text der Quelle eintragen]"
+    -oxy-placeholder-content:"${i18n(css_css.plus_quotes.string.4)}"
 }
 
 ref[cRef]{

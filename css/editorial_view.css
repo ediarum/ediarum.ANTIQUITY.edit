@@ -29,31 +29,31 @@ titleStmt title:after{
 }
 
 handDesc:before{
-    content: "Anzahl der Schreiber ("oxy_textfield(edit, "hands",color, "black",columns, 2)")";
+    content: "${i18n(css_css.editorial_view.string.0)}"oxy_textfield(edit, "hands",color, "black",columns, 2)")";
 }
 
 layout:before{
-    content: "Spalte(n): " oxy_textfield(edit, "columns",color, "black",columns, 2);
+    content: "${i18n(css_css.editorial_view.string.1)}" oxy_textfield(edit, "columns",color, "black",columns, 2);
 }
 
 language:before{
-   content:"\A Schreibsprache: " oxy_textfield(edit, "ident",color, "black",columns, 4)" - ";
+   content:"${i18n(css_css.editorial_view.string.2)}" oxy_textfield(edit, "ident",color, "black",columns, 4)" - ";
 }
 
 
 
 msIdentifier[xml|id]{
-    content:"ID: " oxy_textfield(edit, "xml:id",color, "black",columns, 10)" - "; 
+    content:"${i18n(css_css.editorial_view.string.3)}" oxy_textfield(edit, "xml:id",color, "black",columns, 10)" - "; 
 }
 
 
 div[type='transcription']:not([xml|lang])[n]:before{
-    content: "\A Transkription \A Schreibsprache: "oxy_editor(type,button,actionID,ANT_div_xml-lang) "\A CTS-PTA-URN: " oxy_textfield(edit, "n",color, "black",columns, 30) "\A\A";
+    content: "${i18n(css_css.editorial_view.string.4)}"oxy_editor(type,button,actionID,ANT_div_xml-lang) "${i18n(css_css.editorial_view.string.5)}" oxy_textfield(edit, "n",color, "black",columns, 30) "\A\A";
     font-size: 105%;
 }
 
 div[type='transcription'][n]:before{
-    content: "\A Transkription \A Schreibsprache: "oxy_textfield(edit, "xml:lang",color, "black",columns, 3) "\A CTS-PTA-URN: " oxy_textfield(edit, "n",color, "black",columns, 30) "\A\A";
+    content: "${i18n(css_css.editorial_view.string.6)}"oxy_textfield(edit, "xml:lang",color, "black",columns, 3) "${i18n(css_css.editorial_view.string.7)}" oxy_textfield(edit, "n",color, "black",columns, 30) "\A\A";
     font-size: 105%;
 }
 
@@ -63,7 +63,7 @@ div[type='textpart'][subtype][n]:before{
         oxy_popup(
             edit, "@subtype", 
             values, "section, fragment, commented, commentary", 
-            labels, "Fließtext, fragmentarische Überlieferung, Kommentar, vergleichbarer Text",
+            labels, "${i18n(css_css.editorial_view.string.8)}",
             resultSeparator, " ", 
             columns, 5, 
             selectionMode, "single",
@@ -89,7 +89,7 @@ text note[place]:after{
         oxy_popup(
             edit, "@place", 
             values, "top, top_inner, top_center, top_outer, bottom, bottom_inner, bottom_center, bottom_outer, margin_inner, margin_outer", 
-            labels, "am oberen Rand eingetragen, am oberen Rand innen eingetragen, am oberen Rand mittig eingetragen, am oberen Rand außen eingetragen, am unteren Rand eingetragen, am unteren Rand innen eingetragen, am unteren Rand mittig eingetragen, am unteren Rand außen eingetragen, am Rand innen, am Rand außen",
+            labels, "${i18n(css_css.editorial_view.string.9)}",
             resultSeparator, " ", 
             columns, 20, 
             selectionMode, "single",
@@ -106,7 +106,7 @@ text add:after{
         oxy_popup(
             edit, "@place", 
             values, "above, inline, margin", 
-            labels, "über der Zeile eingetragen, innerhalb der Zeile eingetragen, am Rand eingetragen",
+            labels, "${i18n(css_css.editorial_view.string.10)}",
             resultSeparator, " ", 
             columns, 15, 
             selectionMode, "single",
@@ -121,7 +121,7 @@ text add[hand^="#"]:after{
         oxy_popup(
             edit, "@place", 
             values, "above, inline, margin", 
-            labels, "über der Zeile eingetragen, innerhalb der Zeile eingetragen, am Rand eingetragen",
+            labels, "${i18n(css_css.editorial_view.string.11)}",
             resultSeparator, " ", 
             columns, 15, 
             selectionMode, "single",
@@ -133,11 +133,11 @@ text add[hand^="#"]:after{
 text add[hand="unknown"]:after{
     font-size: 75%;
     color:black;
-    content: " (Unbekannt - " 
+    content: "${i18n(css_css.editorial_view.string.12)}" 
         oxy_popup(
             edit, "@place", 
             values, "above, inline, margin", 
-            labels, "über der Zeile eingetragen, innerhalb der Zeile eingetragen, am Rand eingetragen",
+            labels, "${i18n(css_css.editorial_view.string.13)}",
             resultSeparator, " ", 
             columns, 15, 
             selectionMode, "single",
@@ -154,7 +154,7 @@ text del:after{
         oxy_popup(
             edit, "@rend", 
             values, "overwrite, strikethrough, erasure, expunction", 
-            labels, "Tilgung durch Überschreibung des ursprünglichen Textes, Tilgung durch Streichung, Tilgung durch Radieren, Tilgung duch Punkte (unter dem Text)",
+            labels, "${i18n(css_css.editorial_view.string.14)}",
             resultSeparator, " ", 
             columns, 15, 
             selectionMode, "single",
@@ -170,7 +170,7 @@ text del[hand^="#"]:after{
         oxy_popup(
             edit, "@rend", 
             values, "overwrite, strikethrough, erasure, expunction", 
-            labels, "Tilgung durch Überschreibung des ursprünglichen Textes, Tilgung durch Streichung, Tilgung durch Radieren, Tilgung duch Punkte (unter dem Text)",
+            labels, "${i18n(css_css.editorial_view.string.15)}",
             resultSeparator, " ", 
             columns, 15, 
             selectionMode, "single",
@@ -182,11 +182,11 @@ text del[hand^="unknown"]:after{
     font-size: 75%;
     color:black;
     text-decoration-line: none;
-    content: " (Unbekannt - "
+    content: "${i18n(css_css.editorial_view.string.16)}"
         oxy_popup(
             edit, "@rend", 
             values, "overwrite, strikethrough, erasure, expunction", 
-            labels, "Tilgung durch Überschreibung des ursprünglichen Textes, Tilgung durch Streichung, Tilgung durch Radieren, Tilgung duch Punkte (unter dem Text)",
+            labels, "${i18n(css_css.editorial_view.string.17)}",
             resultSeparator, " ", 
             columns, 15, 
             selectionMode, "single",
@@ -200,12 +200,12 @@ text subst[hand]:after{
 }
 
 text subst[hand^="#"]:before{
-    content: "(Ersetzung durch " oxy_xpath(oxy_concat("string-join(//handDesc/handNote[contains('",attr("hand"),"',@xml:id)]/string(), ' ')")) ": ";
+    content: "${i18n(css_css.editorial_view.string.18)}" oxy_xpath(oxy_concat("string-join(//handDesc/handNote[contains('",attr("hand"),"',@xml:id)]/string(), ' ')")) ": ";
     font-size:75%;    
 }
 
 text subst[hand="unknown"]:before{
-    content: "(Ersetzung durch Unbekannt: ";
+    content: "${i18n(css_css.editorial_view.string.19)}";
     font-size:75%;    
 }
 
@@ -217,7 +217,7 @@ text subst>del:after{
         oxy_popup(
             edit, "@rend", 
             values, "overwrite, strikethrough, erasure, expunction, unmarked, marker", 
-            labels, "Tilgung durch Überschreibung des ursprünglichen Textes, Tilgung durch Streichung, Tilgung durch Radieren, Tilgung duch Punkte (unter dem Text), Der zu ersetzende Text ist überhaupt nicht explizit markiert, Der zu ersetzende Text ist mit einem Zeichen (z.B. einem Obelus o.ä.) markiert",
+            labels, "${i18n(css_css.editorial_view.string.20)}",
             resultSeparator, " ", 
             columns, 15, 
             selectionMode, "single",
@@ -233,7 +233,7 @@ text subst>del[hand^="#"]:after{
         oxy_popup(
             edit, "@rend", 
             values, "overwrite, strikethrough, erasure, expunction", 
-            labels, "Tilgung durch Überschreibung des ursprünglichen Textes, Tilgung durch Streichung, Tilgung durch Radieren, Tilgung duch Punkte (unter dem Text), Der zu ersetzende Text ist überhaupt nicht explizit markiert, Der zu ersetzende Text ist mit einem Zeichen (z.B. einem Obelus o.ä.) markiert",
+            labels, "${i18n(css_css.editorial_view.string.21)}",
             resultSeparator, " ", 
             columns, 15, 
             selectionMode, "single",
@@ -245,11 +245,11 @@ text subst>del[hand^="unknown"]:after{
     font-size: 75%;
     color:black;
     text-decoration-line: none;
-    content: " (Unbekannt - "
+    content: "${i18n(css_css.editorial_view.string.22)}"
         oxy_popup(
             edit, "@rend", 
             values, "overwrite, strikethrough, erasure, expunction", 
-            labels, "Tilgung durch Überschreibung des ursprünglichen Textes, Tilgung durch Streichung, Tilgung durch Radieren, Tilgung duch Punkte (unter dem Text), Der zu ersetzende Text ist überhaupt nicht explizit markiert, Der zu ersetzende Text ist mit einem Zeichen (z.B. einem Obelus o.ä.) markiert",
+            labels, "${i18n(css_css.editorial_view.string.23)}",
             resultSeparator, " ", 
             columns, 15, 
             selectionMode, "single",
@@ -260,7 +260,7 @@ text subst>del[hand^="unknown"]:after{
 
 
 text unclear:after{
-    content: " (unleserlich)";
+    content: "${i18n(css_css.editorial_view.string.24)}";
     font-style:italic;
 }
 
@@ -274,10 +274,10 @@ text gap[reason="illegible"][unit][quantity]:before{
             edit, "@unit", 
             editable, false,
             values, "character, page, line", 
-            labels, "Zeichen, Seiten, Zeilen",
+            labels, "${i18n(css_css.editorial_view.string.25)}",
             fontInherit, false,
             color, black)
-            " = nicht lesbar"     
+            "${i18n(css_css.editorial_view.string.26)}"     
 }
 
 text gap[reason="damage"][unit][quantity]:before,
@@ -289,7 +289,7 @@ text gap[reason="fenestra"][unit][quantity]:before{
             edit, "@unit", 
             editable, false,
             values, "character, page, line", 
-            labels, "Zeichen, Seiten, Zeilen",
+            labels, "${i18n(css_css.editorial_view.string.27)}",
             fontInherit, false,
             color, black)
             " = "            
@@ -297,7 +297,7 @@ text gap[reason="fenestra"][unit][quantity]:before{
             edit, "@reason", 
             editable, false,
             values, "damage, fenestra", 
-            labels, "physische Beschädigung, Fenestra",
+            labels, "${i18n(css_css.editorial_view.string.28)}",
             fontInherit, false,
             color, black)")"
 }
@@ -310,10 +310,10 @@ text del[rend='erasure'] > gap[reason="illegible"][unit][quantity]:before{
             edit, "@unit", 
             editable, false,
             values, "character, page, line", 
-            labels, "Zeichen, Seiten, Zeilen",
+            labels, "${i18n(css_css.editorial_view.string.29)}",
             fontInherit, false,
             color, black)
-            " durch Schreiber zerstört) ";
+            "${i18n(css_css.editorial_view.string.30)}";
     text-decoration:none;
 }          
 
@@ -339,7 +339,7 @@ text hi[rend='ekthesis']:before{
     content: oxy_popup(
             edit, "@rend", 
             values, "initial, ekthesis", 
-            labels, "(Initiale), (Ekthesis)",
+            labels, "${i18n(css_css.editorial_view.string.31)}",
             resultSeparator, " ", 
             columns, 6, 
             selectionMode, "single",
@@ -395,59 +395,59 @@ witness:focus-within,bibl:focus-within, person:focus-within{
 
 
 listWit[xml|id]:before{
-    content: "\A xml:id des Hyparchetyps (" oxy_textfield(edit, "xml:id",color, "black",columns, 10) ")\A"!important;
+    content: "${i18n(css_css.editorial_view.string.32)}" oxy_textfield(edit, "xml:id",color, "black",columns, 10) ")\A"!important;
     color:red;
 }
 
 witness:before{
-    content: "Handschriftlicher Zeuge: "oxy_xpath(oxy_concat("string-join(child::abbr/string(), ' ')")) " \A ""xml:id (" oxy_textfield(edit, "xml:id",color, "black",columns, 10) "), Abschrift ("oxy_textfield(edit, "source",color, "black",columns, 10) "), Transkriptionsdatei: ("oxy_textfield(edit, "source",color, "black",columns, 10) "), Sigle: ";
+    content: "${i18n(css_css.editorial_view.string.33)}"oxy_xpath(oxy_concat("string-join(child::abbr/string(), ' ')")) " \A ""${i18n(css_css.editorial_view.string.34)}" oxy_textfield(edit, "xml:id",color, "black",columns, 10) "${i18n(css_css.editorial_view.string.35)}"oxy_textfield(edit, "source",color, "black",columns, 10) "${i18n(css_css.editorial_view.string.36)}"oxy_textfield(edit, "source",color, "black",columns, 10) "${i18n(css_css.editorial_view.string.37)}";
     font-style:italic;
     font-size:110%;
 }
 
 witness name:before{
-    content: "lat. Name der Handschrift: ";
+    content: "${i18n(css_css.editorial_view.string.38)}";
     font-style:italic;
 }
 
 witness name[key]:after{
-    content: "\A ID der Handschriftenbeschreibung: " 
+    content: "${i18n(css_css.editorial_view.string.39)}" 
     oxy_textfield(edit, "key",color, "black",columns, 15);
     font-style:italic;
 }
 
 witness origDate:before{
-    content: "Datierung: ";
+    content: "${i18n(css_css.editorial_view.string.40)}";
     font-style:italic;
 }
 
 witness origDate:after{
-    content: "maschinenlesbare Datierung: Nicht vor: "oxy_textfield(edit, "notBefore",color, "black",columns, 5) " und nicht nach "oxy_textfield(edit, "notAfter",color, "black",columns, 5);
+    content: "${i18n(css_css.editorial_view.string.41)}"oxy_textfield(edit, "notBefore",color, "black",columns, 5) "${i18n(css_css.editorial_view.string.42)}"oxy_textfield(edit, "notAfter",color, "black",columns, 5);
     display:block;
     font-style:italic;
 }
 
 witness locus:before{
-    content: "Folio bzw. Seiten der Handschrift: ";
+    content: "${i18n(css_css.editorial_view.string.43)}";
     font-style:italic;
 }
 
 listBibl bibl:before{
     content:
-    "frühere Edition: "oxy_xpath(oxy_concat("string-join(child::abbr/string(), ' ')")) " \A "
-    "xml:id (" oxy_textfield(edit, "xml:id",color, "black",columns, 10) "), Sigle: "
+    "${i18n(css_css.editorial_view.string.44)}"oxy_xpath(oxy_concat("string-join(child::abbr/string(), ' ')")) " \A "
+    "${i18n(css_css.editorial_view.string.45)}" oxy_textfield(edit, "xml:id",color, "black",columns, 10) "${i18n(css_css.editorial_view.string.46)}"
 }
 
 listBibl bibl[facs]:after{
     content:
-    "\A Faksimile-Link: " oxy_textfield(edit, "facs",color, "black",columns, 50) " "url(gfx/link.png);
+    "${i18n(css_css.editorial_view.string.47)}" oxy_textfield(edit, "facs",color, "black",columns, 50) " "url(gfx/link.png);
     link: url(attr(facs));
 }
 
 sourceDesc listPerson person:before{
     content: 
-    "Konjektor:in: "oxy_xpath(oxy_concat("string-join(child::abbr/string(), ' ')")) " \A "
-    "xml:id (" oxy_textfield(edit, "xml:id",color, "black",columns, 10) "), Kürzel: "
+    "${i18n(css_css.editorial_view.string.48)}"oxy_xpath(oxy_concat("string-join(child::abbr/string(), ' ')")) " \A "
+    "${i18n(css_css.editorial_view.string.49)}" oxy_textfield(edit, "xml:id",color, "black",columns, 10) "${i18n(css_css.editorial_view.string.50)}"
 }
 
 person note ref[target]:after{
@@ -462,7 +462,7 @@ TEI[telota|doctype="edition"] quote:after{
         oxy_popup(
             edit, "@type", 
             values, "marked, unmarked, paraphrasis, lemma", 
-            labels, "markiertes Zitat, nicht-markiertes Zitat, paraphrasierendes Zitat, Lemma-Zitat",
+            labels, "${i18n(css_css.editorial_view.string.51)}",
             resultSeparator, " ", 
             columns, 8, 
             selectionMode, "single",
@@ -479,7 +479,7 @@ TEI[telota|doctype="edition"] seg[type="source"]:after{
         oxy_popup(
             edit, "@type", 
             values, "psq, allusion, similar, source", 
-            labels, "Pseudo-Zitat, Anspielung, Simile, Quelle",
+            labels, "${i18n(css_css.editorial_view.string.52)}",
             resultSeparator, " ", 
             columns, 6, 
             selectionMode, "single",
