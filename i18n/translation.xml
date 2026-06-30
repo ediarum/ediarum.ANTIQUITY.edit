@@ -8001,9 +8001,9 @@ ${xpath_eval(
     </key>
     <key value="PTA_ancora.a:argument.fragment.0">
         <comment>Ancora for PTA: ancora.a:argument.fragment.0</comment>
-        <val lang="de_DE">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="${ask('Art der Ancora', combobox, ('downwards_ancora':'Ancora nach unten ⸔';'upwards_ancora':'Ancora nach oben ⸕';), 'downwards_ancora')}" /&gt;</val>
-        <val lang="en_US">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="${ask('Type of Ancora', combobox, ('downwards_ancora':'downwards Ancora ⸔';'upwards_ancora':'upwards Ancora ⸕';), 'downwards_ancora')}" /&gt;</val>
-        <val lang="it_IT">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="${ask('Tipo di ancora', combobox, ('downwards_ancora':'Ancora verso il basso ⸔';'upwards_ancora':'Ancora verso l'alto ⸕';), 'downwards_ancora')}" /&gt;</val>
+        <val lang="de_DE">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Art der Ancora', combobox, ('downwards_ancora':'Ancora nach unten ⸔';'upwards_ancora':'Ancora nach oben ⸕';), 'downwards_ancora')}" /&gt;</val>
+        <val lang="en_US">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Type of Ancora', combobox, ('downwards_ancora':'downwards Ancora ⸔';'upwards_ancora':'upwards Ancora ⸕';), 'downwards_ancora')}" /&gt;</val>
+        <val lang="it_IT">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Tipo di ancora', combobox, ('downwards_ancora':'Ancora verso il basso ⸔';'upwards_ancora':'Ancora verso l'alto ⸕';), 'downwards_ancora')}" /&gt;</val>
     </key>
     <key value="PTA_asteriskos.a:name">
         <comment>Asteriskos for PTA: asteriskos.a:name</comment>
@@ -8019,9 +8019,9 @@ ${xpath_eval(
     </key>
     <key value="PTA_asteriskos.a:argument.fragment.0">
         <comment>Asteriskos for PTA: asteriskos.a:argument.fragment.0</comment>
-        <val lang="de_DE">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="asteriskos" /&gt;</val>
-        <val lang="en_US">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="asteriskos" /&gt;</val>
-        <val lang="it_IT">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="asteriskos" /&gt;</val>
+        <val lang="de_DE">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="asteriskos" /&gt;</val>
+        <val lang="en_US">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="asteriskos" /&gt;</val>
+        <val lang="it_IT">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="asteriskos" /&gt;</val>
     </key>
     <key value="PTA_change_lem_to_rdg.a:name">
         <comment>Change_lem_to_rdg for PTA: change_lem_to_rdg.a:name</comment>
@@ -8235,9 +8235,9 @@ ${xpath_eval(
     </key>
     <key value="PTA_diple.a:argument.fragment.0">
         <comment>Diple for PTA: diple.a:argument.fragment.0</comment>
-        <val lang="de_DE">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="${ask('Art der Diple', combobox, ('diple':'einfach';'doubled_diple':'doppelt';), 'diple')}" /&gt;</val>
-        <val lang="en_US">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="${ask('Type of Diple', combobox, ('diple':'simple';'doubled_diple':'double';), 'diple')}" /&gt;</val>
-        <val lang="it_IT">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="${ask('Tipo di Diple', combobox, ('diple':'semplice';'doubled_diple':'doppio';), 'diple')}" /&gt;</val>
+        <val lang="de_DE">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Art der Diple', combobox, ('diple':'einfach';'doubled_diple':'doppelt';), 'diple')}" /&gt;</val>
+        <val lang="en_US">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Type of Diple', combobox, ('diple':'simple';'doubled_diple':'double';), 'diple')}" /&gt;</val>
+        <val lang="it_IT">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Tipo di Diple', combobox, ('diple':'semplice';'doubled_diple':'doppio';), 'diple')}" /&gt;</val>
     </key>
     <key value="PTA_dotted_cross.a:name">
         <comment>Dotted_cross for PTA: dotted_cross.a:name</comment>
@@ -8253,9 +8253,9 @@ ${xpath_eval(
     </key>
     <key value="PTA_dotted_cross.a:argument.fragment.0">
         <comment>Dotted_cross for PTA: dotted_cross.a:argument.fragment.0</comment>
-        <val lang="de_DE">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="dotted_cross" /&gt;</val>
-        <val lang="en_US">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="dotted_cross" /&gt;</val>
-        <val lang="it_IT">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="dotted_cross" /&gt;</val>
+        <val lang="de_DE">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="dotted_cross" /&gt;</val>
+        <val lang="en_US">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="dotted_cross" /&gt;</val>
+        <val lang="it_IT">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="dotted_cross" /&gt;</val>
     </key>
     <key value="PTA_dotted_diple.a:name">
         <comment>Dotted_diple for PTA: dotted_diple.a:name</comment>
@@ -8271,9 +8271,9 @@ ${xpath_eval(
     </key>
     <key value="PTA_dotted_diple.a:argument.fragment.0">
         <comment>Dotted_diple for PTA: dotted_diple.a:argument.fragment.0</comment>
-        <val lang="de_DE">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="dotted_diple" /&gt;</val>
-        <val lang="en_US">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="dotted_diple" /&gt;</val>
-        <val lang="it_IT">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="dotted_diple" /&gt;</val>
+        <val lang="de_DE">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="dotted_diple" /&gt;</val>
+        <val lang="en_US">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="dotted_diple" /&gt;</val>
+        <val lang="it_IT">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="dotted_diple" /&gt;</val>
     </key>
     <key value="PTA_dotted_obelos.a:name">
         <comment>Dotted_obelos for PTA: dotted_obelos.a:name</comment>
@@ -8289,9 +8289,9 @@ ${xpath_eval(
     </key>
     <key value="PTA_dotted_obelos.a:argument.fragment.0">
         <comment>Dotted_obelos for PTA: dotted_obelos.a:argument.fragment.0</comment>
-        <val lang="de_DE">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="dotted_obelos" /&gt;</val>
-        <val lang="en_US">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="dotted_obelos" /&gt;</val>
-        <val lang="it_IT">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="dotted_obelos" /&gt;</val>
+        <val lang="de_DE">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="dotted_obelos" /&gt;</val>
+        <val lang="en_US">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="dotted_obelos" /&gt;</val>
+        <val lang="it_IT">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="dotted_obelos" /&gt;</val>
     </key>
     <key value="PTA_editorial_coronis.a:name">
         <comment>Editorial_coronis for PTA: editorial_coronis.a:name</comment>
@@ -8307,9 +8307,9 @@ ${xpath_eval(
     </key>
     <key value="PTA_editorial_coronis.a:argument.fragment.0">
         <comment>Editorial_coronis for PTA: editorial_coronis.a:argument.fragment.0</comment>
-        <val lang="de_DE">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="editorial_coronis" /&gt;</val>
-        <val lang="en_US">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="editorial_coronis" /&gt;</val>
-        <val lang="it_IT">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="editorial_coronis" /&gt;</val>
+        <val lang="de_DE">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="editorial_coronis" /&gt;</val>
+        <val lang="en_US">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="editorial_coronis" /&gt;</val>
+        <val lang="it_IT">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="editorial_coronis" /&gt;</val>
     </key>
     <key value="PTA_four_dot_mark.a:name">
         <comment>Four_dot_mark for PTA: four_dot_mark.a:name</comment>
@@ -8325,9 +8325,9 @@ ${xpath_eval(
     </key>
     <key value="PTA_four_dot_mark.a:argument.fragment.0">
         <comment>Four_dot_mark for PTA: four_dot_mark.a:argument.fragment.0</comment>
-        <val lang="de_DE">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="four_dot_mark" /&gt;</val>
-        <val lang="en_US">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="four_dot_mark" /&gt;</val>
-        <val lang="it_IT">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="four_dot_mark" /&gt;</val>
+        <val lang="de_DE">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="four_dot_mark" /&gt;</val>
+        <val lang="en_US">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="four_dot_mark" /&gt;</val>
+        <val lang="it_IT">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="four_dot_mark" /&gt;</val>
     </key>
     <key value="pta_orgName.a:name">
         <comment>Orgname for pta: orgName.a:name</comment>
@@ -8361,9 +8361,9 @@ ${xpath_eval(
     </key>
     <key value="PTA_paragraphos.a:argument.fragment.0">
         <comment>Paragraphos for PTA: paragraphos.a:argument.fragment.0</comment>
-        <val lang="de_DE">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="${ask('Art des Paragraphos', combobox, ('paragraphos':'paragraphos ⸏';'forked_paragraphos':'Gegabelter Paragraphos ⸐';'reverse_forked_paragraphos':'Gespiegelter gegabelter Paragraphos ⸑';), 'paragraphos')}" /&gt;</val>
-        <val lang="en_US">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="${ask('Type of paragraphos', combobox, ('paragraphos':'paragraphos ⸏';'forked_paragraphos':'Forked paragraphos ⸐';'reverse_forked_paragraphos':'Reversed forked paragraphos ⸑';), 'paragraphos')}" /&gt;</val>
-        <val lang="it_IT">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="${ask('Tipo di Paragraphos', combobox, ('paragraphos':'paragraphos ⸏';'forked_paragraphos':'Paragraphos biforcato ⸐';'reverse_forked_paragraphos':'Paragraphos biforcato specchiato ⸑';), 'paragraphos')}" /&gt;</val>
+        <val lang="de_DE">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Art des Paragraphos', combobox, ('paragraphos':'paragraphos ⸏';'forked_paragraphos':'Gegabelter Paragraphos ⸐';'reversed_forked_paragraphos':'Gespiegelter gegabelter Paragraphos ⸑';), 'paragraphos')}" /&gt;</val>
+        <val lang="en_US">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Type of paragraphos', combobox, ('paragraphos':'paragraphos ⸏';'forked_paragraphos':'Forked paragraphos ⸐';'reversed_forked_paragraphos':'Reversed forked paragraphos ⸑';), 'paragraphos')}" /&gt;</val>
+        <val lang="it_IT">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Tipo di Paragraphos', combobox, ('paragraphos':'paragraphos ⸏';'forked_paragraphos':'Paragraphos biforcato ⸐';'reversed_forked_paragraphos':'Paragraphos biforcato specchiato ⸑';), 'paragraphos')}" /&gt;</val>
     </key>
     <key value="pta_persName.a:name">
         <comment>Persname for pta: persName.a:name</comment>
@@ -8415,9 +8415,9 @@ ${xpath_eval(
     </key>
     <key value="PTA_reference_mark.a:argument.fragment.0">
         <comment>Reference_mark for PTA: reference_mark.a:argument.fragment.0</comment>
-        <val lang="de_DE">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="reference_mark" /&gt;</val>
-        <val lang="en_US">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="reference_mark" /&gt;</val>
-        <val lang="it_IT">&lt;ns0:g xmlns:ns0="http://www.tei-c.org/ns/1.0" type="reference_mark" /&gt;</val>
+        <val lang="de_DE">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="reference_mark" /&gt;</val>
+        <val lang="en_US">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="reference_mark" /&gt;</val>
+        <val lang="it_IT">&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="reference_mark" /&gt;</val>
     </key>
     <key value="pta_register_witness.a:name">
         <comment>Register_witness for pta: register_witness.a:name</comment>
@@ -8451,9 +8451,9 @@ ${xpath_eval(
     </key>
     <key value="PTA_surround_elem_with_app.a:argument.fragment.0">
         <comment>Surround_elem_with_app for PTA: surround_elem_with_app.a:argument.fragment.0</comment>
-        <val lang="de_DE">&lt;ns0:app xmlns:ns0="http://www.tei-c.org/ns/1.0" type="variants" /&gt;</val>
-        <val lang="en_US">&lt;ns0:app xmlns:ns0="http://www.tei-c.org/ns/1.0" type="variants" /&gt;</val>
-        <val lang="it_IT">&lt;ns0:app xmlns:ns0="http://www.tei-c.org/ns/1.0" type="variants" /&gt;</val>
+        <val lang="de_DE">&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants" /&gt;</val>
+        <val lang="en_US">&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants" /&gt;</val>
+        <val lang="it_IT">&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants" /&gt;</val>
     </key>
     <key value="pta_tipnr_persName.a:name">
         <comment>Tipnr_persname for pta: tipnr_persName.a:name</comment>
@@ -9547,11 +9547,11 @@ ${xpath_eval(
         <val lang="en_US">Comment</val>
         <val lang="it_IT">Commento</val>
     </key>
-    <key value="css_css.standard.string.118">
+    <!--<key value="css_css.standard.string.118">
         <comment>Css for css: css.standard.string.118</comment>
-        <val lang="de_DE">\203a</val>
-        <val lang="en_US">\203a</val>
-        <val lang="it_IT">\203a</val>
+        <val lang="de_DE">\203A</val>
+        <val lang="en_US">\203A</val>
+        <val lang="it_IT">\203A</val>
     </key>
     <key value="css_css.standard.string.119">
         <comment>Css for css: css.standard.string.119</comment>
@@ -9630,7 +9630,7 @@ ${xpath_eval(
         <val lang="de_DE">\2E16</val>
         <val lang="en_US">\2E16</val>
         <val lang="it_IT">\2E16</val>
-    </key>
+    </key>-->
     <key value="css_css.standard.string.132">
         <comment>Css for css: css.standard.string.132</comment>
         <val lang="de_DE">Initiale</val>
