@@ -2534,9 +2534,9 @@ calendar="${ask('Calendario usato nella fonte', combobox, ('#Gregorian':'Gregori
     </key>
     <key value="action_ANT_symbol_symbols_06.name.0">
         <comment>Name for action ANT_symbol_symbols_06: ANT_symbol_symbols_06.name.0</comment>
-        <val lang="de_DE">Symbole: Griechisches Nummernzeichen</val>
-        <val lang="en_US">Symbols: Greek numeral sign</val>
-        <val lang="it_IT">Simboli: segno numerico greco</val>
+        <val lang="de_DE">Griechisches Nummernzeichen</val>
+        <val lang="en_US">Greek numeral sign</val>
+        <val lang="it_IT">segno numerico greco</val>
     </key>
     <key value="action_ANT_symbol_symbols_06.argValues.0">
         <comment>Argvalues for action ANT_symbol_symbols_06: ANT_symbol_symbols_06.argValues.0</comment>
@@ -10239,9 +10239,9 @@ ${xpath_eval(
     </key>
     <key value="ediarum.pta_ant.edit.group.0">
         <comment>Ant for ediarum.pta: ant.edit.group.0</comment>
-        <val lang="de_DE">Symbole (PTA)</val>
-        <val lang="en_US">Symbols (PTA)</val>
-        <val lang="it_IT">Simboli (PTA)</val>
+        <val lang="de_DE">Symbole</val>
+        <val lang="en_US">Symbols</val>
+        <val lang="it_IT">Simboli</val>
     </key>
     <key value="ediarum.pta_ant.edit.group.1">
         <comment>Ant for ediarum.pta: ant.edit.group.1</comment>
