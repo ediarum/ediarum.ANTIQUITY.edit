@@ -748,7 +748,7 @@ revisionDesc:before {
 revisionDesc[status]:not([status="approved"]):before {
         font-family: FontAwesome;
         font-size:120%;
-        content: "${i18n(css_css.standard.string.65)}"
+        content: "${i18n(css_css.standard.string.65)}" "\26ab"
         oxy_popup(
             edit, "@status", 
             values, "draft, unfinished, final, intern", 

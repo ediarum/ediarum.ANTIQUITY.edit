@@ -9231,9 +9231,9 @@ ${xpath_eval(
     </key>
     <key value="css_css.standard.string.65">
         <comment>Css for css: css.standard.string.65</comment>
-        <val lang="de_DE">Bearbeitungshistorie \26ab</val>
-        <val lang="en_US">Edit history \26ab</val>
-        <val lang="it_IT">Cronologia delle modifiche \26ab</val>
+        <val lang="de_DE">Bearbeitungshistorie</val>
+        <val lang="en_US">Edit history</val>
+        <val lang="it_IT">Cronologia delle modifiche</val>
     </key>
     <key value="css_css.standard.string.66">
         <comment>Css for css: css.standard.string.66</comment>
