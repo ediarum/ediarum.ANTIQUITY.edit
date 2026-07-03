@@ -20,7 +20,7 @@
 								<Integer>4</Integer>
 							</field>
 							<field name="uri">
-								<String>${framework}/schemata/ediarum_ANTIQUITY.rng</String>
+								<String>${framework}/schemata/ediarum.ANTIQUITY.rng</String>
 							</field>
 						</docTypeSchema>
 					</field>
