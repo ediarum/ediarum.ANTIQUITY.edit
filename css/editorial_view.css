@@ -62,8 +62,8 @@ div[type='textpart'][subtype][n]:before{
     content:  
         oxy_popup(
             edit, "@subtype", 
-            values, "section, fragment, commented, commentary", 
-            labels, "Fließtext, fragmentarische Überlieferung, Kommentar, vergleichbarer Text",
+            values, "section, letter, fragment, commented, commentary", 
+            labels, "Fließtext, Brief, fragmentarische Überlieferung, Kommentar, vergleichbarer Text",
             resultSeparator, " ", 
             columns, 5, 
             selectionMode, "single",
