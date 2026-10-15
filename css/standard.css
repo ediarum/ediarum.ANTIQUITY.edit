@@ -1407,6 +1407,10 @@ div[type='textpart'][subtype='homily']:before{
     content: "Homilie " attr(n);
 }
 
+div[type='textpart'][subtype='letter']:before{
+    content: "Brief " attr(n);
+}
+
 div[type='textpart'][subtype='chapter']:before{
     content: "Kapitel " attr(n);
 }
