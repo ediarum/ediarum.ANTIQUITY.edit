@@ -11758,7 +11758,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>element</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0"  type="witnesses">&lt;rdg wit="$ITEMS">&lt;witStart/>${ask('erstes Wort der Handschrift', generic, ' ')}&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0"  type="witnesses">&lt;rdg wit="$ITEMS">&lt;witStart/>&lt;/rdg>&lt;/app></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -11836,7 +11836,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>element</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0"  type="witnesses">&lt;rdg wit="$ITEMS">&lt;witEnd/>${ask('letztes Wort der Handschrift', generic, ' ')}&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0"  type="witnesses">&lt;rdg wit="$ITEMS">&lt;witEnd/>&lt;/rdg>&lt;/app></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -11914,7 +11914,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>element</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0"  type="witnesses">&lt;rdg wit="$ITEMS">&lt;lacunaStart/>${ask('letztes Wort vor der Lücke', generic, ' ')}&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0"  type="witnesses">&lt;rdg wit="$ITEMS">&lt;lacunaStart/>&lt;/rdg>&lt;/app></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -11992,7 +11992,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>element</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0"  type="witnesses">&lt;rdg wit="$ITEMS">&lt;lacunaEnd/>${ask('erstes Wort nach der Lücke', generic, ' ')}&lt;/rdg>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0"  type="witnesses">&lt;rdg wit="$ITEMS">&lt;lacunaEnd/>&lt;/rdg>&lt;/app></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
