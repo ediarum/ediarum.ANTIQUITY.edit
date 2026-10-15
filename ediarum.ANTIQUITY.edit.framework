@@ -7052,7 +7052,7 @@ or ancestor-or-self::list[@rendition='#et']</String>
 											<String>Streichung</String>
 										</field>
 										<field name="description">
-											<String>Streichung durch den Schreiber | setzt &lt;del rend="overwrite | strikethrough | erasure | expunction"> in Transkription; &lt;del hand="m1 | m2 | ..."> in Edition</String>
+											<String>Streichung durch den Schreiber | setzt &lt;del rend="overwrite | strikethrough | erasure | expunction"> in Transkription; &lt;del hand="#m1 | #m2 | ..."> in Edition</String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/del.gif</String>
@@ -7092,7 +7092,7 @@ or ancestor-or-self::list[@rendition='#et']</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;del xmlns="http://www.tei-c.org/ns/1.0" hand="${ask('Urheber der Tilgung',combobox,('m1':'Schreiber';'m2':'Korrektor 1';'m3':'Korrektor 2';'m4':'Korrektor 3';'m5':'Korrektor 4';'mr':'manus recentior';'unknown':'unklar';),'m1')}">&lt;/del></String>
+																<String>&lt;del xmlns="http://www.tei-c.org/ns/1.0" hand="${ask('Urheber der Tilgung',combobox,('#m1':'Schreiber';'#m2':'Korrektor 1';'#m3':'Korrektor 2';'#m4':'Korrektor 3';'#m5':'Korrektor 4';'#mr':'manus recentior';'unknown':'unklar';),' ')}">&lt;/del></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -7629,7 +7629,7 @@ ANT_handNote_count</String>
 											<String>Korrektur durch Schreiber</String>
 										</field>
 										<field name="description">
-											<String>Getilgtes Wort mit gleichzeitiger Korrektur durch den Schreiber im Manuskript | setzt &lt;subst> mit &lt;del rend="overwrite | strikethrough | erasure | expunction | unmarked | marker"> und &lt;add place="above | inline | margin"> in Transkription; &lt;subst> mit &lt;del> und &lt;add place="above | inline | margin" hand="m1 | m2 | ..."> in Edition</String>
+											<String>Getilgtes Wort mit gleichzeitiger Korrektur durch den Schreiber im Manuskript | setzt &lt;subst> mit &lt;del rend="overwrite | strikethrough | erasure | expunction | unmarked | marker"> und &lt;add place="above | inline | margin"> in Transkription; &lt;subst> mit &lt;del> und &lt;add place="above | inline | margin" hand="#m1 | #m2 | ..."> in Edition</String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/del_overwrite.gif</String>
@@ -7669,7 +7669,7 @@ ANT_handNote_count</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;subst xmlns="http://www.tei-c.org/ns/1.0">&lt;del>${caret}&lt;/del>&lt;add place="${ask('Art der Hinzufügung', combobox, ('above':'über der Zeile eingetragen';'inline':'innerhalb der Zeile eingetragen';'margin':'am Rand eingetragen';), 'above')}" hand="${ask('Urheber der Korrektur',combobox,('m1':'Schreiber';'m2':'Korrektor 1';'m3':'Korrektor 2';'m4':'Korrektor 3';'m5':'Korrektor 4';'mr':'manus recentior';'unknown':'unklar';),'m1')}">${selection}&lt;/add>&lt;/subst></String>
+																<String>&lt;subst xmlns="http://www.tei-c.org/ns/1.0">&lt;del>${caret}&lt;/del>&lt;add place="${ask('Art der Hinzufügung', combobox, ('above':'über der Zeile eingetragen';'inline':'innerhalb der Zeile eingetragen';'margin':'am Rand eingetragen';), 'above')}" hand="${ask('Urheber der Korrektur',combobox,('#m1':'Schreiber';'#m2':'Korrektor 1';'#m3':'Korrektor 2';'#m4':'Korrektor 3';'#m5':'Korrektor 4';'#mr':'manus recentior';'unknown':'unklar';),' ')}">${selection}&lt;/add>&lt;/subst></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -7731,7 +7731,7 @@ ANT_handNote_count</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;add xmlns="http://www.tei-c.org/ns/1.0" place="${ask('Art der Hinzufügung', combobox, ('above':'über der Zeile eingetragen';'inline':'innerhalb der Zeile eingetragen';'margin':'am Rand eingetragen';), 'inline')}" hand="${ask('Urheber der Hinzufügung',combobox,('m1':'Schreiber';'m2':'Korrektor 1';'m3':'Korrektor 2';'m4':'Korrektor 3';'m5':'Korrektor 4';'mr':'manus recentior';'unknown':'unklar';),'m1')}" /></String>
+																<String>&lt;add xmlns="http://www.tei-c.org/ns/1.0" place="${ask('Art der Hinzufügung', combobox, ('above':'über der Zeile eingetragen';'inline':'innerhalb der Zeile eingetragen';'margin':'am Rand eingetragen';), 'inline')}" hand="${ask('Urheber der Hinzufügung',combobox,('#m1':'Schreiber';'#m2':'Korrektor 1';'#m3':'Korrektor 2';'#m4':'Korrektor 3';'#m5':'Korrektor 4';'#mr':'manus recentior';'unknown':'unklar';),' ')}" /></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -15121,7 +15121,7 @@ ANT_addition_2</String>
 											<String>Korrektur durch Schreiber/Korrektor</String>
 										</field>
 										<field name="description">
-											<String>Fügt bei einer Korrektur in der Handschrift im Varianteneintrag die Position in der Reihenfolge der Korrektur, den Urheber der Korrektur und den Ort der Korrektur ein | @varSeq="Position Korrektur" @hand="m1 | m2 | ..."</String>
+											<String>Fügt bei einer Korrektur in der Handschrift im Varianteneintrag die Position in der Reihenfolge der Korrektur, den Urheber der Korrektur und den Ort der Korrektur ein | @varSeq="Position Korrektur" @hand="#m1 | #m2 | ..."</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -15159,7 +15159,7 @@ hand</String>
 															<entry>
 																<String>values</String>
 																<String>${ask('Position in Reihenfolge der Korrektur',combobox,('1':'Ausgangsvariante';'2':'erste Korrektur';'3':'zweite Korrektur';'4':'dritte Korrektur';'5':'vierte Korrektur';),' ')}
-${ask('Urheber der Variante/Korrektur',combobox,('m1':'Schreiber';'m2':'Korrektor 1';'m3':'Korrektor 2';'m4':'Korrektor 3';'m5':'Korrektor 4';'mr':'manus recentior';'unknown':'unklar';),' ')}</String>
+${ask('Urheber der Variante/Korrektur',combobox,('#m1':'Schreiber';'#m2':'Korrektor 1';'#m3':'Korrektor 2';'#m4':'Korrektor 3';'#m5':'Korrektor 4';'#mr':'manus recentior';'unknown':'unklar';),' ')}</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -15623,7 +15623,7 @@ ${id}</String>
 															</entry>
 															<entry>
 																<String>element</String>
-																<String>&lt;rdg wit="$ITEMS"  varSeq="${ask('Position der Variante in Reihenfolge der Korrektur',combobox,('2':'erste Korrektur';'3':'zweite Korrektur';'4':'dritte Korrektur';'5':'vierte Korrektur';),' ')}" hand="${ask('Urheber der Variante/Korrektur',combobox,('m1':'Schreiber';'m2':'Korrektor 1';'m3':'Korrektor 2';'m4':'Korrektor 3';'m5':'Korrektor 4';'mr':'manus recentior';'unknown':'unklar';),' ')}" style="${ask('Ort der Korrektur',combobox,('supralinear':'über der Zeile';'marginal':'am Rand';'inline':'innerhalb der Zeile';),' ')}"/> </String>
+																<String>&lt;rdg wit="$ITEMS"  varSeq="${ask('Position der Variante in Reihenfolge der Korrektur',combobox,('2':'erste Korrektur';'3':'zweite Korrektur';'4':'dritte Korrektur';'5':'vierte Korrektur';),' ')}" hand="${ask('Urheber der Variante/Korrektur',combobox,('#m1':'Schreiber';'#m2':'Korrektor 1';'#m3':'Korrektor 2';'#m4':'Korrektor 3';'#m5':'Korrektor 4';'#mr':'manus recentior';'unknown':'unklar';),' ')}" style="${ask('Ort der Korrektur',combobox,('supralinear':'über der Zeile';'marginal':'am Rand';'inline':'innerhalb der Zeile';),' ')}"/> </String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -18939,7 +18939,7 @@ ${ask('Ende: Folia bzw. Seiten der Handschrift')}</String>
 															</entry>
 															<entry>
 																<String>value</String>
-																<String>${ask('Urheber der Hinzufügung',combobox,('m1':'Schreiber';'m2':'Korrektor 1';'m3':'Korrektor 2';'m4':'Korrektor 3';'m5':'Korrektor 4';'mr':'manus recentior';'unknown':'unklar';),'m1')}</String>
+																<String>${ask('Urheber der Hinzufügung',combobox,('#m1':'Schreiber';'#m2':'Korrektor 1';'#m3':'Korrektor 2';'#m4':'Korrektor 3';'#m5':'Korrektor 4';'#mr':'manus recentior';'unknown':'unklar';),' ')}</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -18965,7 +18965,7 @@ hand</String>
 															<entry>
 																<String>values</String>
 																<String>
-${ask('Urheber der Tilgung',combobox,('m1':'Schreiber';'m2':'Korrektor 1';'m3':'Korrektor 2';'m4':'Korrektor 3';'m5':'Korrektor 4';'mr':'manus recentior';'unknown':'unklar';),'m1')}</String>
+${ask('Urheber der Tilgung',combobox,('#m1':'Schreiber';'#m2':'Korrektor 1';'#m3':'Korrektor 2';'#m4':'Korrektor 3';'#m5':'Korrektor 4';'#mr':'manus recentior';'unknown':'unklar';),' ')}</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -19142,7 +19142,7 @@ ANT_@[remove]</String>
 															</entry>
 															<entry>
 																<String>value</String>
-																<String>${ask('Urheber der Korrektur',combobox,('m1':'Schreiber';'m2':'Korrektor 1';'m3':'Korrektor 2';'m4':'Korrektor 3';'m5':'Korrektor 4';'mr':'manus recentior';'unknown':'unklar';),'m1')}</String>
+																<String>${ask('Urheber der Korrektur',combobox,('#m1':'Schreiber';'#m2':'Korrektor 1';'#m3':'Korrektor 2';'#m4':'Korrektor 3';'#m5':'Korrektor 4';'#mr':'manus recentior';'unknown':'unklar';),' ')}</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -23081,7 +23081,7 @@ ANT_@[remove]</String>
 											<String>Urheber der Variante zuweisen (Korrektur)</String>
 										</field>
 										<field name="description">
-											<String>Fügt bei einer Korrektur in der Handschrift im Varianteneintrag den Urheber der Variante hinzu | @hand="m1 | m2 | ... | unknown"</String>
+											<String>Fügt bei einer Korrektur in der Handschrift im Varianteneintrag den Urheber der Variante hinzu | @hand="#m1 | #m2 | ... | unknown"</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -23113,7 +23113,7 @@ ANT_@[remove]</String>
 															</entry>
 															<entry>
 																<String>values</String>
-																<String>${ask('Urheber der Variante/Korrektur',combobox,('m1':'Schreiber';'m2':'Korrektor 1';'m3':'Korrektor 2';'m4':'Korrektor 3';'m5':'Korrektor 4';'mr':'manus recentior';'unknown':'unklar';),' ')}</String>
+																<String>${ask('Urheber der Variante/Korrektur',combobox,('#m1':'Schreiber';'#m2':'Korrektor 1';'#m3':'Korrektor 2';'#m4':'Korrektor 3';'#m5':'Korrektor 4';'#mr':'manus recentior';'unknown':'unklar';),' ')}</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -25077,7 +25077,7 @@ ANT_lem_rdg[@copyOf] -2_wip</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String> &lt;rdg xmlns="http://www.tei-c.org/ns/1.0" varSeq="${ask('Position der Variante in Reihenfolge der Korrektur',combobox,('2':'erste Korrektur';'3':'zweite Korrektur';'4':'dritte Korrektur';'5':'vierte Korrektur';),' ')}" hand="${ask('Urheber der Variante/Korrektur',combobox,('m1':'Schreiber';'m2':'Korrektor 1';'m3':'Korrektor 2';'m4':'Korrektor 3';'m5':'Korrektor 4';'mr':'manus recentior';'unknown':'unklar';),' ')}" style="${ask('Ort der Korrektur',combobox,('supralinear':'über der Zeile';'marginal':'am Rand';'inline':'innerhalb der Zeile';),' ')}" copyOf="${xpath_eval(concat('#', normalize-space(./ancestor-or-self::body/descendant::lem[@synch='linkvar']/@xml:id)))}"/></String>
+																<String> &lt;rdg xmlns="http://www.tei-c.org/ns/1.0" varSeq="${ask('Position der Variante in Reihenfolge der Korrektur',combobox,('2':'erste Korrektur';'3':'zweite Korrektur';'4':'dritte Korrektur';'5':'vierte Korrektur';),' ')}" hand="${ask('Urheber der Variante/Korrektur',combobox,('#m1':'Schreiber';'#m2':'Korrektor 1';'#m3':'Korrektor 2';'#m4':'Korrektor 3';'#m5':'Korrektor 4';'#mr':'manus recentior';'unknown':'unklar';),' ')}" style="${ask('Ort der Korrektur',combobox,('supralinear':'über der Zeile';'marginal':'am Rand';'inline':'innerhalb der Zeile';),' ')}" copyOf="${xpath_eval(concat('#', normalize-space(./ancestor-or-self::body/descendant::lem[@synch='linkvar']/@xml:id)))}"/></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -25101,7 +25101,7 @@ ANT_lem_rdg[@copyOf] -2_wip</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String> &lt;rdg xmlns="http://www.tei-c.org/ns/1.0" varSeq="${ask('Position der Variante in Reihenfolge der Korrektur',combobox,('2':'erste Korrektur';'3':'zweite Korrektur';'4':'dritte Korrektur';'5':'vierte Korrektur';),' ')}" hand="${ask('Urheber der Variante/Korrektur',combobox,('m1':'Schreiber';'m2':'Korrektor 1';'m3':'Korrektor 2';'m4':'Korrektor 3';'m5':'Korrektor 4';'mr':'manus recentior';'unknown':'unklar';),' ')}" style="${ask('Ort der Korrektur',combobox,('supralinear':'über der Zeile';'marginal':'am Rand';'inline':'innerhalb der Zeile';),' ')}" copyOf="${xpath_eval(concat('#', normalize-space(./ancestor-or-self::body/descendant::rdg[@synch='linkvar']/@xml:id)))}"/></String>
+																<String> &lt;rdg xmlns="http://www.tei-c.org/ns/1.0" varSeq="${ask('Position der Variante in Reihenfolge der Korrektur',combobox,('2':'erste Korrektur';'3':'zweite Korrektur';'4':'dritte Korrektur';'5':'vierte Korrektur';),' ')}" hand="${ask('Urheber der Variante/Korrektur',combobox,('#m1':'Schreiber';'#m2':'Korrektor 1';'#m3':'Korrektor 2';'#m4':'Korrektor 3';'#m5':'Korrektor 4';'#mr':'manus recentior';'unknown':'unklar';),' ')}" style="${ask('Ort der Korrektur',combobox,('supralinear':'über der Zeile';'marginal':'am Rand';'inline':'innerhalb der Zeile';),' ')}" copyOf="${xpath_eval(concat('#', normalize-space(./ancestor-or-self::body/descendant::rdg[@synch='linkvar']/@xml:id)))}"/></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
