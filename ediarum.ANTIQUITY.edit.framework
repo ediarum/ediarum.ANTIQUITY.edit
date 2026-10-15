@@ -15139,7 +15139,7 @@ ANT_addition_2</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::rdg and //TEI[@telota:doctype='edition']</String>
+														<String>ancestor-or-self::*[self::rdg or self::lem] and //TEI[@telota:doctype='edition']</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -15150,7 +15150,7 @@ hand</String>
 															</entry>
 															<entry>
 																<String>elementLocations</String>
-																<String></String>
+																<String>ancestor-or-self::*[self::rdg or self::lem][1]</String>
 															</entry>
 															<entry>
 																<String>removeIfEmpty</String>
@@ -15165,17 +15165,6 @@ ${ask('Urheber der Variante/Korrektur',combobox,('m1':'Schreiber';'m2':'Korrekto
 													</field>
 													<field name="operationID">
 														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
-													</field>
-												</actionMode>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::rdg and //TEI[@telota:doctype='edition']</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap/>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.tei.id.TEIP5ConfigureAutoIDElementsOperation</String>
 													</field>
 												</actionMode>
 											</actionMode-array>
@@ -23110,7 +23099,7 @@ ANT_@[remove]</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::rdg and //TEI[@telota:doctype='edition']</String>
+														<String>ancestor-or-self::*[self::rdg or self::lem] and //TEI[@telota:doctype='edition']</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -23120,7 +23109,7 @@ ANT_@[remove]</String>
 															</entry>
 															<entry>
 																<String>elementLocations</String>
-																<String></String>
+																<String>ancestor-or-self::*[self::rdg or self::lem][1]</String>
 															</entry>
 															<entry>
 																<String>values</String>
@@ -23937,7 +23926,7 @@ ANT_@[remove]</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::rdg and //TEI[@telota:doctype='edition']</String>
+														<String>ancestor-or-self::*[self::rdg or self::lem] and //TEI[@telota:doctype='edition']</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -23947,7 +23936,7 @@ ANT_@[remove]</String>
 															</entry>
 															<entry>
 																<String>elementLocations</String>
-																<String></String>
+																<String>ancestor-or-self::*[self::rdg or self::lem][1]</String>
 															</entry>
 															<entry>
 																<String>values</String>
@@ -32468,6 +32457,35 @@ ANT_writingSession[@n]</String>
 																<null/>
 															</field>
 														</menu>
+													</menuEntry-array>
+												</field>
+												<field name="context">
+													<null/>
+												</field>
+											</menu>
+											<menuSeparator/>
+											<menu>
+												<field name="label">
+													<String>Größere Korrekturen durch Schreiber</String>
+												</field>
+												<field name="accessKey">
+													<String></String>
+												</field>
+												<field name="iconPath">
+													<String></String>
+												</field>
+												<field name="menuEntriesDescriptorList">
+													<menuEntry-array>
+														<menuItem>
+															<field name="actionID">
+																<String>ANT_rdg[@varSeq]_new</String>
+															</field>
+														</menuItem>
+														<menuItem>
+															<field name="actionID">
+																<String>ANT_rdg[@hand]</String>
+															</field>
+														</menuItem>
 													</menuEntry-array>
 												</field>
 												<field name="context">

@@ -2039,82 +2039,98 @@ app[type="variants"] rdg[resp]:after {
 
 /* Ergänzungen für varSeq und hand */
 
-app[type="variants"] rdg[varSeq]:after {
-  content: " "attr(varSeq)". Fassung) ";
+app[type="variants"] rdg[varSeq]:after,
+app[type="variants"] lem[varSeq]:after {
+  content: " ("attr(varSeq)". Fassung) ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[wit][source][resp][varSeq]:after {
+app[type="variants"] rdg[wit][source][resp][varSeq]:after,
+app[type="variants"] lem[wit][source][resp][varSeq]:after {
   content: " (" attr(wit)"; " attr(source) attr(resp)"; "attr(varSeq)". Fassung) ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[wit][source][varSeq]:after {
+app[type="variants"] rdg[wit][source][varSeq]:after,
+app[type="variants"] lem[wit][source][varSeq]:after {
   content: " (" attr(wit)"; " attr(source)"; "attr(varSeq)". Fassung) ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[wit][resp][varSeq]:after {
+app[type="variants"] rdg[wit][resp][varSeq]:after,
+app[type="variants"] lem[wit][resp][varSeq]:after {
   content: " (" attr(wit)"; " attr(resp)"; "attr(varSeq)". Fassung) ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[source][resp][varSeq]:after {
+app[type="variants"] rdg[source][resp][varSeq]:after,
+app[type="variants"] lem[source][resp][varSeq]:after {
   content: " (" attr(resp)"; " attr(source)"; "attr(varSeq)". Fassung) ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[wit][varSeq]:after {
+app[type="variants"] rdg[wit][varSeq]:after,
+app[type="variants"] lem[wit][varSeq]:after {
   content: " (" attr(wit)"; "attr(varSeq)". Fassung) ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[source][varSeq]:after {
+app[type="variants"] rdg[source][varSeq]:after,
+app[type="variants"] lem[source][varSeq]:after {
   content: " (" attr(source)"; "attr(varSeq)". Fassung) ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[resp][varSeq]:after {
+app[type="variants"] rdg[resp][varSeq]:after,
+app[type="variants"] lem[resp][varSeq]:after {
   content: " (" attr(resp)"; "attr(varSeq)". Fassung) ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[wit][source][resp][varSeq][hand]:after {
+app[type="variants"] rdg[wit][source][resp][varSeq][hand]:after,
+app[type="variants"] lem[wit][source][resp][varSeq][hand]:after {
   content: " (" attr(wit)"; " attr(source) attr(resp)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[wit][source][varSeq][hand]:after {
+app[type="variants"] rdg[wit][source][varSeq][hand]:after,
+app[type="variants"] lem[wit][source][varSeq][hand]:after {
   content: " (" attr(wit)"; " attr(source)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[wit][resp][varSeq][hand]:after {
+app[type="variants"] rdg[wit][resp][varSeq][hand]:after,
+app[type="variants"] lem[wit][resp][varSeq][hand]:after {
   content: " (" attr(wit)"; " attr(resp)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[source][resp][varSeq][hand]:after {
+app[type="variants"] rdg[source][resp][varSeq][hand]:after,
+app[type="variants"] lem[source][resp][varSeq][hand]:after {
   content: " (" attr(resp)"; " attr(source)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[wit][varSeq][hand]:after {
+app[type="variants"] rdg[wit][varSeq][hand]:after,
+app[type="variants"] lem[wit][varSeq][hand]:after {
   content: " (" attr(wit)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[source][varSeq][hand]:after {
+app[type="variants"] rdg[source][varSeq][hand]:after,
+app[type="variants"] lem[source][varSeq][hand]:after {
   content: " (" attr(source)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[resp][varSeq][hand]:after {
+app[type="variants"] rdg[resp][varSeq][hand]:after,
+app[type="variants"] lem[resp][varSeq][hand]:after {
   content: " (" attr(resp)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[varSeq][hand]:after {
+app[type="variants"] rdg[varSeq][hand]:after,
+app[type="variants"] lem[varSeq][hand]:after {
   content: " ("attr(varSeq)". Fassung, " attr(hand) ") ";
   font-size: 81%;
 }
