@@ -178,6 +178,8 @@ rdg[type="lacunam_indicavit"],
 /* Korrektur durch Schreiber/Korrektor */
 rdg[varSeq="1"][hand][style],
 rdg[varSeq="2"][hand][style],
+lem[varSeq="1"][hand][style],
+lem[varSeq="2"][hand][style],
 /* Konjektur */
 lem[type="conjecture"],
 rdg[type="conjecture"],
