@@ -33,6 +33,12 @@ along with ediarum.ANTIQUITY.edit. If not, see <http://www.gnu.org/licenses/>.
     font-weight: normal;
 }
 
+@font-face{
+    font-family: "Estrangelo Edessa";
+    src: url("../fonts/SyrCOMEdessa.otf");
+    font-weight: normal;
+}
+
 oxy|processing-instruction{
     visibility:-oxy-collapse-text;
     -oxy-display-tags: none;
@@ -1350,6 +1356,10 @@ div[xml|lang]:before{
 div[xml|lang="syc"]{
 	direction: rtl;
     display: block;
+    font-family: "Estrangelo Edessa";
+}
+
+div[xml|lang="syc"] * {
     font-family: "Estrangelo Edessa";
 }
 
