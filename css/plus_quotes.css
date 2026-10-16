@@ -71,6 +71,11 @@ ref[cRef]:after {
   font-size: 0.9em;
 }
 
+ref[cRef] + ref[cRef]:before {
+    content: " ";
+    font-size: 0.9em;
+}
+
 
 TEI[telota|doctype="edition"] cit{
     background-color: #CBCF8F;

@@ -732,6 +732,11 @@ ref[cRef]:after {
   font-size: 0.9em;
 }
 
+ref[cRef] + ref[cRef]:before {
+    content: " ";
+    font-size: 0.9em;
+}
+
 /*
 listWit[n='textWitnesses'] listWit witness{
     content: oxy_xpath(oxy_concat("string-join(//listWit[@n='textWitnesses']/witness[contains('",attr("sameAs"),"',@xml:id)]/idno[@type='siglum']/string(), ' ')")) " ";
