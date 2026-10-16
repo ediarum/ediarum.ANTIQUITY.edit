@@ -21702,10 +21702,10 @@ ANT_@cRef-Stellenangabe</String>
 											<String>ANT_quote_add_ref</String>
 										</field>
 										<field name="name">
-											<String>ref hinzufügen</String>
+											<String>Stellenangabe ergänzen</String>
 										</field>
 										<field name="description">
-											<String>Ein ref-Element wird am Ende des quote- oder seg-Elements eingefügt</String>
+											<String>Fügt eine weitere Stellenangabe am Ende des Zitats, der Anspielung, Simile oder Quelle ein | &lt;ref decls="" cRef="">.</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -28670,13 +28670,13 @@ ANT_writingSession[@n]</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>ANT_quote_add_ref - Kopie</String>
+											<String>ANT_ref_edit</String>
 										</field>
 										<field name="name">
-											<String>Stellenangabe ergänzen</String>
+											<String>Stellenangabe bearbeiten</String>
 										</field>
 										<field name="description">
-											<String>Ergänzt die Stellenangabe für ein (Bibel-)Zitat oder eine Anspielung | &lt;ref decls="" cRef=""></String>
+											<String>Bearbeitet eine Stellenangabe für ein (Bibel-)Zitat oder eine Anspielung | &lt;ref decls="" cRef=""></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -32589,7 +32589,12 @@ ANT_writingSession[@n]</String>
 											<menuSeparator/>
 											<menuItem>
 												<field name="actionID">
-													<String>ANT_quote_add_ref - Kopie</String>
+													<String>ANT_ref_edit</String>
+												</field>
+											</menuItem>
+											<menuItem>
+												<field name="actionID">
+													<String>ANT_quote_add_ref</String>
 												</field>
 											</menuItem>
 											<menuSeparator/>
@@ -33559,12 +33564,18 @@ ANT_writingSession[@n]</String>
 															</toolbarItem>
 															<toolbarItem>
 																<field name="actionID">
-																	<String>ANT_quote_add_ref - Kopie</String>
+																	<String>ANT_seg[@type=insertion]</String>
+																</field>
+															</toolbarItem>
+															<toolbarSeparator/>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_ref_edit</String>
 																</field>
 															</toolbarItem>
 															<toolbarItem>
 																<field name="actionID">
-																	<String>ANT_seg[@type=insertion]</String>
+																	<String>ANT_quote_add_ref</String>
 																</field>
 															</toolbarItem>
 															<toolbarSeparator/>
