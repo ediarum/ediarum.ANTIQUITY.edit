@@ -20140,6 +20140,10 @@ ANT_speaker</String>
 																<String>${currentFileURL}</String>
 															</entry>
 															<entry>
+																<String>dialogTitle</String>
+																<String>Verantwortliche Person der Bearbeitung</String>
+															</entry>
+															<entry>
 																<String>element</String>
 																<String>&lt;change xmlns="http://www.tei-c.org/ns/1.0" when="${date(yyyy-MM-dd)}" who="$ITEMS">&lt;/change></String>
 															</entry>
@@ -20173,7 +20177,7 @@ ANT_speaker</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:fileDesc/tei:titleStmt//tei:respStmt/tei:persName</String>
+																<String>//tei:fileDesc/tei:titleStmt//tei:persName[parent::tei:respStmt or parent::tei:editor]</String>
 															</entry>
 															<entry>
 																<String>schemaAware</String>
@@ -20196,6 +20200,10 @@ ANT_speaker</String>
 																<String>${currentFileURL}</String>
 															</entry>
 															<entry>
+																<String>dialogTitle</String>
+																<String>Verantwortliche Person der Bearbeitung</String>
+															</entry>
+															<entry>
 																<String>element</String>
 																<String>&lt;change xmlns="http://www.tei-c.org/ns/1.0" when="${date(yyyy-MM-dd)}" who="$ITEMS">&lt;/change></String>
 															</entry>
@@ -20229,7 +20237,7 @@ ANT_speaker</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:fileDesc/tei:titleStmt//tei:editor/tei:persName</String>
+																<String>//tei:fileDesc/tei:titleStmt//tei:persName[parent::tei:respStmt or parent::tei:editor]</String>
 															</entry>
 															<entry>
 																<String>schemaAware</String>
@@ -20361,6 +20369,10 @@ revisionDesc[2]</String>
 																<String>$ITEMS</String>
 															</entry>
 															<entry>
+																<String>dialog title</String>
+																<String>Verantwortliche Person für Änderung/Freigabe</String>
+															</entry>
+															<entry>
 																<String>item rendering</String>
 																<String>$XPATH{.}</String>
 															</entry>
@@ -20382,7 +20394,7 @@ revisionDesc[2]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:fileDesc/tei:titleStmt//tei:respStmt/tei:persName</String>
+																<String>//tei:fileDesc/tei:titleStmt//tei:persName[parent::tei:respStmt or parent::tei:editor]</String>
 															</entry>
 															<entry>
 																<String>xpath to element of the attribute</String>
@@ -20807,7 +20819,7 @@ ANT_[who]</String>
 															</entry>
 															<entry>
 																<String>dialogTitle</String>
-																<String>Verantworliche Person für Kommentar auswählen</String>
+																<String>Verfasser:in des Kommentars auswählen</String>
 															</entry>
 															<entry>
 																<String>element</String>
@@ -20843,7 +20855,7 @@ ANT_[who]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:fileDesc/tei:titleStmt//tei:respStmt/tei:persName</String>
+																<String>//tei:fileDesc/tei:titleStmt//tei:persName[parent::tei:respStmt or parent::tei:editor]</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -27687,6 +27699,10 @@ ANT_writingSession[@n]</String>
 																<String>#$ITEMS</String>
 															</entry>
 															<entry>
+																<String>dialog title</String>
+																<String>Verfasser:in des Kommentars auswählen</String>
+															</entry>
+															<entry>
 																<String>item rendering</String>
 																<String>$XPATH{.}</String>
 															</entry>
@@ -27708,7 +27724,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:fileDesc/tei:titleStmt//tei:respStmt/tei:persName</String>
+																<String>//tei:fileDesc/tei:titleStmt//tei:persName[parent::tei:respStmt or parent::tei:editor]</String>
 															</entry>
 															<entry>
 																<String>xpath to element of the attribute</String>
@@ -27739,6 +27755,10 @@ ANT_writingSession[@n]</String>
 																<String>#$ITEMS</String>
 															</entry>
 															<entry>
+																<String>dialog title</String>
+																<String>Verfasser:in des Kommentars auswählen</String>
+															</entry>
+															<entry>
 																<String>item rendering</String>
 																<String>$XPATH{.}</String>
 															</entry>
@@ -27760,7 +27780,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>node</String>
-																<String>//tei:fileDesc/tei:titleStmt//tei:respStmt/tei:persName</String>
+																<String>//tei:fileDesc/tei:titleStmt//tei:persName[parent::tei:respStmt or parent::tei:editor]</String>
 															</entry>
 															<entry>
 																<String>xpath to element of the attribute</String>
