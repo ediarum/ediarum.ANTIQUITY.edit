@@ -8351,7 +8351,7 @@ ANT_remove_attributes</String>
 															</entry>
 															<entry>
 																<String>xpathLocation</String>
-																<String>//persName[@xml:id=ancestor::TEI//revisionDesc/@who]/parent::respStmt/resp</String>
+																<String>//titleStmt//*[(self::resp and parent::respStmt) or (self::roleName and parent::editor)][../persName/@xml:id = //revisionDesc/@who]</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -20559,7 +20559,7 @@ ANT_delete_helperStructure_script</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String></String>
+														<String>self::resp or self::roleName</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>

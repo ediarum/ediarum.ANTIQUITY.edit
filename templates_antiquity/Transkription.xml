@@ -145,7 +145,7 @@
     </profileDesc>
     <revisionDesc status="draft">
       <listChange>
-        <change when="${date(yyyy-MM-dd)}" who="${answer(@editor)}">Created new record</change>
+        <change when="${date(yyyy-MM-dd)}" who="#${answer(@editor)}">Created new record</change>
       </listChange>
     </revisionDesc>
   </teiHeader>
