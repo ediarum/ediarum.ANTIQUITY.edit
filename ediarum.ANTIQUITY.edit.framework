@@ -21705,7 +21705,7 @@ ANT_@cRef-Stellenangabe</String>
 											<String>Stellenangabe ergänzen</String>
 										</field>
 										<field name="description">
-											<String>Fügt eine weitere Stellenangabe am Ende des Zitats, der Anspielung, Simile oder Quelle ein | &lt;ref decls="" cRef="">.</String>
+											<String>Fügt eine weitere Stellenangabe am Ende des Zitats, der Anspielung, Simile, Quelle oder Testimoniums ein | &lt;ref decls="" cRef="">.</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -21781,6 +21781,25 @@ ANT_quote_add_ref_4</String>
 												<actionMode>
 													<field name="xpathCondition">
 														<String>ancestor-or-self::seg[@type="source"]  and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>actionIDs</String>
+																<String>ANT_quote_add_ref_1
+ANT_quote_add_ref_2
+ANT_quote_add_ref_3
+ANT_quote_add_ref_4</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::seg[@type="testimonium"]  and //TEI[@telota:doctype='edition']</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -31870,6 +31889,99 @@ ANT_writingSession[@n]</String>
 											<Boolean>false</Boolean>
 										</field>
 									</action>
+									<action>
+										<field name="id">
+											<String>ANT_seg[@type=testimonium]_1</String>
+										</field>
+										<field name="name">
+											<String>Teil einer Multiple Action</String>
+										</field>
+										<field name="description">
+											<String></String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>oxy:allows-child-element("seg")  and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;seg xmlns="http://www.tei-c.org/ns/1.0" type="testimonium"/></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_seg[@type=testimonium]</String>
+										</field>
+										<field name="name">
+											<String>Testimonium</String>
+										</field>
+										<field name="description">
+											<String>Ausgewählter Text wird als Testimonium (späteres, sekundäres Zeugnis für den Text) markiert | setzt &lt;seg type="testimonium"> mit &lt;ref decls="" cRef=""></String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>oxy:allows-child-element("seg")  and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>actionIDs</String>
+																<String>ANT_seg[@type=testimonium]_1
+ANT_quote_add_ref</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
 								</action-array>
 							</field>
 							<field name="menubarDescriptor">
@@ -33621,6 +33733,11 @@ ANT_writingSession[@n]</String>
 															<toolbarItem>
 																<field name="actionID">
 																	<String>ANT_seg[@type=source]</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_seg[@type=testimonium]</String>
 																</field>
 															</toolbarItem>
 															<toolbarSeparator/>

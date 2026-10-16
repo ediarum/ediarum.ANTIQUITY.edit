@@ -474,12 +474,13 @@ TEI[telota|doctype="edition"] quote:after{
 TEI[telota|doctype="edition"] seg[type="psq"]:after,
 TEI[telota|doctype="edition"] seg[type="allusion"]:after,
 TEI[telota|doctype="edition"] seg[type="similar"]:after,
-TEI[telota|doctype="edition"] seg[type="source"]:after{
+TEI[telota|doctype="edition"] seg[type="source"]:after,
+TEI[telota|doctype="edition"] seg[type="testimonium"]:after{
         content: " (" 
         oxy_popup(
             edit, "@type", 
-            values, "psq, allusion, similar, source", 
-            labels, "Pseudo-Zitat, Anspielung, Simile, Quelle",
+            values, "psq, allusion, similar, source, testimonium", 
+            labels, "Pseudo-Zitat, Anspielung, Simile, Quelle, Testimonium",
             resultSeparator, " ", 
             columns, 6, 
             selectionMode, "single",
