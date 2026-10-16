@@ -44,7 +44,8 @@ TEI[telota|doctype="edition"] cit quote,
 TEI[telota|doctype="edition"] seg[type="psq"],
 TEI[telota|doctype="edition"] seg[type="allusion"],
 TEI[telota|doctype="edition"] seg[type="similar"],
-TEI[telota|doctype="edition"] seg[type="source"]
+TEI[telota|doctype="edition"] seg[type="source"],
+TEI[telota|doctype="edition"] seg[type="testimonium"]
 {
     background-color:transparent;
 }

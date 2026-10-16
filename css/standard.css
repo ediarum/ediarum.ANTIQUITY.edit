@@ -1704,7 +1704,8 @@ TEI[telota|doctype="edition"] cit quote,
 TEI[telota|doctype="edition"] seg[type="psq"],
 TEI[telota|doctype="edition"] seg[type="allusion"],
 TEI[telota|doctype="edition"] seg[type="similar"],
-TEI[telota|doctype="edition"] seg[type="source"]
+TEI[telota|doctype="edition"] seg[type="source"],
+TEI[telota|doctype="edition"] seg[type="testimonium"]
 {
     background-color:#ffee93;
     padding-left: 10px; 
@@ -1755,6 +1756,10 @@ TEI[telota|doctype="edition"] seg[type="similar"]{
 
 TEI[telota|doctype="edition"] seg[type="source"]{
     -oxy-placeholder-content:"[Text der Quelle eintragen]"
+}
+
+TEI[telota|doctype="edition"] seg[type="testimonium"]{
+    -oxy-placeholder-content:"[Text des Testimoniums eintragen]"
 }
 
 /* direkte Rede */
