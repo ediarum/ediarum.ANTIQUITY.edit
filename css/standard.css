@@ -2171,6 +2171,20 @@ app[type="variants"] note{
     background-color: #D6D2C2;
 }
 
+/* Inhaltlicher Kommentar */
+
+text note[type='commentary']{
+    -oxy-placeholder-content:"[Kommentar]";
+    -oxy-show-placeholder:always;
+    color: #2C3E42;
+    background-color: #C2D2D6;
+}
+
+text note[type='commentary']:before{
+    content:" [Kommentar] ";
+    font-size: 81%;
+}
+
 witDetail {
     -oxy-display-tags: none;
 }
