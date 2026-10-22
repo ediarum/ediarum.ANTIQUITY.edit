@@ -20809,7 +20809,7 @@ ANT_[who]</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::app[@type="variants"][not(note[not(@corresp)])]</String>
+														<String>ancestor-or-self::app[@type="variants"][not(note[not(@corresp)][not(@type)])]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -20865,7 +20865,7 @@ ANT_[who]</String>
 												</actionMode>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>ancestor-or-self::app[@type="variants"][1][not(note[not(@corresp)])]</String>
+														<String>ancestor-or-self::app[@type="variants"][1][not(note[not(@corresp)][not(@type)])]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -32096,6 +32096,92 @@ ANT_quote_add_ref</String>
 											<Boolean>false</Boolean>
 										</field>
 									</action>
+									<action>
+										<field name="id">
+											<String>ANT_note[commentary]</String>
+										</field>
+										<field name="name">
+											<String>Inhaltlicher Kommentar</String>
+										</field>
+										<field name="description">
+											<String>Kurzen inhaltlichen Kommentar einfügen | &lt;note type="commentary" resp="Personen_ID"></String>
+										</field>
+										<field name="largeIconPath">
+											<String>${framework}/icons/comment.gif</String>
+										</field>
+										<field name="smallIconPath">
+											<String>${framework}/icons/comment16.gif</String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::text and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>URL</String>
+																<String>${currentFileURL}</String>
+															</entry>
+															<entry>
+																<String>dialogTitle</String>
+																<String>Verfasser:in des Kommentars auswählen</String>
+															</entry>
+															<entry>
+																<String>element</String>
+																<String>&lt;note xmlns="http://www.tei-c.org/ns/1.0" type="commentary" resp="#$ITEMS"/></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String></String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as last child</String>
+															</entry>
+															<entry>
+																<String>item rendering</String>
+																<String>$XPATH{.}</String>
+															</entry>
+															<entry>
+																<String>item separator</String>
+																<String> </String>
+															</entry>
+															<entry>
+																<String>item variable</String>
+																<String>$XPATH{@xml:id}</String>
+															</entry>
+															<entry>
+																<String>multiple selection</String>
+																<String>false</String>
+															</entry>
+															<entry>
+																<String>namespaces</String>
+																<String>tei:http://www.tei-c.org/ns/1.0</String>
+															</entry>
+															<entry>
+																<String>node</String>
+																<String>//tei:fileDesc/tei:titleStmt//tei:persName[parent::tei:respStmt or parent::tei:editor]</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>org.bbaw.telota.ediarum.RegisterInsertFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
 								</action-array>
 							</field>
 							<field name="menubarDescriptor">
@@ -32521,6 +32607,11 @@ ANT_quote_add_ref</String>
 													<null/>
 												</field>
 											</menu>
+											<menuItem>
+												<field name="actionID">
+													<String>ANT_note[commentary]</String>
+												</field>
+											</menuItem>
 											<menuSeparator/>
 											<menu>
 												<field name="label">
@@ -33188,6 +33279,11 @@ ANT_quote_add_ref</String>
 													</toolbarEntry-array>
 												</field>
 											</toolbar>
+											<toolbarItem>
+												<field name="actionID">
+													<String>ANT_note[commentary]</String>
+												</field>
+											</toolbarItem>
 											<toolbarSeparator/>
 										</toolbarEntry-array>
 									</field>
