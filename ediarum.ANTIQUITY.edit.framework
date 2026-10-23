@@ -7629,7 +7629,7 @@ ANT_handNote_count</String>
 											<String>Korrektur durch Schreiber</String>
 										</field>
 										<field name="description">
-											<String>Getilgtes Wort mit gleichzeitiger Korrektur durch den Schreiber im Manuskript | setzt &lt;subst> mit &lt;del rend="overwrite | strikethrough | erasure | expunction | unmarked | marker"> und &lt;add place="above | inline | margin"> in Transkription; &lt;subst> mit &lt;del> und &lt;add place="above | inline | margin" hand="#m1 | #m2 | ..."> in Edition</String>
+											<String>Getilgtes Wort mit gleichzeitiger Korrektur durch den Schreiber im Manuskript | setzt &lt;subst> mit &lt;del rend="overwrite | strikethrough | erasure | expunction | unmarked | marker"> und &lt;add place="above | below | inline | margin"> in Transkription; &lt;subst> mit &lt;del> und &lt;add place="above | below | inline | margin" hand="#m1 | #m2 | ..."> in Edition</String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/del_overwrite.gif</String>
@@ -7653,7 +7653,7 @@ ANT_handNote_count</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;subst xmlns="http://www.tei-c.org/ns/1.0">&lt;del rend="${ask('Art der Streichung', combobox, ('overwrite':'Tilgung durch Überschreibung des ursprünglichen Textes';'strikethrough':'Tilgung durch Streichung';'erasure':'Tilgung durch Radieren';'expunction':'Tilgung durch Punkte (unter dem Text)';'unmarked':'Der zu ersetzende Text ist überhaupt nicht explizit markiert';'marker':'Der zu ersetzende Text ist mit einem Zeichen, z.B. einem Obelus o.ä., markiert';), 'strikethrough')}" >${selection}&lt;/del>&lt;add place="${ask('Art der Hinzufügung', combobox, ('above':'über der Zeile eingetragen';'inline':'innerhalb der Zeile eingetragen';'margin':'am Rand eingetragen';), 'above')}">${caret}&lt;/add>&lt;/subst></String>
+																<String>&lt;subst xmlns="http://www.tei-c.org/ns/1.0">&lt;del rend="${ask('Art der Streichung', combobox, ('overwrite':'Tilgung durch Überschreibung des ursprünglichen Textes';'strikethrough':'Tilgung durch Streichung';'erasure':'Tilgung durch Radieren';'expunction':'Tilgung durch Punkte (unter dem Text)';'unmarked':'Der zu ersetzende Text ist überhaupt nicht explizit markiert';'marker':'Der zu ersetzende Text ist mit einem Zeichen, z.B. einem Obelus o.ä., markiert';), 'strikethrough')}" >${selection}&lt;/del>&lt;add place="${ask('Art der Hinzufügung', combobox, ('above':'über der Zeile eingetragen';'below':'unter der Zeile eingetragen';'inline':'innerhalb der Zeile eingetragen';'margin':'am Rand eingetragen';), 'above')}">${caret}&lt;/add>&lt;/subst></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -7669,7 +7669,7 @@ ANT_handNote_count</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;subst xmlns="http://www.tei-c.org/ns/1.0">&lt;del>${caret}&lt;/del>&lt;add place="${ask('Art der Hinzufügung', combobox, ('above':'über der Zeile eingetragen';'inline':'innerhalb der Zeile eingetragen';'margin':'am Rand eingetragen';), 'above')}" hand="${ask('Urheber der Korrektur',combobox,('#m1':'Schreiber';'#m2':'Korrektor 1';'#m3':'Korrektor 2';'#m4':'Korrektor 3';'#m5':'Korrektor 4';'#mr':'manus recentior';'unknown':'unklar';),' ')}">${selection}&lt;/add>&lt;/subst></String>
+																<String>&lt;subst xmlns="http://www.tei-c.org/ns/1.0">&lt;del>${caret}&lt;/del>&lt;add place="${ask('Art der Hinzufügung', combobox, ('above':'über der Zeile eingetragen';'below':'unter der Zeile eingetragen';'inline':'innerhalb der Zeile eingetragen';'margin':'am Rand eingetragen';), 'above')}" hand="${ask('Urheber der Korrektur',combobox,('#m1':'Schreiber';'#m2':'Korrektor 1';'#m3':'Korrektor 2';'#m4':'Korrektor 3';'#m5':'Korrektor 4';'#mr':'manus recentior';'unknown':'unklar';),' ')}">${selection}&lt;/add>&lt;/subst></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -7715,7 +7715,7 @@ ANT_handNote_count</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;add xmlns="http://www.tei-c.org/ns/1.0" place="${ask('Art der Hinzufügung', combobox, ('above':'über der Zeile eingetragen';'inline':'innerhalb der Zeile eingetragen';'margin':'am Rand eingetragen';), 'inline')}" /></String>
+																<String>&lt;add xmlns="http://www.tei-c.org/ns/1.0" place="${ask('Art der Hinzufügung', combobox, ('above':'über der Zeile eingetragen';'below':'unter der Zeile eingetragen';'inline':'innerhalb der Zeile eingetragen';'margin':'am Rand eingetragen';), 'inline')}" /></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -7731,7 +7731,7 @@ ANT_handNote_count</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;add xmlns="http://www.tei-c.org/ns/1.0" place="${ask('Art der Hinzufügung', combobox, ('above':'über der Zeile eingetragen';'inline':'innerhalb der Zeile eingetragen';'margin':'am Rand eingetragen';), 'inline')}" hand="${ask('Urheber der Hinzufügung',combobox,('#m1':'Schreiber';'#m2':'Korrektor 1';'#m3':'Korrektor 2';'#m4':'Korrektor 3';'#m5':'Korrektor 4';'#mr':'manus recentior';'unknown':'unklar';),' ')}" /></String>
+																<String>&lt;add xmlns="http://www.tei-c.org/ns/1.0" place="${ask('Art der Hinzufügung', combobox, ('above':'über der Zeile eingetragen';'below':'unter der Zeile eingetragen';'inline':'innerhalb der Zeile eingetragen';'margin':'am Rand eingetragen';), 'inline')}" hand="${ask('Urheber der Hinzufügung',combobox,('#m1':'Schreiber';'#m2':'Korrektor 1';'#m3':'Korrektor 2';'#m4':'Korrektor 3';'#m5':'Korrektor 4';'#mr':'manus recentior';'unknown':'unklar';),' ')}" /></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
