@@ -11315,7 +11315,7 @@ ANT_quote_add_ref</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;quote xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Typ des Zitats',combobox,('marked':'markiertes Zitat';'unmarked':'nicht-markiertes Zitat';'paraphrasis':'paraphrasierendes Zitat';'lemma':'Lemma-Zitat';),'marked')}"/></String>
+																<String>&lt;quote xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Typ des Zitats',combobox,('marked':'markiertes Zitat';'unmarked':'nicht-markiertes Zitat';'paraphrasis':'paraphrasierendes Zitat';),'marked')}"/></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
