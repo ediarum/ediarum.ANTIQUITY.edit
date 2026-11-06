@@ -1553,11 +1553,33 @@ g[type='four_dot_punctuation']{
 g[type='five_dot_punctuation']{
     content:"\2059";
 }
+
 g[type='greek_capital_dotted_lunate_sigma']{
     content:"\03FE";
 }
+
 g[type='greek_capital_reversed_dotted_lunate_sigma']{
     content:"\03FF";
+}
+
+g[type='greek_kai_symbol']{
+    content:"\03D7";
+}
+
+g[type='greek_numeral_sign']{
+    content:"\0374";
+}
+
+g[type='greek_lower_numeral_sign']{
+    content:"\0375";
+}
+
+g[type='greek_small_letter_archaic_koppa']{
+    content:"\03D9";
+}
+
+g[type='greek_small_letter_stigma']{
+    content:"\03DB";
 }
 
 

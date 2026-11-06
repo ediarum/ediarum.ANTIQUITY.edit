@@ -32874,7 +32874,7 @@ ANT_quote_add_ref</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>ANT_sigma</String>
+											<String>ANT_sigma_periestigmenon</String>
 										</field>
 										<field name="name">
 											<String>(Anti-)Sigma periestigmenon</String>
@@ -32905,6 +32905,236 @@ ANT_quote_add_ref</String>
 															<entry>
 																<String>fragment</String>
 																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Art des Sigmas', combobox, ('greek_capital_dotted_lunate_sigma':'Sigma periestigmenon⸏';'greek_capital_reversed_dotted_lunate_sigma':'Antisigma periestigmenon⸐';), 'greek_capital_dotted_lunate_sigma')}"/></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_kai</String>
+										</field>
+										<field name="name">
+											<String>Abkürzungszeichen für καὶ</String>
+										</field>
+										<field name="description">
+											<String>Abkürzungszeichen für καὶ (ϗ) in Handschrift auszeichnen | &lt;g type="greek_kai_symbol"/></String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::text</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="greek_kai_symbol"/></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_greek_numeral</String>
+										</field>
+										<field name="name">
+											<String>Griechisches Nummernzeichen</String>
+										</field>
+										<field name="description">
+											<String>Griechisches Nummernzeichen (ʹ) in Handschrift auszeichnen | &lt;g type="greek_numeral_sign"/></String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::text</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="greek_numeral_sign"/></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_greek_lower_numeral</String>
+										</field>
+										<field name="name">
+											<String>Griechisches unteres Nummernzeichen</String>
+										</field>
+										<field name="description">
+											<String>Griechisches unteres Nummernzeichen (͵) in Handschrift auszeichnen | &lt;g type="greek_lower_numeral_sign"/></String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::text</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="greek_lower_numeral_sign"/></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_koppa</String>
+										</field>
+										<field name="name">
+											<String>Griechischer Kleinbuchstabe archaisches Koppa</String>
+										</field>
+										<field name="description">
+											<String>Griechischer Kleinbuchstabe archaisches Koppa (ϙ) in Handschrift auszeichnen | &lt;g type="greek_small_letter_archaic_koppa"/></String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::text</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="greek_small_letter_archaic_koppa"/></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_stigma</String>
+										</field>
+										<field name="name">
+											<String>Griechischer Kleinbuchstabe Stigma</String>
+										</field>
+										<field name="description">
+											<String>Griechischer Kleinbuchstabe Stigma (ϛ) in Handschrift auszeichnen | &lt;g type="greek_small_letter_stigma"/></String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::text</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="greek_small_letter_stigma"/></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -34044,29 +34274,6 @@ ANT_quote_add_ref</String>
 											<toolbarEntry-array>
 												<toolbar>
 													<field name="id">
-														<String>Griechische Sonderzeichen</String>
-													</field>
-													<field name="type">
-														<Integer>3</Integer>
-													</field>
-													<field name="largeIconPath">
-														<String></String>
-													</field>
-													<field name="smallIconPath">
-														<String></String>
-													</field>
-													<field name="toolbarEntriesDescriptorList">
-														<toolbarEntry-array>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_sigma</String>
-																</field>
-															</toolbarItem>
-														</toolbarEntry-array>
-													</field>
-												</toolbar>
-												<toolbar>
-													<field name="id">
 														<String>Interpunktionszeichen</String>
 													</field>
 													<field name="type">
@@ -34196,7 +34403,7 @@ ANT_quote_add_ref</String>
 												</toolbar>
 												<toolbar>
 													<field name="id">
-														<String>Symbole (Unicode)</String>
+														<String>Griechische Sonderzeichen</String>
 													</field>
 													<field name="type">
 														<Integer>3</Integer>
@@ -34211,58 +34418,60 @@ ANT_quote_add_ref</String>
 														<toolbarEntry-array>
 															<toolbarItem>
 																<field name="actionID">
-																	<String>ANT_g[diple]</String>
+																	<String>ANT_sigma_periestigmenon</String>
 																</field>
 															</toolbarItem>
 															<toolbarItem>
 																<field name="actionID">
-																	<String>ANT_g[paragraphos]</String>
-																</field>
-															</toolbarItem>
-															<toolbarSeparator/>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_symbol_symbols_01</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_symbol_symbols_02</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_symbol_symbols_03</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_symbol_symbols_04</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_symbol_symbols_05</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_symbol_symbols_06</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_symbol_symbols_07</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_symbol_symbols_08</String>
+																	<String>ANT_kai</String>
 																</field>
 															</toolbarItem>
 														</toolbarEntry-array>
 													</field>
 												</toolbar>
+												<toolbar>
+													<field name="id">
+														<String>Griechische Zahlzeichen</String>
+													</field>
+													<field name="type">
+														<Integer>3</Integer>
+													</field>
+													<field name="largeIconPath">
+														<String></String>
+													</field>
+													<field name="smallIconPath">
+														<String></String>
+													</field>
+													<field name="toolbarEntriesDescriptorList">
+														<toolbarEntry-array>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_greek_numeral</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_greek_lower_numeral</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_koppa</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_stigma</String>
+																</field>
+															</toolbarItem>
+														</toolbarEntry-array>
+													</field>
+												</toolbar>
+												<toolbarItem>
+													<field name="actionID">
+														<String>ANT_symbol_symbols_01</String>
+													</field>
+												</toolbarItem>
 											</toolbarEntry-array>
 										</field>
 									</toolbar>
