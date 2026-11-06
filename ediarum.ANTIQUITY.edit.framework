@@ -34454,16 +34454,6 @@ ANT_quote_add_ref</String>
 																	<String>ANT_greek_lower_numeral</String>
 																</field>
 															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_koppa</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_stigma</String>
-																</field>
-															</toolbarItem>
 														</toolbarEntry-array>
 													</field>
 												</toolbar>
@@ -34599,7 +34589,6 @@ ANT_quote_add_ref</String>
 														<String>website</String>
 													</field>
 												</toolbarItem>
-												<toolbarSeparator/>
 											</toolbarEntry-array>
 										</field>
 									</toolbar>
@@ -34623,7 +34612,6 @@ ANT_quote_add_ref</String>
 														<String>ediarum_manual</String>
 													</field>
 												</toolbarItem>
-												<toolbarSeparator/>
 											</toolbarEntry-array>
 										</field>
 									</toolbar>
