@@ -28122,89 +28122,6 @@ ANT_writingSession[@n]</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>PTA_change_lem_to_rdg_2_no_export</String>
-										</field>
-										<field name="name">
-											<String>XSLT-Skript zur Änderung von lem zu rdg</String>
-										</field>
-										<field name="description">
-											<String>Teil einer Multiple Action</String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<null/>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String></String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>caretPosition</String>
-																<String>Preserve</String>
-															</entry>
-															<entry>
-																<String>script</String>
-																<String>&lt;stylesheet xmlns:tei="http://www.tei-c.org/ns/1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://www.w3.org/1999/XSL/Transform" xpath-default-namespace="http://www.tei-c.org/ns/1.0" exclude-result-prefixes="tei xs" version="3.0">
-    
-    &lt;variable name="target_rdg">${ask('Nach welcher Variante einfügen?',combobox, (${xpath_eval( 
-    for $rdg in ./ancestor::TEI/descendant::app[child::lem[@synch="change_to_rdg"]]/child::rdg 
-    return "'" || count($rdg/preceding-sibling::*) + 1 || "':'" || concat('rdg ', if ($rdg/@wit) then concat('wit="', $rdg/@wit, '"') else if ($rdg/@source) then concat('source="', $rdg/@source, '"') else if ($rdg/@resp) then concat('resp="', $rdg/@resp, '"') else 'no-attr', ' - ', substring(normalize-space($rdg),1,10)) || "';"
-)}), 'An erster Stelle')}&lt;/variable>
-    
-    &lt;template match="node() | @*">
-        &lt;copy>
-            &lt;apply-templates select="node() | @*"/>
-        &lt;/copy>
-    &lt;/template>   
-    
-    &lt;template match="app[child::lem[@synch='change_to_rdg']]">
-        &lt;copy>
-            &lt;copy-of select="@*"/>
-            
-            &lt;copy-of select="*[position() &amp;lt;= number($target_rdg)][not(self::lem[@synch='change_to_rdg'])]"/>
-            
-            &lt;copy-of select="lem[@synch='change_to_rdg']"/>
-            
-            &lt;copy-of select="*[position() &amp;gt; number($target_rdg) or not(number($target_rdg))][not(self::lem[@synch='change_to_rdg'])]"/>
-        &lt;/copy>
-    &lt;/template>
-    
-&lt;/stylesheet></String>
-															</entry>
-															<entry>
-																<String>sourceLocation</String>
-																<String>//TEI</String>
-															</entry>
-															<entry>
-																<String>targetLocation</String>
-																<String>//TEI</String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.XSLTOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
 											<String>ANT_quote_add_ref_1</String>
 										</field>
 										<field name="name">
@@ -34060,7 +33977,9 @@ ANT_quote_add_ref</String>
 						</authorExtension>
 					</field>
 					<field name="templatesLocations">
-						<String-array/>
+						<String-array>
+							<String>${frameworkDir}/templates_antiquity</String>
+						</String-array>
 					</field>
 					<field name="xmlCatalogs">
 						<String-array/>
