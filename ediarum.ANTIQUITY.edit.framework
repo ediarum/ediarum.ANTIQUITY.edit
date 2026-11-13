@@ -34060,7 +34060,9 @@ ANT_quote_add_ref</String>
 						</authorExtension>
 					</field>
 					<field name="templatesLocations">
-						<String-array/>
+						<String-array>
+							<String>${frameworkDir}/templates_antiquity</String>
+						</String-array>
 					</field>
 					<field name="xmlCatalogs">
 						<String-array/>
