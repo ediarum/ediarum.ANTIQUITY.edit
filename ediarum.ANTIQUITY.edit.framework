@@ -32184,190 +32184,6 @@ ANT_quote_add_ref</String>
 									</action>
 									<action>
 										<field name="id">
-											<String>ANT_diple</String>
-										</field>
-										<field name="name">
-											<String>Diple</String>
-										</field>
-										<field name="description">
-											<String>Diple (einfach >, doppelt >> oder Diple periestigemene ⸖ ) in der Handschrift auszeichnen | &lt;g type="diple | double_diple | dotted_diple"/></String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<String>M3 D</String>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::text</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>fragment</String>
-																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Art der Diple', combobox, ('diple':'einfach';'doubled_diple':'doppelt'; 'dotted_diple':'periestigemene'), 'diple')}"/></String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
-											<String>ANT_obelos</String>
-										</field>
-										<field name="name">
-											<String>Obelos</String>
-										</field>
-										<field name="description">
-											<String>Obelos ⸓ in der Handschrift auszeichnen | &lt;g type="dotted_obelos"/></String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<String>M3 Y</String>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::text</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>fragment</String>
-																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="dotted_obelos"/></String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
-											<String>ANT_paragraphos</String>
-										</field>
-										<field name="name">
-											<String>Paragraphos</String>
-										</field>
-										<field name="description">
-											<String>Paragraphos ( ⸏ | ⸐ | ⸑ ) in Handschrift auszeichnen | &lt;g type="paragraphos | forked_paragraphos | reversed_forked_paragraphos/></String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<String>M3 P</String>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::text</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>fragment</String>
-																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Art des Paragraphos', combobox, ('paragraphos':'paragraphos ⸏';'forked_paragraphos':'Gegabelter Paragraphos ⸐';'reversed_forked_paragraphos':'Gespiegelter gegabelter Paragraphos ⸑';), 'paragraphos')}"/></String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
-											<String>ANT_coronis</String>
-										</field>
-										<field name="name">
-											<String>Editorische Koronis</String>
-										</field>
-										<field name="description">
-											<String>Editorische Koronis ⸎ in der Handschrift auszeichnen | &lt;g type="editorial_coronis"/></String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<String>M3 N</String>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::text</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>fragment</String>
-																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="editorial_coronis"/></String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
 											<String>ANT_hypodiastole</String>
 										</field>
 										<field name="name">
@@ -32399,604 +32215,6 @@ ANT_quote_add_ref</String>
 															<entry>
 																<String>fragment</String>
 																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="hypodiastole"/></String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
-											<String>ANT_ancora</String>
-										</field>
-										<field name="name">
-											<String>Ancora</String>
-										</field>
-										<field name="description">
-											<String>Ancora ( ⸔ | ⸕ ) in Handschrift auszeichnen | &lt;g type="downwards_ancora | upwards_ancora"/></String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<String>M3 J</String>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::text</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>fragment</String>
-																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Art der Ancora', combobox, ('downwards_ancora':'Ancora nach unten ⸔';'upwards_ancora':'Ancora nach oben ⸕';), 'downwards_ancora')}"/></String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
-											<String>ANT_asteriskos</String>
-										</field>
-										<field name="name">
-											<String>Sternchen (Asterisk)</String>
-										</field>
-										<field name="description">
-											<String>Asteriskos * in der Handschrift auszeichnen | &lt;g type="asteriskos"/></String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<String>M3 L</String>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::text</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>fragment</String>
-																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="asteriskos"/></String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
-											<String>ANT_reference_mark</String>
-										</field>
-										<field name="name">
-											<String>Verweiszeichen</String>
-										</field>
-										<field name="description">
-											<String>Verweiszeichen ※ in der Handschrift auszeichnen | &lt;g type="reference_mark"/></String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<String>M3 S</String>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::text</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>fragment</String>
-																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="reference_mark"/></String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
-											<String>ANT_four_dot_mark</String>
-										</field>
-										<field name="name">
-											<String>Vierpunktzeichen</String>
-										</field>
-										<field name="description">
-											<String>Vierpunktzeichen ⁛ in der Handschrift auszeichnen | &lt;g type="four_dot_mark"/></String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<String>M3 I</String>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::text</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>fragment</String>
-																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="four_dot_mark"/></String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
-											<String>ANT_dotted_cross</String>
-										</field>
-										<field name="name">
-											<String>Gepunktetes Kreuz</String>
-										</field>
-										<field name="description">
-											<String>Gepunktetes Kreuz ⁜ in der Handschrift auszeichnen | &lt;g type="dotted_cross"/></String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<String>M3 W</String>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::text</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>fragment</String>
-																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="dotted_cross"/></String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
-											<String>ANT_dagger</String>
-										</field>
-										<field name="name">
-											<String>Kreuzzeichen (Dagger)</String>
-										</field>
-										<field name="description">
-											<String>Kreuzzeichen † in der Handschrift auszeichnen | &lt;g type="dagger"/></String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<String>M3 T</String>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::text</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>fragment</String>
-																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="dagger"/></String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
-											<String>ANT_double_dagger</String>
-										</field>
-										<field name="name">
-											<String>Doppelkreuzzeichen (Double Dagger)</String>
-										</field>
-										<field name="description">
-											<String>Doppelkreuzzeichen ‡ in der Handschrift auszeichnen | &lt;g type="double_dagger"/></String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<String>M3 U</String>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::text</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>fragment</String>
-																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="double_dagger"/></String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
-											<String>ANT_middle_dot</String>
-										</field>
-										<field name="name">
-											<String>Mittelpunkt</String>
-										</field>
-										<field name="description">
-											<String>Mittelpunkt · in der Handschrift auszeichnen | &lt;g type="middle_dot"/></String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<String>M3 R</String>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::text</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>fragment</String>
-																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="middle_dot"/></String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
-											<String>ANT_four_dot_punctuation</String>
-										</field>
-										<field name="name">
-											<String>Vierpunkt-Interpunktionszeichen</String>
-										</field>
-										<field name="description">
-											<String>Vierpunkt-Interpunktionszeichen ⁘ in der Handschrift auszeichnen | &lt;g type="four_dot_punctuation"/></String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<String>M3 O</String>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::text</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>fragment</String>
-																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="four_dot_punctuation"/></String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
-											<String>ANT_five_dot_punctuation</String>
-										</field>
-										<field name="name">
-											<String>Fünfpunkt-Interpunktionszeichen</String>
-										</field>
-										<field name="description">
-											<String>Fünfpunkt-Interpunktionszeichen ⁙ in der Handschrift auszeichnen | &lt;g type="five_dot_punctuation"/></String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<String>M3 H</String>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::text</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>fragment</String>
-																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="five_dot_punctuation"/></String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
-											<String>ANT_sigma_periestigmenon</String>
-										</field>
-										<field name="name">
-											<String>(Anti-)Sigma periestigmenon</String>
-										</field>
-										<field name="description">
-											<String>Sigma periestigmenon Ͼ | Antisigma periestigmenon Ͽ in Handschrift auszeichnen | &lt;g type="greek_capital_dotted_lunate_sigma | greek_capital_reversed_dotted_lunate_sigma"/></String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<null/>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::text</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>fragment</String>
-																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Art des Sigmas', combobox, ('greek_capital_dotted_lunate_sigma':'Sigma periestigmenon⸏';'greek_capital_reversed_dotted_lunate_sigma':'Antisigma periestigmenon⸐';), 'greek_capital_dotted_lunate_sigma')}"/></String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
-											<String>ANT_kai</String>
-										</field>
-										<field name="name">
-											<String>Abkürzungszeichen für καὶ</String>
-										</field>
-										<field name="description">
-											<String>Abkürzungszeichen für καὶ (ϗ) in Handschrift auszeichnen | &lt;g type="greek_kai_symbol"/></String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<null/>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::text</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>fragment</String>
-																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="greek_kai_symbol"/></String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
-											<String>ANT_greek_numeral</String>
-										</field>
-										<field name="name">
-											<String>Griechisches Nummernzeichen</String>
-										</field>
-										<field name="description">
-											<String>Griechisches Nummernzeichen (ʹ) in Handschrift auszeichnen | &lt;g type="greek_numeral_sign"/></String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<null/>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::text</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>fragment</String>
-																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="greek_numeral_sign"/></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -33135,6 +32353,236 @@ ANT_quote_add_ref</String>
 															<entry>
 																<String>fragment</String>
 																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="greek_small_letter_stigma"/></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_markup_symbols</String>
+										</field>
+										<field name="name">
+											<String>Textgliederungs- und Auszeichnungszeichen</String>
+										</field>
+										<field name="description">
+											<String>Diple (einfach >, doppelt >> oder Diple periestigmene ⸖ ), Obelos periestigmenos ( ⸓ ), Paragraphos ( ⸏ | ⸐ | ⸑  ), Editorische Koronis ( ⸎ ),Hypodiastole (⸒ | &amp;#x2E12;), Ancora ( ⸔ | ⸕ ) in der Handschrift auszeichnen | &lt;g type="diple | double_diple | dotted_diple"/> | &lt;g type="dotted_obelos"/> | &lt;g type="paragraphos | forked_paragraphos | reversed_forked_paragraphos/> | &lt;g type="editorial_coronis"/> | &lt;g type="downwards_ancora | upwards_ancora"/></String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<String>M3 D</String>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::text</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Art des Auszeichnungszeichens', combobox, ('diple':'Diple einfach';'doubled_diple':'Diple doppelt'; 'dotted_diple':'Diple periestigmene'; 'obelos':'Obelos periestigmenos'; 'paragraphos': 'Paragrafos'; 'forked_paragraphos': 'Gegabelter Paragrafos'; 'reverse_forked_paragraphos': 'Gespiegelt gegabelter Paragrafos'; 'editorial_coronis': 'Koronis'; 'hypodiastole': 'Hypodiastole'; 'downwards_ancora': 'Ancora nach unten'; 'upwards_ancora': 'Ancora nach oben'; ), 'diple')}"/></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_reference_symbols</String>
+										</field>
+										<field name="name">
+											<String>Verweiszeichen</String>
+										</field>
+										<field name="description">
+											<String>Asteriskos ( * ), Verweiszeichen ( ※ ), Vierpunktzeichen ( ⁛ ), Gepunktetes Kreuz ( ⁜ ),Kreuzzeichen ( Dagger, † ), Doppelkreuzzeichen (Double Dagger, ‡ ) in der Handschrift auszeichnen | &lt;g type="asteriskos | reference_mark | four_dot_mark | dotted_cross | dagger | double_dagger"/></String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<String>M3 L</String>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::text</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Art des Verweiszeichens', combobox, ('asteriskos': 'Sternchen (Asterisk)'; 'reference_mark': 'Verweiszeichen'; 'four_dot_mark': 'Vierpunktzeichen'; 'dotted_cross': 'Gepunktetes Kreuz'; 'dagger': 'Kreuzzeichen (Dagger)'; 'double_dagger': 'Doppelkreuzzeichen (Double Dagger)'), 'asteriskos')}"/></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_punctuation_symbols</String>
+										</field>
+										<field name="name">
+											<String>Interpunktionszeichen</String>
+										</field>
+										<field name="description">
+											<String>Mittelpunkt ( · ), Apostroph ( ’ ), Vierpunkt-Interpunktionszeichen ( ⁘ ), Fünfpunktinterpunktionszeichen ( ⁙ ) in der Handschrift auszeichnen | &lt;g type="middle_dot | &amp;#x2019; | four_dot_punctuation | five_dot_punctuation"/></String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<String>M3 D</String>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::text</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Art des Interpunktionszeichens', combobox, ('middle_dot':'Mittelpunkt';'&amp;#x2019;':'Apostroph'; 'four_dot_punctuation':'Vierpunkt-Interpunktionszeichen'; 'five_dot_punctuation':'Fünfpunkt-Interpunktionszeichen'), '&amp;#x2019;')}"/></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_greek_symbols</String>
+										</field>
+										<field name="name">
+											<String>Griechische Sonderzeichen</String>
+										</field>
+										<field name="description">
+											<String>Sigma periestigmenon (Ͼ), Antisigma periestigmenon(Ͽ), Abkürzungszeichen für καὶ (ϗ) in der Handschrift auszeichnen | &lt;g type="greek_capital_dotted_lunate_sigma | greek_capital_reversed_dotted_lunate_sigma | greek_kai_symbol"/></String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<String>M3 D</String>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::text</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Art der Diple', combobox, ('greek_capital_dotted_lunate_sigma':'Sigma periestigmenon';'greek_capital_reversed_dotted_lunate_sigma':'Antisigma periestigmenon'; 'greek_kai_symbol':'Abkürzungszeichen für καὶ'), 'greek_capital_dotted_lunate_sigma')}"/></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_greek_numeral_symbols</String>
+										</field>
+										<field name="name">
+											<String>Griechische Zahlzeichen</String>
+										</field>
+										<field name="description">
+											<String>Griechisches Nummernzeichen ( ʹ ), Griechisches unteres Nummernzeichen ( ͵ ) in der Handschrift auszeichnen | &lt;g type="greek_numeral_sign | greek_lower_numeral_sign"/></String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<String>M3 D</String>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>ancestor-or-self::text</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>fragment</String>
+																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Art des Zahlzeichens', combobox, ('greek_numeral_sign':'Griechisches Nummernzeichen';'greek_lower_numeral_sign':'Griechisches unteres Nummernzeichen'), 'greek_numeral_sign')}"/></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -33915,6 +33363,11 @@ ANT_quote_add_ref</String>
 									</field>
 									<field name="toolbarEntriesDescriptorList">
 										<toolbarEntry-array>
+											<toolbarItem>
+												<field name="actionID">
+													<String>ANT_reference_symbols</String>
+												</field>
+											</toolbarItem>
 											<toolbar>
 												<field name="id">
 													<String>Absatz</String>
@@ -34274,7 +33727,7 @@ ANT_quote_add_ref</String>
 											<toolbarEntry-array>
 												<toolbar>
 													<field name="id">
-														<String>Interpunktionszeichen</String>
+														<String>Symbole</String>
 													</field>
 													<field name="type">
 														<Integer>3</Integer>
@@ -34289,179 +33742,37 @@ ANT_quote_add_ref</String>
 														<toolbarEntry-array>
 															<toolbarItem>
 																<field name="actionID">
-																	<String>ANT_five_dot_punctuation</String>
+																	<String>ANT_markup_symbols</String>
 																</field>
 															</toolbarItem>
 															<toolbarItem>
 																<field name="actionID">
-																	<String>ANT_four_dot_punctuation</String>
+																	<String>ANT_reference_symbols</String>
 																</field>
 															</toolbarItem>
 															<toolbarItem>
 																<field name="actionID">
-																	<String>ANT_middle_dot</String>
+																	<String>ANT_punctuation_symbols</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_greek_symbols</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_greek_numeral_symbols</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_symbol_symbols_01</String>
 																</field>
 															</toolbarItem>
 														</toolbarEntry-array>
 													</field>
 												</toolbar>
-												<toolbar>
-													<field name="id">
-														<String>Verweiszeichen</String>
-													</field>
-													<field name="type">
-														<Integer>3</Integer>
-													</field>
-													<field name="largeIconPath">
-														<String></String>
-													</field>
-													<field name="smallIconPath">
-														<String></String>
-													</field>
-													<field name="toolbarEntriesDescriptorList">
-														<toolbarEntry-array>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_asteriskos</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_reference_mark</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_four_dot_mark</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_dotted_cross</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_dagger</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_double_dagger</String>
-																</field>
-															</toolbarItem>
-														</toolbarEntry-array>
-													</field>
-												</toolbar>
-												<toolbar>
-													<field name="id">
-														<String>Textgliederungs- und Auszeichnungszeichen</String>
-													</field>
-													<field name="type">
-														<Integer>3</Integer>
-													</field>
-													<field name="largeIconPath">
-														<String></String>
-													</field>
-													<field name="smallIconPath">
-														<String></String>
-													</field>
-													<field name="toolbarEntriesDescriptorList">
-														<toolbarEntry-array>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_diple</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_obelos</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_paragraphos</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_coronis</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_hypodiastole</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_ancora</String>
-																</field>
-															</toolbarItem>
-														</toolbarEntry-array>
-													</field>
-												</toolbar>
-												<toolbar>
-													<field name="id">
-														<String>Griechische Sonderzeichen</String>
-													</field>
-													<field name="type">
-														<Integer>3</Integer>
-													</field>
-													<field name="largeIconPath">
-														<String></String>
-													</field>
-													<field name="smallIconPath">
-														<String></String>
-													</field>
-													<field name="toolbarEntriesDescriptorList">
-														<toolbarEntry-array>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_sigma_periestigmenon</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_kai</String>
-																</field>
-															</toolbarItem>
-														</toolbarEntry-array>
-													</field>
-												</toolbar>
-												<toolbar>
-													<field name="id">
-														<String>Griechische Zahlzeichen</String>
-													</field>
-													<field name="type">
-														<Integer>3</Integer>
-													</field>
-													<field name="largeIconPath">
-														<String></String>
-													</field>
-													<field name="smallIconPath">
-														<String></String>
-													</field>
-													<field name="toolbarEntriesDescriptorList">
-														<toolbarEntry-array>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_greek_numeral</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_greek_lower_numeral</String>
-																</field>
-															</toolbarItem>
-														</toolbarEntry-array>
-													</field>
-												</toolbar>
-												<toolbarItem>
-													<field name="actionID">
-														<String>ANT_symbol_symbols_01</String>
-													</field>
-												</toolbarItem>
 											</toolbarEntry-array>
 										</field>
 									</toolbar>
