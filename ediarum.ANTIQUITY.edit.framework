@@ -32349,7 +32349,7 @@ ANT_quote_add_ref</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<String>M3 L</String>
+											<String></String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -32395,7 +32395,7 @@ ANT_quote_add_ref</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<String>M3 D</String>
+											<String></String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -32407,7 +32407,7 @@ ANT_quote_add_ref</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Art des Interpunktionszeichens', combobox, ('middle_dot':'Mittelpunkt';'&amp;#x2019;':'Apostroph'; 'four_dot_punctuation':'Vierpunkt-Interpunktionszeichen'; 'five_dot_punctuation':'Fünfpunkt-Interpunktionszeichen'), '&amp;#x2019;')}"/></String>
+																<String>${ask('Art des Interpunktionszeichens', combobox, ('&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="middle_dot"/>':'Mittelpunkt';'&amp;#x2019;':'Apostroph';'&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="four_dot_punctuation"/>':'Vierpunkt-Interpunktionszeichen';'&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="five_dot_punctuation"/>':'Fünfpunkt-Interpunktionszeichen';),'&amp;#x2019;')}</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -32441,7 +32441,7 @@ ANT_quote_add_ref</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<String>M3 D</String>
+											<String></String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -32453,7 +32453,7 @@ ANT_quote_add_ref</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Art der Diple', combobox, ('greek_capital_dotted_lunate_sigma':'Sigma periestigmenon';'greek_capital_reversed_dotted_lunate_sigma':'Antisigma periestigmenon'; 'greek_kai_symbol':'Abkürzungszeichen für καὶ'), 'greek_capital_dotted_lunate_sigma')}"/></String>
+																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Art des griechischen Sonderzeichens', combobox, ('greek_capital_dotted_lunate_sigma':'Sigma periestigmenon';'greek_capital_reversed_dotted_lunate_sigma':'Antisigma periestigmenon'; 'greek_kai_symbol':'Abkürzungszeichen für καὶ'), 'greek_capital_dotted_lunate_sigma')}"/></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -32487,7 +32487,7 @@ ANT_quote_add_ref</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<String>M3 D</String>
+											<String></String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -32500,52 +32500,6 @@ ANT_quote_add_ref</String>
 															<entry>
 																<String>fragment</String>
 																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Art des Zahlzeichens', combobox, ('greek_numeral_sign':'Griechisches Nummernzeichen';'greek_lower_numeral_sign':'Griechisches unteres Nummernzeichen'), 'greek_numeral_sign')}"/></String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
-													</field>
-												</actionMode>
-											</actionMode-array>
-										</field>
-										<field name="enabledInReadOnlyContext">
-											<Boolean>false</Boolean>
-										</field>
-									</action>
-									<action>
-										<field name="id">
-											<String>ANT_punctuation_symbols - Kopie</String>
-										</field>
-										<field name="name">
-											<String>Interpunktionszeichen</String>
-										</field>
-										<field name="description">
-											<String>Mittelpunkt ( · ), Apostroph ( ’ ), Vierpunkt-Interpunktionszeichen ( ⁘ ), Fünfpunktinterpunktionszeichen ( ⁙ ) in der Handschrift auszeichnen | &lt;g type="middle_dot | &amp;#x2019; | four_dot_punctuation | five_dot_punctuation"/></String>
-										</field>
-										<field name="largeIconPath">
-											<String></String>
-										</field>
-										<field name="smallIconPath">
-											<String></String>
-										</field>
-										<field name="accessKey">
-											<String></String>
-										</field>
-										<field name="accelerator">
-											<String>M3 D</String>
-										</field>
-										<field name="actionModes">
-											<actionMode-array>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::text</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>fragment</String>
-																<String>${ask('Wählen Sie ein Zeichen aus', combobox, ('&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="middle_dot"/>':'Mittelpunkt';'&amp;#x2019;':'Apostroph';'&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="four_dot_punctuation"/>':'Vierpunkt-Interpunktionszeichen';'&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="five_dot_punctuation"/>':'Fünfpunkt-Interpunktionszeichen';),'&amp;#x2019;')}</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -33716,11 +33670,6 @@ ANT_quote_add_ref</String>
 															<toolbarItem>
 																<field name="actionID">
 																	<String>ANT_punctuation_symbols</String>
-																</field>
-															</toolbarItem>
-															<toolbarItem>
-																<field name="actionID">
-																	<String>ANT_punctuation_symbols - Kopie</String>
 																</field>
 															</toolbarItem>
 															<toolbarItem>
