@@ -5,7 +5,7 @@
          xmlns:xlink="http://www.w3.org/1999/xlink"
          datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes"
          ns="http://www.tei-c.org/ns/1.0"><!--
-Schema generated from ODD source 2026-11-18T12:29:04Z. . 
+Schema generated from ODD source 2026-11-20T11:43:14Z. . 
 TEI Edition: P5 Version 4.12.0. Last updated on 28th July 2026, revision 113e933e2 
 TEI Edition Location: https://www.tei-c.org/Vault/P5/4.12.0/ 
   
@@ -1116,7 +1116,8 @@ Suggested values include: 1] sole; 2] major; 3] minor</a:documentation>
    <define name="tei_att.written.attribute.hand">
       <optional>
          <attribute name="hand">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">points to a <code xmlns="http://www.w3.org/1999/xhtml"
+                     xmlns:rng="http://relaxng.org/ns/structure/1.0">&lt;handNote&gt;</code> element describing the hand considered responsible for the content of the element concerned.
 Suggested values include: 1] #m1; 2] #m2; 3] #m3; 4] #m4; 5] #m5; 6] #mr; 7] unknown</a:documentation>
             <choice>
                <value>#m1</value>
@@ -1133,7 +1134,9 @@ Suggested values include: 1] #m1; 2] #m2; 3] #m3; 4] #m4; 5] #m5; 6] #mr; 7] unk
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">more recent hand than the main hand - Manus recentior (as defined in header)</a:documentation>
                <value>unknown</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Unknown hand</a:documentation>
-               <data type="Name"/>
+               <data type="anyURI">
+                  <param name="pattern">\S+</param>
+               </data>
             </choice>
          </attribute>
       </optional>
@@ -3930,7 +3933,8 @@ Sample values include: 1] rubbing (rubbing); 2] mildew (mildew); 3] smoke (smoke
          </optional>
          <optional>
             <attribute name="hand">
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">points to a <code xmlns="http://www.w3.org/1999/xhtml"
+                        xmlns:rng="http://relaxng.org/ns/structure/1.0">&lt;handNote&gt;</code> element describing the hand considered responsible for the content of the element concerned.
 Suggested values include: 1] #mr; 2] #m1; 3] #m2; 4] #m3; 5] #m4; 6] #m5; 7] unknown</a:documentation>
                <choice>
                   <value>#mr</value>
@@ -3947,7 +3951,9 @@ Suggested values include: 1] #mr; 2] #m1; 3] #m2; 4] #m3; 5] #m4; 6] #m5; 7] unk
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Fifths hand (as defined in header)</a:documentation>
                   <value>unknown</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Unknown hand</a:documentation>
-                  <data type="Name"/>
+                  <data type="anyURI">
+                     <param name="pattern">\S+</param>
+                  </data>
                </choice>
             </attribute>
          </optional>
@@ -7554,7 +7560,8 @@ Suggested values include: 1] paper; 2] parch (parchment); 3] mixed</a:documentat
          <ref name="tei_att.placement.attribute.place"/>
          <optional>
             <attribute name="hand">
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">points to a <code xmlns="http://www.w3.org/1999/xhtml"
+                        xmlns:rng="http://relaxng.org/ns/structure/1.0">&lt;handNote&gt;</code> element describing the hand considered responsible for the content of the element concerned.
 Suggested values include: 1] #mr; 2] #m1; 3] #m2; 4] #m3; 5] #m4; 6] #m5; 7] unknown</a:documentation>
                <choice>
                   <value>#mr</value>
@@ -7571,7 +7578,9 @@ Suggested values include: 1] #mr; 2] #m1; 3] #m2; 4] #m3; 5] #m4; 6] #m5; 7] unk
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Fifths hand (as defined in header)</a:documentation>
                   <value>unknown</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Unknown hand</a:documentation>
-                  <data type="Name"/>
+                  <data type="anyURI">
+                     <param name="pattern">\S+</param>
+                  </data>
                </choice>
             </attribute>
          </optional>
