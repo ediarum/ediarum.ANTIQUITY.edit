@@ -1520,6 +1520,10 @@ g[type='hypodiastole']{
     content:"\2E12";
 }
 
+g[type='obelos']{
+    content:"\2013";
+}
+
 g[type='dotted_obelos']{
     content:"\2E13";
 }
