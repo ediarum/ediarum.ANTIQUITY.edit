@@ -137,7 +137,7 @@
     </profileDesc>
     <revisionDesc status="draft">
       <listChange>
-        <change when="${date(yyyy-MM-dd)}" who="${answer(@editor)}">Created new record</change>
+        <change when="${date(yyyy-MM-dd)}" who="#${answer(@editor)}">Created new record</change>
       </listChange>
     </revisionDesc>
   </teiHeader>
@@ -150,7 +150,7 @@
         <div type="textpart" subtype="praefatio" n="praefatio">
           <p></p>
         </div>
-        <div type="textpart" subtype="${ask('Unterabschnitt der Edition', combobox, ('book':'Buch';'homily':'Homilie';'chapter':'Kapitel';'subdok':'Unterdokument';'praefatio':'Praefatio';'section':'Abschnitt';'fragment':'Fragment';'commented':'Kommentierter Text';'commentary':'Kommentierung';'hypopsalmos':'Hypopsalmos';'hypothesis':'Hypothesis';'perioche':'Perioche';),'section', @subtype)}" n="${ask('Nummerierung des neuen Abschnitts')}">
+        <div type="textpart" subtype="${ask('Unterabschnitt der Edition', combobox, ('book':'Buch';'homily':'Homilie';'letter':'Brief';'chapter':'Kapitel';'subdok':'Unterdokument';'section':'Abschnitt';'fragment':'Fragment';'commented':'Kommentierter Text';'commentary':'Kommentierung';),'section', @subtype)}" n="${ask('Nummerierung des neuen Abschnitts')}">
           <p></p>
         </div>
       </div>

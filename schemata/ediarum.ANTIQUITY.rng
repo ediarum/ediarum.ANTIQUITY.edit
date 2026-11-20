@@ -5,9 +5,9 @@
          xmlns:xlink="http://www.w3.org/1999/xlink"
          datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes"
          ns="http://www.tei-c.org/ns/1.0"><!--
-Schema generated from ODD source 2026-07-03T10:07:02Z. . 
-TEI Edition: P5 Version 4.11.0. Last updated on 18th February 2026, revision 358d2e48e 
-TEI Edition Location: https://www.tei-c.org/Vault/P5/4.11.0/ 
+Schema generated from ODD source 2026-11-20T11:43:14Z. . 
+TEI Edition: P5 Version 4.12.0. Last updated on 28th July 2026, revision 113e933e2 
+TEI Edition Location: https://www.tei-c.org/Vault/P5/4.12.0/ 
   
 --><!--[https://creativecommons.org/licenses/by-sa/4.0/] This work is marked with CC BY-SA 4.0-->
    <define name="tei_macro.abContent">
@@ -611,7 +611,7 @@ Suggested values include: 1] internal; 2] external; 3] conjecture</a:documentati
    <define name="tei_att.global.rendition.attribute.rendition">
       <optional>
          <attribute name="rendition">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">points to a description of the rendering or presentation used for this element in the source text.</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(rendition reference) points to a description of the rendering or presentation used for this element in the source text.</a:documentation>
             <list>
                <oneOrMore>
                   <data type="anyURI">
@@ -690,7 +690,7 @@ Suggested values include: 1] internal; 2] external; 3] conjecture</a:documentati
          <sch:let name="srcs" value="tokenize( normalize-space(@source),' ')"/>
          <sch:report test="(   self::tei:classRef                                 | self::tei:dataRef                                 | self::tei:elementRef                                 | self::tei:macroRef                                 | self::tei:moduleRef                                 | self::tei:schemaSpec )                                   and                                   $srcs[2]">
               When used on a schema description element (like
-              <sch:value-of select="name(.)"/>), the @source attribute
+              &lt;<sch:value-of select="name(.)"/>&gt;), the @source attribute
               should have only 1 value. (This one has <sch:value-of select="count($srcs)"/>.)
             </sch:report>
       </sch:rule>
@@ -895,7 +895,7 @@ Suggested values include: 1] top; 2] bottom; 3] margin; 4] opposite; 5] overleaf
                 xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                 xmlns:xi="http://www.w3.org/2001/XInclude"
                 context="tei:*[not(self::tei:schemaSpec)][@targetLang]">
-         <sch:assert test="@target">@targetLang should only be used on <sch:name/> if @target is specified.</sch:assert>
+         <sch:assert test="@target">@targetLang should only be used on &lt;<sch:name/>&gt; if @target is specified.</sch:assert>
       </sch:rule>
    </pattern>
    <define name="tei_att.pointing.attribute.target">
@@ -1070,7 +1070,7 @@ Suggested values include: 1] sole; 2] major; 3] minor</a:documentation>
                 xmlns:xi="http://www.w3.org/2001/XInclude"
                 context="tei:*[ starts-with( @spanTo, '#') ]">
          <sch:assert test="id( substring( @spanTo, 2 ) ) &gt;&gt; .">
-	      The element indicated by @spanTo (<sch:value-of select="@spanTo"/>) must follow the current <sch:name/> element 
+              The element indicated by @spanTo (<sch:value-of select="@spanTo"/>) must follow the current &lt;<sch:name/>&gt; element.
             </sch:assert>
       </sch:rule>
    </pattern>
@@ -1105,7 +1105,9 @@ Suggested values include: 1] sole; 2] major; 3] minor</a:documentation>
                 xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                 xmlns:xi="http://www.w3.org/2001/XInclude"
                 context="tei:*[@subtype]">
-         <sch:assert test="@type">The <sch:name/> element should not be categorized in detail with @subtype unless also categorized in general with @type</sch:assert>
+         <sch:assert test="@type">
+          The &lt;<sch:name/>&gt; element should not be categorized in detail with @subtype unless also categorized in general with @type.
+        </sch:assert>
       </sch:rule>
    </pattern>
    <define name="tei_att.written.attributes">
@@ -1114,8 +1116,9 @@ Suggested values include: 1] sole; 2] major; 3] minor</a:documentation>
    <define name="tei_att.written.attribute.hand">
       <optional>
          <attribute name="hand">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">
-Suggested values include: 1] #m1; 2] #m2; 3] #m3; 4] #mr; 5] unknown</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">points to a <code xmlns="http://www.w3.org/1999/xhtml"
+                     xmlns:rng="http://relaxng.org/ns/structure/1.0">&lt;handNote&gt;</code> element describing the hand considered responsible for the content of the element concerned.
+Suggested values include: 1] #m1; 2] #m2; 3] #m3; 4] #m4; 5] #m5; 6] #mr; 7] unknown</a:documentation>
             <choice>
                <value>#m1</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">First hand (as defined in header)</a:documentation>
@@ -1123,11 +1126,17 @@ Suggested values include: 1] #m1; 2] #m2; 3] #m3; 4] #mr; 5] unknown</a:document
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">First corrector (as defined in header)</a:documentation>
                <value>#m3</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Third hand (as defined in header)</a:documentation>
+               <value>#m4</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Fourth hand (as defined in header)</a:documentation>
+               <value>#m5</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Fifths hand (as defined in header)</a:documentation>
                <value>#mr</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">more recent hand than the main hand - Manus recentior (as defined in header)</a:documentation>
                <value>unknown</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Unknown hand</a:documentation>
-               <data type="Name"/>
+               <data type="anyURI">
+                  <param name="pattern">\S+</param>
+               </data>
             </choice>
          </attribute>
       </optional>
@@ -3465,7 +3474,7 @@ Sample values include: 1] rubbing; 2] mildew; 3] smoke</a:documentation>
                 context="tei:*[@calendar]">
          <sch:assert test="string-length( normalize-space(.) ) gt 0"> @calendar indicates one or more
               systems or calendars to which the date represented by the content of this element belongs,
-              but this <sch:name/> element has no textual content.</sch:assert>
+              but this &lt;<sch:name/>&gt; element has no textual content.</sch:assert>
       </sch:rule>
    </pattern>
    <define name="tei_p">
@@ -3479,7 +3488,7 @@ Sample values include: 1] rubbing; 2] mildew; 3] smoke</a:documentation>
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:p">
                <sch:report test="(ancestor::tei:ab or ancestor::tei:p) and                        not( ancestor::tei:floatingText                           | parent::tei:exemplum                           | parent::tei:item                           | parent::tei:note                           | parent::tei:q                           | parent::tei:quote                           | parent::tei:remarks                           | parent::tei:said                           | parent::tei:sp                           | parent::tei:stage                           | parent::tei:cell                           | parent::tei:figure )">
-          Abstract model violation: Paragraphs may not occur inside other paragraphs or ab elements.
+          Abstract model violation: Paragraphs may not occur inside other paragraphs or &lt;ab&gt; elements.
         </sch:report>
             </sch:rule>
          </pattern>
@@ -3490,7 +3499,7 @@ Sample values include: 1] rubbing; 2] mildew; 3] smoke</a:documentation>
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:l//tei:p">
                <sch:assert test="ancestor::tei:floatingText | parent::tei:figure | parent::tei:note">
-          Abstract model violation: Metrical lines may not contain higher-level structural elements such as div, p, or ab, unless p is a child of figure or note, or is a descendant of floatingText.
+          Abstract model violation: Metrical lines (&lt;l&gt; elements) may not contain higher-level structural elements such as &lt;div&gt;, &lt;p&gt;, or &lt;ab&gt;, unless &lt;p&gt; is a child of &lt;figure&gt; or &lt;note&gt;, or is a descendant of &lt;floatingText&gt;.
         </sch:assert>
             </sch:rule>
          </pattern>
@@ -3924,8 +3933,9 @@ Sample values include: 1] rubbing (rubbing); 2] mildew (mildew); 3] smoke (smoke
          </optional>
          <optional>
             <attribute name="hand">
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">
-Suggested values include: 1] #mr; 2] #m1; 3] #m2; 4] #m3</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">points to a <code xmlns="http://www.w3.org/1999/xhtml"
+                        xmlns:rng="http://relaxng.org/ns/structure/1.0">&lt;handNote&gt;</code> element describing the hand considered responsible for the content of the element concerned.
+Suggested values include: 1] #mr; 2] #m1; 3] #m2; 4] #m3; 5] #m4; 6] #m5; 7] unknown</a:documentation>
                <choice>
                   <value>#mr</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">manus recentior</a:documentation>
@@ -3935,7 +3945,15 @@ Suggested values include: 1] #mr; 2] #m1; 3] #m2; 4] #m3</a:documentation>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Erster Korrektor</a:documentation>
                   <value>#m3</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Dritte Hand</a:documentation>
-                  <data type="Name"/>
+                  <value>#m4</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Fourth hand (as defined in header)</a:documentation>
+                  <value>#m5</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Fifths hand (as defined in header)</a:documentation>
+                  <value>unknown</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Unknown hand</a:documentation>
+                  <data type="anyURI">
+                     <param name="pattern">\S+</param>
+                  </data>
                </choice>
             </attribute>
          </optional>
@@ -4025,6 +4043,7 @@ Sample values include: 1] rubbing; 2] mildew; 3] smoke</a:documentation>
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:name">
                <sch:report test="not(parent::tei:witness)">name may only be used within a witness element</sch:report>
+               <sch:assert test="tei:witness/tei:name/@key">name within a witness element needs to carry @key</sch:assert>
             </sch:rule>
          </pattern>
          <ref name="tei_att.global.attributes"/>
@@ -4145,7 +4164,7 @@ Measures]</a:documentation>
             <sch:rule xmlns="http://www.tei-c.org/ns/1.0"
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:abbr">
-               <sch:report test="@type='siglum' and not(parent::tei:witness or parent::tei:head[parent::tei:listWit])">siglum may only used within a witness</sch:report>
+               <sch:report test="@type='siglum' and not(parent::tei:witness or parent::tei:bibl[parent::tei:listBibl] or parent::tei:head[parent::tei:listWit])">siglum may only used within a //witness or within //listBibl/bibl</sch:report>
             </sch:rule>
          </pattern>
          <ref name="tei_att.global.attributes"/>
@@ -4194,7 +4213,7 @@ Measures]</a:documentation>
             <sch:rule xmlns="http://www.tei-c.org/ns/1.0"
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:ptr">
-               <sch:report test="@target and @cRef">Only one of the attributes @target and @cRef may be supplied on <sch:name/>.</sch:report>
+               <sch:report test="@target and @cRef">Only one of the attributes @target and @cRef may be supplied on &lt;<sch:name/>&gt;.</sch:report>
             </sch:rule>
          </pattern>
          <ref name="tei_att.global.attributes"/>
@@ -4217,13 +4236,10 @@ Measures]</a:documentation>
             <sch:rule xmlns="http://www.tei-c.org/ns/1.0"
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:ref">
-               <sch:report test="ancestor::tei:div[@type='edition' or @type='translation' or @type='commentary'] and not(@cRef or @source or @target)">in the edition <sch:name/> needs @cRef or @source (or has a @target)</sch:report>
-               <sch:report test="@cRef and not(@decls='#biblical' or @decls='#pta' or @decls='#perseus' or @decls='#cllg')">if <sch:name/> has @cRef, it also needs @decls (#biblical, #pta, #perseus or #cllg)</sch:report>
-               <sch:report test="(@decls='#pta' or @decls='#perseus' or @decls='#cllg') and not(starts-with(@cRef, 'urn:cts:'))">Check that a reference to PTA or Perseus library is an URN</sch:report>
-               <sch:report test="current()[ancestor::tei:div[@type='edition' or @type='translation']]/text() and not(parent::tei:cit or @target)">
-                  <sch:name/> may only contain text as child of cit.</sch:report>
-               <sch:report test="@decls='#biblical' and not(contains(@cRef, 'LXX:') or contains(@cRef, 'Hexapla:') or contains(@cRef, 'Peshitta:') or contains(@cRef, 'NA:') or contains(@cRef, 'Vg:'))">Check correct abbreviation of biblical version. Must be one of: LXX, Hexapla, Peshitta, NA, Vg</sch:report>
-               <sch:report test="@decls='#biblical' and not(contains(@cRef, 'Gn') or contains(@cRef, 'Ex') or contains(@cRef, 'Lv') or contains(@cRef, 'Num') or contains(@cRef, 'Dt') or contains(@cRef, 'Jos') or contains(@cRef, 'Judg') or contains(@cRef, 'Rt') or contains(@cRef, '1Sa') or contains(@cRef, '2Sa') or contains(@cRef, '1Ko') or contains(@cRef, '2Ko') or contains(@cRef, '1Chr') or contains(@cRef, '2Chr') or contains(@cRef, '3Esr') or contains(@cRef, 'Esr') or contains(@cRef, 'Est') or contains(@cRef, 'Jdt') or contains(@cRef, 'Tob') or contains(@cRef, '1Mak') or contains(@cRef, '2Mak') or contains(@cRef, '3Mak') or contains(@cRef, '4Mak') or contains(@cRef, 'Ps') or contains(@cRef, 'Oden') or contains(@cRef, 'Prov') or contains(@cRef, 'Eccl') or contains(@cRef, 'Song') or contains(@cRef, 'Job') or contains(@cRef, 'Wis') or contains(@cRef, 'Sir') or contains(@cRef, 'PsSal') or contains(@cRef, 'Hos') or contains(@cRef, 'Am') or contains(@cRef, 'Mi') or contains(@cRef, 'Joel') or contains(@cRef, 'Ob') or contains(@cRef, 'Jon') or contains(@cRef, 'Nah') or contains(@cRef, 'Hab') or contains(@cRef, 'Zeph') or contains(@cRef, 'Hag') or contains(@cRef, 'Sach') or contains(@cRef, 'Mal') or contains(@cRef, 'Is') or contains(@cRef, 'Jr') or contains(@cRef, 'Bar') or contains(@cRef, 'Lam') or contains(@cRef, 'EpistJer') or contains(@cRef, 'Hes') or contains(@cRef, 'Sus') or contains(@cRef, 'Sus-LXX') or contains(@cRef, 'Dn') or contains(@cRef, 'Dn-LXX') or contains(@cRef, 'Bel') or contains(@cRef, 'Bel-LXX') or contains(@cRef, 'Mt') or contains(@cRef, 'Mk') or contains(@cRef, 'Lk') or contains(@cRef, 'Jn') or contains(@cRef, 'Act') or contains(@cRef, 'Rom') or contains(@cRef, '1Cor') or contains(@cRef, '2Cor') or contains(@cRef, 'Gal') or contains(@cRef, 'Eph') or contains(@cRef, 'Phil') or contains(@cRef, 'Col') or contains(@cRef, '1Th') or contains(@cRef, '2Th') or contains(@cRef, '1Tim') or contains(@cRef, '2Tim') or contains(@cRef, 'Tt') or contains(@cRef, 'Phm') or contains(@cRef, 'Heb') or contains(@cRef, 'Jak') or contains(@cRef, '1P') or contains(@cRef, '2P') or contains(@cRef, '1Jn') or contains(@cRef, '2Jn') or contains(@cRef, '3Jn') or contains(@cRef, 'Jud') or contains(@cRef, 'Rev'))">Check correct abbreviation of biblical books. Must be one of: Gn, Ex, Lv, Num, Dt, Jos, Judg, Rt, 1Sa, 2Sa, 1Ko, 2Ko, 1Chr, 2Chr, 3Esr, Esr, Est, Jdt, Tob, 1Mak, 2Mak, 3Mak, 4Mak, Ps, Oden, Prov, Eccl, Song, Job, Wis, Sir, PsSal, Hos, Am, Mi, Joel, Ob, Jon, Nah, Hab, Zeph, Hag, Sach, Mal, Is, Jr, Bar, Lam, EpistJer, Hes, Sus, Sus-LXX, Dn, Dn-LXX, Bel, Bel-LXX, Mt, Mk, Lk, Jn, Act, Rom, 1Cor, 2Cor, Gal, Eph, Phil, Col, 1Th, 2Th, 1Tim, 2Tim, Tt, Phm, Heb, Jak, 1P, 2P, 1Jn, 2Jn, 3Jn, Jud, Rev</sch:report>
+               <sch:report test="ancestor::tei:div[@type='edition' or @type='translation' or @type='commentary'] and not(@cRef or @source or @target)">[ant_ref1] in the edition <sch:name/> needs @cRef or @source (or has a @target)</sch:report>
+               <sch:report test="@cRef and not(@decls='#biblical' or @decls='#pta' or @decls='#perseus' or @decls='#cllg')">[ant_ref2] if <sch:name/> has @cRef, it also needs @decls (#biblical, #pta, #perseus or #cllg)</sch:report>
+               <sch:report test="(@decls='#pta' or @decls='#perseus' or @decls='#cllg') and not(starts-with(@cRef, 'urn:cts:'))">[ant_ref3] Check that a reference to PTA or Perseus library is an URN</sch:report>
+               <sch:report test="current()[ancestor::tei:div[@type='edition' or @type='translation']]/text() and not(parent::tei:cit or @target)">[ant_ref4] <sch:name/> may only contain text as child of cit.</sch:report>
             </sch:rule>
          </pattern>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
@@ -4232,16 +4248,38 @@ Measures]</a:documentation>
             <sch:rule xmlns="http://www.tei-c.org/ns/1.0"
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:ref">
-               <sch:report test="@target and @cRef">Only one of the attributes @target and @cRef may be supplied on <sch:name/>.</sch:report>
+               <sch:report test="@target and @cRef">Only one of the attributes @target and @cRef may be supplied on &lt;<sch:name/>&gt;.</sch:report>
             </sch:rule>
          </pattern>
          <ref name="tei_att.global.attributes"/>
          <ref name="tei_att.cReferencing.attributes"/>
          <ref name="tei_att.cmc.attributes"/>
-         <ref name="tei_att.declaring.attributes"/>
          <ref name="tei_att.internetMedia.attributes"/>
          <ref name="tei_att.pointing.attributes"/>
          <ref name="tei_att.typed.attributes"/>
+         <optional>
+            <attribute name="decls">
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(declarations) identifies one or more declarable elements within the header, which are understood to apply to the element bearing this attribute and its content.
+Suggested values include: 1] #biblical; 2] #perseus; 3] #cllg; 4] #pta</a:documentation>
+               <list>
+                  <oneOrMore>
+                     <choice>
+                        <value>#biblical</value>
+                        <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+                        <value>#perseus</value>
+                        <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+                        <value>#cllg</value>
+                        <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+                        <value>#pta</value>
+                        <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+                        <data type="anyURI">
+                           <param name="pattern">\S+</param>
+                        </data>
+                     </choice>
+                  </oneOrMore>
+               </list>
+            </attribute>
+         </optional>
          <empty/>
       </element>
    </define>
@@ -4288,7 +4326,11 @@ Measures]</a:documentation>
             <sch:rule xmlns="http://www.tei-c.org/ns/1.0"
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:list[@type='gloss']">
-               <sch:assert test="tei:label">The content of a "gloss" list should include a sequence of one or more pairs of a label element followed by an item element</sch:assert>
+               <sch:assert test="tei:label">
+          The content of a "gloss" list should include a sequence of
+          one or more pairs of a &lt;label&gt; element followed by an
+          &lt;item&gt; element.
+        </sch:assert>
             </sch:rule>
          </pattern>
          <ref name="tei_att.global.attributes"/>
@@ -5031,7 +5073,7 @@ Sample values include: 1] main; 2] sub (subordinate); 3] alt (alternate); 4] sho
             <sch:rule xmlns="http://www.tei-c.org/ns/1.0"
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:l">
-               <sch:report test="ancestor::tei:l[not(.//tei:note//tei:l[. = current()])]">Abstract model violation: Lines may not contain lines or lg elements.</sch:report>
+               <sch:report test="ancestor::tei:l[not(.//tei:note//tei:l[. = current()])]">Abstract model violation: Metrical lines (&lt;l&gt; elements) may not contain &lt;l&gt; or &lt;lg&gt; elements.</sch:report>
             </sch:rule>
          </pattern>
          <ref name="tei_att.global.attributes"/>
@@ -5080,7 +5122,7 @@ Sample values include: 1] main; 2] sub (subordinate); 3] alt (alternate); 4] sho
             <sch:rule xmlns="http://www.tei-c.org/ns/1.0"
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:lg">
-               <sch:assert test="count(descendant::tei:lg|descendant::tei:l|descendant::tei:gap) &gt; 0">An lg element must contain at least one child l, lg, or gap element.</sch:assert>
+               <sch:assert test="count(descendant::tei:lg|descendant::tei:l|descendant::tei:gap) &gt; 0">An &lt;lg&gt; element must contain at least one child &lt;l&gt;, &lt;lg&gt;, or &lt;gap&gt; element.</sch:assert>
             </sch:rule>
          </pattern>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
@@ -5486,7 +5528,7 @@ Suggested values include: 1] ISBN; 2] ISSN; 3] DOI; 4] URI; 5] VIAF; 6] ESTC; 7]
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       xmlns:xi="http://www.w3.org/2001/XInclude"
                       context="tei:encodingDesc">
-               <sch:assert test="child::tei:refsDecl[@n='CTS'] and child::tei:refsDecl[@xml:id='biblical'] and child::tei:refsDecl[@xml:id='pta'] and child::tei:refsDecl[@xml:id='perseus'] and child::tei:refsDecl[@xml:id='cllg'] and child::tei:editorialDecl and child::tei:classDecl and child::tei:schemaRef">Needs refDecl for CTS, biblical, PTA, Perseus library and CLLG references, editorialDecl, classDecl and schemaRef</sch:assert>
+               <sch:assert test="child::tei:refsDecl[@n='CTS'] and child::tei:editorialDecl and child::tei:classDecl and child::tei:schemaRef">Needs refDecl for CTS, editorialDecl, classDecl and schemaRef</sch:assert>
             </sch:rule>
          </pattern>
          <ref name="tei_att.global.attributes"/>
@@ -5890,8 +5932,7 @@ Suggested values include: 1] ISBN; 2] ISSN; 3] DOI; 4] URI; 5] VIAF; 6] ESTC; 7]
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       xmlns:xi="http://www.w3.org/2001/XInclude"
                       context="tei:textClass">
-               <sch:report test="count(tei:TEI/tei:teiHeader/tei:fileDesc/tei:sourceDesc/tei:listWit) &gt; 0 and not(child::tei:keywords[@scheme='#comphistsem'] and child::tei:keywords[@scheme='#editionstatus'])"> Edition needs keyword schemes for text type classification and edition status as children</sch:report>
-               <sch:report test="count(tei:TEI/tei:teiHeader/tei:fileDesc/tei:sourceDesc/tei:msDesc) &gt; 0 and not(child::tei:keywords[@scheme='#comphistsem'])"> Transcription needs keyword scheme for text type classification as child</sch:report>
+               <sch:report test="exists(/tei:TEI/tei:teiHeader/tei:fileDesc/tei:sourceDesc/tei:listWit) and not(child::tei:keywords[@scheme='#editionstatus'])">[ant_textclass-1] Edition needs keyword schemes for edition status as child</sch:report>
             </sch:rule>
          </pattern>
          <ref name="tei_att.global.attributes"/>
@@ -6228,7 +6269,7 @@ Suggested values include: 1] intern; 2] draft; 3] unfinished; 4] final; 5] appro
                <sch:report test="(@type='edition' or @type='translation' or @type='commentary') and not(parent::tei:body)"> body element needs a child div of @type="edition|translation|commentary" </sch:report>
                <sch:report test="@type='textpart' and not(parent::tei:div/@type='textpart' or parent::tei:div/@type='edition' or parent::tei:div/@type='translation' or parent::tei:div/@type='commentary')"> div of @type="textpart" needs a parent div of @type="textpart" or @type="edition|translation|commentary" </sch:report>
                <sch:report test="(@type='edition' or @type='translation' or @type='commentary') and not(@xml:lang)"> div of @type="edition|translation|commentary" needs an language attribute </sch:report>
-               <sch:report test="(@type='edition' or @type='translation' or @type='commentary') and not(contains(@n,'urn:cts:pta'))"> div of @type="edition|translation|commentary" needs a reference to the URN </sch:report>
+               <sch:report test="(@type='edition' or @type='translation' or @type='commentary') and not(contains(@n,'urn:cts'))"> div of @type="edition|translation|commentary" needs a reference to the URN </sch:report>
                <sch:report test="@type='textpart' and not(@n)"> @type=textpart needs to be numbered </sch:report>
                <sch:report test="@type='praefatio' and not(count(child::tei:div[@type='section']) &gt; 0) and count(child::tei:div[not(@type='section' or @type='subsection')]) = 0">Praefatio should contain sections and/or subsections, and must not contain divs without a type.</sch:report>
                <sch:report test="@subtype and not(@type='textpart')"> @subtype may only be used together with @type=textpart </sch:report>
@@ -6243,7 +6284,7 @@ Suggested values include: 1] intern; 2] draft; 3] unfinished; 4] final; 5] appro
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:l//tei:div">
                <sch:assert test="ancestor::tei:floatingText">
-          Abstract model violation: Metrical lines may not contain higher-level structural elements such as div, unless div is a descendant of floatingText.
+          Abstract model violation: Metrical lines (&lt;l&gt; elements) may not contain higher-level structural elements such as &lt;div&gt;, unless &lt;div&gt; is a descendant of &lt;floatingText&gt;.
         </sch:assert>
             </sch:rule>
          </pattern>
@@ -6254,7 +6295,7 @@ Suggested values include: 1] intern; 2] draft; 3] unfinished; 4] final; 5] appro
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:div">
                <sch:report test="(ancestor::tei:p or ancestor::tei:ab) and not(ancestor::tei:floatingText)">
-          Abstract model violation: p and ab may not contain higher-level structural elements such as div, unless div is a descendant of floatingText.
+          Abstract model violation: &lt;p&gt; and &lt;ab&gt; may not contain higher-level structural elements such as &lt;div&gt;, unless &lt;div&gt; is a descendant of &lt;floatingText&gt;.
         </sch:report>
             </sch:rule>
          </pattern>
@@ -6364,6 +6405,8 @@ Suggested values include: 1] intern; 2] draft; 3] unfinished; 4] final; 5] appro
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Section</a:documentation>
                   <value>subsection</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Subsection</a:documentation>
+                  <value>letter</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Letter</a:documentation>
                   <value>fragment</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Fragment</a:documentation>
                   <value>testimonium</value>
@@ -6391,12 +6434,26 @@ Suggested values include: 1] intern; 2] draft; 3] unfinished; 4] final; 5] appro
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Diple (U+003E)</a:documentation>
                <value>doubled_diple</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Doubled Diple (U+003E U+003E)</a:documentation>
+               <value>dotted_diple</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Dotted Diple / Diple periestigmene (U+2E16)</a:documentation>
+               <value>obelos</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Obelos / Obelos (U+2013)</a:documentation>
+               <value>dotted_obelos</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Dotted obelos / Obelos periestigmenos (U+2E13)</a:documentation>
                <value>paragraphos</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Paragraphos (U+2E0F)</a:documentation>
                <value>forked_paragraphos</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Forked paragraphos (U+2E10)</a:documentation>
-               <value>reverse_forked_paragraphos</value>
+               <value>reversed_forked_paragraphos</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Reversed Forked Paragraphos (U+2E11)</a:documentation>
+               <value>editorial_coronis</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Editorial Coronis (U+2E0E)</a:documentation>
+               <value>hypodiastole</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Hypodiastole (U+2E12)</a:documentation>
+               <value>downwards_ancora</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Downwards Ancora (U+2E14)</a:documentation>
+               <value>upwards_ancora</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Upwards Ancora (U+2E15)</a:documentation>
                <value>asteriskos</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Asteriskos (U+002A)</a:documentation>
                <value>reference_mark</value>
@@ -6405,16 +6462,26 @@ Suggested values include: 1] intern; 2] draft; 3] unfinished; 4] final; 5] appro
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Four Dot Mark (U+205B)</a:documentation>
                <value>dotted_cross</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Dotted Cross (U+205C)</a:documentation>
-               <value>editorial_coronis</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Editorial Coronis (U+2E0E)</a:documentation>
-               <value>downwards_ancora</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Downwards Ancora (U+2E14)</a:documentation>
-               <value>upwards_ancora</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Upwards Ancora (U+2E15)</a:documentation>
-               <value>dotted_diple</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Dotted Diple / Diple periestigemenos (U+2E16)</a:documentation>
-               <value>obelos</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Dotted obelos / Obelos periestigemenos (U+2E13)</a:documentation>
+               <value>dagger</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Dagger (U+2020)</a:documentation>
+               <value>double_dagger</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Double Dagger (U+2021)</a:documentation>
+               <value>middle_dot</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Middle Dot / Ano Teleia (U+00B7)</a:documentation>
+               <value>four_dot_punctuation</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Four Dot Punctuation (U+2058)</a:documentation>
+               <value>five_dot_punctuation</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Five Dot Punctuation (U+2059)</a:documentation>
+               <value>greek_capital_dotted_lunate_sigma</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Greek Capital Dotted Lunate Sigma / Sigma periestigmenon (U+03FE)</a:documentation>
+               <value>greek_capital_reversed_dotted_lunate_sigma</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Greek Capital Reversed Dotted Lunate Sigma / Antisigma periestigmenon (U+03FF)</a:documentation>
+               <value>greek_kai_symbol</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Greek Kai Symbol (U+03D7)</a:documentation>
+               <value>greek_numeral_sign</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Greek Numeral Sign (U+0374)</a:documentation>
+               <value>greek_lower_numeral_sign</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Greek Lower Numeral Sign (U+0375)</a:documentation>
             </choice>
          </attribute>
          <optional>
@@ -6476,7 +6543,7 @@ Suggested values include: 1] intern; 2] draft; 3] unfinished; 4] final; 5] appro
                       context="tei:msContents|tei:physDesc|tei:history|tei:additional">
                <sch:let name="gi" value="name(.)"/>
                <sch:report test="preceding-sibling::*[ name(.) eq $gi ]                           and                           not( following-sibling::*[ name(.) eq $gi ] )">
-          Only one <sch:name/> is allowed as a child of <sch:value-of select="name(..)"/>.
+          Only one &lt;<sch:name/>&gt; is allowed as a child of &lt;<sch:value-of select="name(..)"/>&gt;.
         </sch:report>
             </sch:rule>
          </pattern>
@@ -6621,7 +6688,7 @@ Suggested values include: 1] intern; 2] draft; 3] unfinished; 4] final; 5] appro
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       xmlns:xi="http://www.w3.org/2001/XInclude"
                       context="tei:msIdentifier">
-               <sch:report test="not( parent::tei:msPart )                           and                           ( child::*[1]/self::idno  or  child::*[1]/self::altIdentifier  or  normalize-space(.) eq '')">An msIdentifier must contain either a repository or location.</sch:report>
+               <sch:report test="not( parent::tei:msPart )                           and                           ( child::*[1]/self::idno  or  child::*[1]/self::altIdentifier  or  normalize-space(.) eq '')">An &lt;msIdentifier&gt; must contain either a &lt;repository&gt; or &lt;location&gt;.</sch:report>
             </sch:rule>
          </pattern>
          <ref name="tei_att.global.attribute.n"/>
@@ -7317,6 +7384,7 @@ Suggested values include: 1] paper; 2] parch (parchment); 3] mixed</a:documentat
             </zeroOrMore>
          </choice>
          <ref name="tei_att.global.attributes"/>
+         <ref name="tei_att.datable.attributes"/>
          <ref name="tei_att.editLike.attributes"/>
          <ref name="tei_att.sortable.attributes"/>
          <optional>
@@ -7479,12 +7547,43 @@ Suggested values include: 1] paper; 2] parch (parchment); 3] mixed</a:documentat
                       xmlns:xi="http://www.w3.org/2001/XInclude"
                       context="tei:subst">
                <sch:assert test="child::tei:add and (child::tei:del or child::tei:surplus)">
-                  <sch:name/> must have at least one child add and at least one child del or surplus</sch:assert>
+        &lt;<sch:name/>&gt; must have at least one child &lt;add&gt; and at least one child &lt;del&gt; or &lt;surplus&gt;.</sch:assert>
             </sch:rule>
          </pattern>
          <ref name="tei_att.global.attributes"/>
          <ref name="tei_att.dimensions.attributes"/>
-         <ref name="tei_att.transcriptional.attributes"/>
+         <ref name="tei_att.transcriptional.attribute.status"/>
+         <ref name="tei_att.transcriptional.attribute.cause"/>
+         <ref name="tei_att.transcriptional.attribute.seq"/>
+         <ref name="tei_att.editLike.attribute.evidence"/>
+         <ref name="tei_att.editLike.attribute.instant"/>
+         <ref name="tei_att.placement.attribute.place"/>
+         <optional>
+            <attribute name="hand">
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">points to a <code xmlns="http://www.w3.org/1999/xhtml"
+                        xmlns:rng="http://relaxng.org/ns/structure/1.0">&lt;handNote&gt;</code> element describing the hand considered responsible for the content of the element concerned.
+Suggested values include: 1] #mr; 2] #m1; 3] #m2; 4] #m3; 5] #m4; 6] #m5; 7] unknown</a:documentation>
+               <choice>
+                  <value>#mr</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">manus recentior</a:documentation>
+                  <value>#m1</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Schreiber</a:documentation>
+                  <value>#m2</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Erster Korrektor</a:documentation>
+                  <value>#m3</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Dritte Hand</a:documentation>
+                  <value>#m4</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Fourth hand (as defined in header)</a:documentation>
+                  <value>#m5</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Fifths hand (as defined in header)</a:documentation>
+                  <value>unknown</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Unknown hand</a:documentation>
+                  <data type="anyURI">
+                     <param name="pattern">\S+</param>
+                  </data>
+               </choice>
+            </attribute>
+         </optional>
          <empty/>
       </element>
    </define>
@@ -7785,7 +7884,7 @@ Sample values include: 1] homeoteleuton; 2] homeoarchy; 3] paleographicConfusion
                <sch:let name="srcs" value="tokenize( normalize-space(@source),' ')"/>
                <sch:report test="(   self::tei:classRef                                 | self::tei:dataRef                                 | self::tei:elementRef                                 | self::tei:macroRef                                 | self::tei:moduleRef                                 | self::tei:schemaSpec )                                   and                                   $srcs[2]">
               When used on a schema description element (like
-              <sch:value-of select="name(.)"/>), the @source attribute
+              &lt;<sch:value-of select="name(.)"/>&gt;), the @source attribute
               should have only 1 value. (This one has <sch:value-of select="count($srcs)"/>.)
             </sch:report>
             </sch:rule>
@@ -7917,7 +8016,7 @@ Sample values include: 1] homeoteleuton; 2] homeoarchy; 3] paleographicConfusion
                <sch:let name="srcs" value="tokenize( normalize-space(@source),' ')"/>
                <sch:report test="(   self::tei:classRef                                 | self::tei:dataRef                                 | self::tei:elementRef                                 | self::tei:macroRef                                 | self::tei:moduleRef                                 | self::tei:schemaSpec )                                   and                                   $srcs[2]">
               When used on a schema description element (like
-              <sch:value-of select="name(.)"/>), the @source attribute
+              &lt;<sch:value-of select="name(.)"/>&gt;), the @source attribute
               should have only 1 value. (This one has <sch:value-of select="count($srcs)"/>.)
             </sch:report>
             </sch:rule>
@@ -8005,7 +8104,7 @@ Sample values include: 1] homeoteleuton; 2] homeoarchy; 3] paleographicConfusion
             <sch:rule xmlns="http://www.tei-c.org/ns/1.0"
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:rdgGrp">
-               <sch:assert test="count(tei:lem) lt 2">Only one &lt;lem&gt; element may appear within a &lt;rdgGrp&gt;</sch:assert>
+               <sch:assert test="count(tei:lem) lt 2">Only one &lt;lem&gt; element may appear within a &lt;rdgGrp&gt;.</sch:assert>
             </sch:rule>
          </pattern>
          <ref name="tei_att.global.attributes"/>
@@ -8141,7 +8240,7 @@ Sample values include: 1] homeoteleuton; 2] homeoarchy; 3] paleographicConfusion
                <sch:let name="srcs" value="tokenize( normalize-space(@source),' ')"/>
                <sch:report test="(   self::tei:classRef                                 | self::tei:dataRef                                 | self::tei:elementRef                                 | self::tei:macroRef                                 | self::tei:moduleRef                                 | self::tei:schemaSpec )                                   and                                   $srcs[2]">
               When used on a schema description element (like
-              <sch:value-of select="name(.)"/>), the @source attribute
+              &lt;<sch:value-of select="name(.)"/>&gt;), the @source attribute
               should have only 1 value. (This one has <sch:value-of select="count($srcs)"/>.)
             </sch:report>
             </sch:rule>
@@ -8455,7 +8554,7 @@ Suggested values include: 1] label; 2] data</a:documentation>
                       xmlns:xi="http://www.w3.org/2001/XInclude"
                       context="tei:l//tei:ab">
                <sch:assert test="ancestor::tei:floatingText | parent::tei:figure | parent::tei:note">
-          Abstract model violation: Metrical lines may not contain higher-level divisions such as p or ab, unless ab is a child of figure or note, or is a descendant of floatingText.
+          Abstract model violation: Metrical lines (&lt;l&gt; elements) may not contain higher-level divisions such as &lt;p&gt; or &lt;ab&gt;, unless &lt;ab&gt; is a child of &lt;figure&gt; or &lt;note&gt;, or is a descendant of &lt;floatingText&gt;.
         </sch:assert>
             </sch:rule>
          </pattern>
@@ -8479,9 +8578,9 @@ Suggested values include: 1] label; 2] data</a:documentation>
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       xmlns:xi="http://www.w3.org/2001/XInclude"
                       context="tei:seg">
-               <sch:report test="@type='insertion' and not(ancestor::tei:quote or ancestor::tei:seg[@type='psq'] or ancestor::tei:said)">Only to be used in a quote or a pseudo-quote or said</sch:report>
-               <sch:report test="(@type='allusion' or @type='similar' or @type='source') and not(@next or child::tei:ref)">If it's an allusion, a reference needs to be added</sch:report>
-               <sch:report test="(@type='textpart') and not(@subtype and @n)">If it's a textpart, a subtype needs to be added. The segment needs also to be numbered.</sch:report>
+               <sch:report test="@type='insertion' and not(ancestor::tei:quote or ancestor::tei:seg[@type='psq'] or ancestor::tei:said)">[ant_seg-1] Only to be used in a quote or a pseudo-quote or said</sch:report>
+               <sch:report test="(@type='allusion' or @type='similar' or @type='source' or @type='testimonium') and not(@next or child::tei:ref)">[ant_seg-2] If it's an allusion, similie or a testimonium, a reference needs to be added</sch:report>
+               <sch:report test="(@type='textpart') and not(@subtype and @n)">[ant_seg-3] If it's a textpart, a subtype needs to be added. The segment needs also to be numbered.</sch:report>
             </sch:rule>
          </pattern>
          <ref name="tei_att.global.attributes"/>
@@ -8503,6 +8602,8 @@ Suggested values include: 1] label; 2] data</a:documentation>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">is similar to another text or story</a:documentation>
                   <value>source</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">is source of something</a:documentation>
+                  <value>testimonium</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">is a testimonium (a later, secondary testimony to the text)</a:documentation>
                   <value>textpart</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">is a textpart (below a paragraph)</a:documentation>
                </choice>
@@ -8657,7 +8758,7 @@ Suggested values include: 1] label; 2] data</a:documentation>
             <sch:rule xmlns="http://www.tei-c.org/ns/1.0"
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:s">
-               <sch:report test="tei:s">You may not nest one s element within another: use seg instead</sch:report>
+               <sch:report test="tei:s">You may not nest one &lt;s&gt; element within another: use &lt;seg&gt; instead.</sch:report>
             </sch:rule>
          </pattern>
          <ref name="tei_att.global.attributes"/>

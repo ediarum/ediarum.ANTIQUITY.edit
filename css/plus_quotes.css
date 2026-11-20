@@ -39,27 +39,31 @@ oxy|processing-instruction[oxy_comment_start]
 /* Zitat */
 
 quote{
-    -oxy-placeholder-content:"${i18n(css_css.plus_quotes.string.0)}"   
+    -oxy-placeholder-content:"[Zitat eintragen]"   
 }
 
 
 /* Pseudo-Zitat */
 
 seg[type="psq"]{
-    -oxy-placeholder-content:"${i18n(css_css.plus_quotes.string.1)}"
+    -oxy-placeholder-content:"[Pseudo-Zitat eintragen]"
 }
 /* Anspielung */
 
 seg[type="allusion"]{
-    -oxy-placeholder-content:"${i18n(css_css.plus_quotes.string.2)}"
+    -oxy-placeholder-content:"[Text der Anspielung eintragen]"
 }
 
 seg[type="similar"]{
-    -oxy-placeholder-content:"${i18n(css_css.plus_quotes.string.3)}"
+    -oxy-placeholder-content:"[Text der Simile eintragen]"
 }
 
 seg[type="source"]{
-    -oxy-placeholder-content:"${i18n(css_css.plus_quotes.string.4)}"
+    -oxy-placeholder-content:"[Text der Quelle eintragen]"
+}
+
+seg[type="testimonium"]{
+    -oxy-placeholder-content:"[Text des Testimoniums eintragen]"
 }
 
 ref[cRef]{
@@ -69,6 +73,11 @@ ref[cRef]{
 ref[cRef]:after {
   content: oxy_concat('(', attr(cRef) ,')');
   font-size: 0.9em;
+}
+
+ref[cRef] + ref[cRef]:before {
+    content: " ";
+    font-size: 0.9em;
 }
 
 
@@ -82,7 +91,8 @@ TEI[telota|doctype="edition"] cit quote,
 TEI[telota|doctype="edition"] seg[type="psq"],
 TEI[telota|doctype="edition"] seg[type="allusion"],
 TEI[telota|doctype="edition"] seg[type="similar"],
-TEI[telota|doctype="edition"] seg[type="source"]
+TEI[telota|doctype="edition"] seg[type="source"],
+TEI[telota|doctype="edition"] seg[type="testimonium"]
 {
     background-color:#ffee93;
     padding-left: 10px; 

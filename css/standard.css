@@ -33,6 +33,12 @@ along with ediarum.ANTIQUITY.edit. If not, see <http://www.gnu.org/licenses/>.
     font-weight: normal;
 }
 
+@font-face{
+    font-family: "Estrangelo Edessa";
+    src: url("../fonts/SyrCOMEdessa.otf");
+    font-weight: normal;
+}
+
 oxy|processing-instruction{
     visibility:-oxy-collapse-text;
     -oxy-display-tags: none;
@@ -64,14 +70,14 @@ titleStmt {
 }
 
 titleStmt title {
-    -oxy-placeholder-content: "${i18n(css_css.standard.string.0)}";
+    -oxy-placeholder-content: "Titel";
     -oxy-display-tags: none;
     font-size: 1.5em;
 }
 
 titleStmt title idno {
     padding: 0 0.5em 0 0;
-    -oxy-placeholder-content: "${i18n(css_css.standard.string.1)}";
+    -oxy-placeholder-content: "Briefnummer";
     -oxy-display-tags: none;
 }
 
@@ -86,7 +92,7 @@ titleStmt respStmt {
 }
 
 teiHeader > editor:after {
-    content: "${i18n(css_css.standard.string.2)}";
+    content: "(Herausgeber)";
 }
 
 respStmt resp,
@@ -145,13 +151,13 @@ publicationStmt availability{
 }
 
 publicationStmt date:before{
-    content:"${i18n(css_css.standard.string.3)}"
+    content:"(Geplantes) Veröffentlichungsdatum : "
 }
 
 publicationStmt date{
     display:block;
     margin-bottom:1em;
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.4)}";
+    -oxy-placeholder-content:"Datum der Veröffentlichung";
     -oxy-show-placeholder:always;
     color:black;
     text-align:right;
@@ -165,48 +171,48 @@ publicationStmt idno{
 }
 
 publicationStmt idno{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.5)}";
+    -oxy-placeholder-content:"Bitte ausfüllen oder löschen über 'Rechtsklick > Komplett löschen'";
     -oxy-show-placeholder:always;
 }
 
 publicationStmt idno[type="PTA"]:before{
-    content: "${i18n(css_css.standard.string.6)}"
+    content: "PTA-Signatur: "
 }
 
 publicationStmt idno[type="CPG"]:before{
-    content: "${i18n(css_css.standard.string.7)}"
+    content: "CPG-Signatur: "
 }
 
 publicationStmt idno[type="BHG"]:before{
-    content: "${i18n(css_css.standard.string.8)}"
+    content: "BHG-Signatur: "
 }
 
 publicationStmt idno[type="Aldama"]:before{
-    content: "${i18n(css_css.standard.string.9)}"
+    content: "Aldama: "
 }
 
 publicationStmt idno[type="Pinakes-Oeuvre"]:before{
-    content: "${i18n(css_css.standard.string.10)}"
+    content: "Pinakes-Oeuvre-Signatur: "
 }
 
 publicationStmt idno[type="ClaCla"]:before{
-    content: "${i18n(css_css.standard.string.11)}"
+    content: "ClaCla-Signatur: "
 }
 
 publicationStmt idno[type="TLG"]:before{
-    content: "${i18n(css_css.standard.string.12)}"
+    content: "TLG-Signatur: "
 }
 
 msDesc msIdentifier settlement{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.13)}";
+    -oxy-placeholder-content:"Aufbewahrungsort der Handschrift";
     -oxy-show-placeholder:always;
 }
 msDesc msIdentifier repository{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.14)}";
+    -oxy-placeholder-content:"Bibliothek der Handschrift";
     -oxy-show-placeholder:always;
 }
 msDesc msIdentifier idno{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.15)}";
+    -oxy-placeholder-content:"Signatur der Handschrift";
     -oxy-show-placeholder:always;
 }
 
@@ -220,15 +226,15 @@ msIdentifier[xml|id='_']{
 }
 
 msIdentifier[xml|id][corresp]:after {
-  content: "${i18n(css_css.standard.string.16)}" attr(xml|id) "${i18n(css_css.standard.string.17)}" attr(corresp);
+  content: "\A Sigle: " attr(xml|id) ", ID: " attr(corresp);
 }
 
 msIdentifier[xml|id]:after {
-  content: "${i18n(css_css.standard.string.18)}" attr(xml|id);
+  content: "\A Sigle: " attr(xml|id);
 }
 
 msIdentifier[corresp]:after {
-  content: "${i18n(css_css.standard.string.19)}" attr(corresp);
+  content: "\A ID: " attr(corresp);
 }
 
 
@@ -248,12 +254,12 @@ keywords[scheme="#editionstatus"]:empty{
 }
 
 keywords[scheme="#comphistsem"]:before{
-    content: "${i18n(css_css.standard.string.20)}" oxy_editor(type, button, actionID, ANT_textClass, transparent, true, color, black, text-align, right);
+    content: "Textklasse(n):" oxy_editor(type, button, actionID, ANT_textClass, transparent, true, color, black, text-align, right);
     font-weight:bold;
 }
 
 keywords[scheme="#editionstatus"]:before{
-    content: "${i18n(css_css.standard.string.21)}" oxy_editor(type, button, actionID, ANT_keywords\[editionstatus\], transparent, true, color, black, text-align, right);
+    content: "Editionsstatus " oxy_editor(type, button, actionID, ANT_keywords\[editionstatus\], transparent, true, color, black, text-align, right);
     font-weight:bold;
 }
 
@@ -278,12 +284,12 @@ textClass keywords term{
 }
 
 textClass keywords term{
-    -oxy-placeholder-content: "${i18n(css_css.standard.string.22)}";
+    -oxy-placeholder-content: "[Textklasse]";
     -oxy-show-placeholder : always ;
 }
 
 sourceDesc:empty{
-    content:"${i18n(css_css.standard.string.23)}";
+    content:"Textzeugen eintragen über die Symbolleiste > Variantenapparat (Metadaten)";
     font-weight:bold;
     font-size:120%;
     background-color: #abbcff;;
@@ -314,7 +320,7 @@ sourceDesc msDesc {
 }
 
 sourceDesc msDesc:before {
-    content: "${i18n(css_css.standard.string.24)}";
+    content: "Handschrift: ";
     font-weight:bold;
 }
 
@@ -323,12 +329,12 @@ sourceDesc msDesc * {
 }
 
 sourceDesc msDesc idno[type='uri']:before {
-    content: "${i18n(css_css.standard.string.25)}";
+    content: "\A URI: ";
 }
 
 sourceDesc msDesc physDesc p {
     display: block;
-    -oxy-placeholder-content: "${i18n(css_css.standard.string.26)}";
+    -oxy-placeholder-content: "[Hier Papier, Format etc. eintragen]";
 }
 
 sourceDesc msDesc physDesc objectDesc{
@@ -337,7 +343,7 @@ sourceDesc msDesc physDesc objectDesc{
 }
 
 sourceDesc msDesc physDesc objectDesc:before {
-    content: "${i18n(css_css.standard.string.27)}";
+    content: "Handschriftenbeschreibung: ";
     font-style: normal;
     font-weight: bold;
 }
@@ -375,15 +381,15 @@ abbr[type='siglum']{
 }
 
 listWit witness abbr{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.28)}";
+    -oxy-placeholder-content:"[Sigle der Handschrift]";
 }
 
 listBibl bibl abbr{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.29)}";
+    -oxy-placeholder-content:"[Sigle der Edition]";
 }
 
 listPerson person abbr{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.30)}";
+    -oxy-placeholder-content:"[Sigle Konjektor:in]";
 }
 
 listWit witness abbr:after,
@@ -394,7 +400,7 @@ listPerson person abbr:after{
 
 /* Handschriftliche Textzeugen */
 sourceDesc > listWit:not([xml|id]):before{
-    content: "${i18n(css_css.standard.string.31)}";
+    content: "Liste der Textzeugen: Handschriftliche Zeugen";
     font-weight:bold;
     font-size:110%;
 }
@@ -427,29 +433,29 @@ listWit:not([xml|id]) witness{
 }
 
 witness name{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.32)}";
+    -oxy-placeholder-content:"[Lateinischer Name der Handschrift]";
     -oxy-show-placeholder:always;
 }
 
 witness name:not([key]):after{
-    content: "${i18n(css_css.standard.string.33)}";
+    content: "Bitte Verweis auf die Handschriftenbeschreibung setzen, ggf. diese neu anlegen";
     border:solid red;
     padding: 1px;
     display:block;
 }
 
 witness origDate{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.34)}";
+    -oxy-placeholder-content:"[Datierung der Handschrift]";
     -oxy-show-placeholder:always;
 }
 
 witness locus{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.35)}";
+    -oxy-placeholder-content:"[Folia bzw. Seiten der Handschrift]";
     -oxy-show-placeholder:always;
 }
 
 sourceDesc listWit name:before {
-  content: "${i18n(css_css.standard.string.36)}";
+  content: "Name: ";
 }
 
 sourceDesc listWit name {
@@ -457,7 +463,7 @@ sourceDesc listWit name {
 }
 
 sourceDesc listWit abbr[type='siglum']:before {
-  content: "${i18n(css_css.standard.string.37)}";
+  content: "Sigle: ";
   -oxy-display-tags: none;
 }
 
@@ -466,7 +472,7 @@ sourceDesc listWit abbr[type='siglum'] {
 }
 
 sourceDesc listWit origDate:before {
-  content: "${i18n(css_css.standard.string.38)}";
+  content: "Datierung: ";
 }
 
 sourceDesc listWit origDate {
@@ -474,7 +480,7 @@ sourceDesc listWit origDate {
 }
 
 sourceDesc listWit locus:before {
-  content: "${i18n(css_css.standard.string.39)}";
+  content: "Folia/Seiten: ";
 }
 
 sourceDesc listWit locus {
@@ -484,7 +490,7 @@ sourceDesc listWit locus {
 /* frühere Editionen */
 
 sourceDesc > listBibl:before{
-    content: "${i18n(css_css.standard.string.40)}";
+    content: "Liste der Textzeugen: frühere Editionen";
     font-weight:bold;
     font-size:110%;
 }
@@ -500,27 +506,27 @@ listBibl listBibl[xml|id] > head{
 }
 
 listBibl editor{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.41)}";
+    -oxy-placeholder-content:"[Herausgeber der Edition]";
     -oxy-show-placeholder:always;
 }
 
 listBibl title{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.42)}";
+    -oxy-placeholder-content:"[Titel der Edition]";
     -oxy-show-placeholder:always;
 }
 
 listBibl pubPlace{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.43)}";
+    -oxy-placeholder-content:"[Erscheinungsort der Edition]";
     -oxy-show-placeholder:always;
 }
 
 listBibl publisher{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.44)}";
+    -oxy-placeholder-content:"[Verlag/Verleger der Edition]";
     -oxy-show-placeholder:always;
 }
 
 listBibl date{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.45)}";
+    -oxy-placeholder-content:"[Veröffentlichungsjahr der Edition]";
     -oxy-show-placeholder:always;
 }
 
@@ -532,7 +538,7 @@ listBibl title:after{
 }
 
 sourceDesc listBibl bibl abbr[type='siglum']:before {
-  content: "${i18n(css_css.standard.string.46)}";
+  content: "Sigle: ";
   -oxy-display-tags: none;
 }
 
@@ -541,7 +547,7 @@ sourceDesc listBibl bibl abbr[type='siglum'] {
 }
 
 sourceDesc listBibl bibl title:before {
-  content: "${i18n(css_css.standard.string.47)}";
+  content: "Titel: ";
   -oxy-display-tags: none;
 }
 
@@ -554,7 +560,7 @@ sourceDesc listBibl bibl title {
 } */
 
 sourceDesc listBibl bibl editor:before {
-  content: "${i18n(css_css.standard.string.48)}";
+  content: "Herausgeber: ";
   -oxy-display-tags: none;
 }
 sourceDesc listBibl bibl editor {
@@ -562,7 +568,7 @@ sourceDesc listBibl bibl editor {
 }
 
 sourceDesc listBibl bibl pubPlace:before {
-  content: "${i18n(css_css.standard.string.49)}";
+  content: "Erscheinungsort: ";
   -oxy-display-tags: none;
 }
 
@@ -571,7 +577,7 @@ sourceDesc listBibl bibl pubPlace {
 }
 
 sourceDesc listBibl bibl publisher:before {
-  content: "${i18n(css_css.standard.string.50)}";
+  content: "Verlag: ";
   -oxy-display-tags: none;
 }
 
@@ -624,35 +630,35 @@ sourceDesc listBibl biblStruct idno {
 }
 
 /* clean separators and labels */
-sourceDesc listBibl biblStruct title:before { content: "${i18n(css_css.standard.string.51)}"; font-weight:bold;}
+sourceDesc listBibl biblStruct title:before { content: "Titel: "; font-weight:bold;}
 sourceDesc listBibl biblStruct title:after { content: ", "; }
 
 sourceDesc listBibl biblStruct editor:before,
-sourceDesc listBibl biblStruct author:before { content: "${i18n(css_css.standard.string.52)}"; font-weight:bold;}
+sourceDesc listBibl biblStruct author:before { content: "Herausgeber: "; font-weight:bold;}
 sourceDesc listBibl biblStruct editor:after,
 sourceDesc listBibl biblStruct author:after { content: ", "; }
 
 /* sourceDesc listBibl biblStruct forename:after { content: " "; } */
 /* sourceDesc listBibl biblStruct surname:after { content: ", "; } */
 
-sourceDesc listBibl biblStruct pubPlace:before { content: "${i18n(css_css.standard.string.53)}"; font-weight:bold;}
+sourceDesc listBibl biblStruct pubPlace:before { content: "Erscheinungsort: "; font-weight:bold;}
 sourceDesc listBibl biblStruct pubPlace:after { content: ", "; }
 
-sourceDesc listBibl biblStruct publisher:before { content: "${i18n(css_css.standard.string.54)}"; font-weight:bold;}
+sourceDesc listBibl biblStruct publisher:before { content: "Verlag: "; font-weight:bold;}
 sourceDesc listBibl biblStruct publisher:after { content: ", "; }
 
-sourceDesc listBibl biblStruct date:before { content: "${i18n(css_css.standard.string.55)}"; font-weight:bold;}
+sourceDesc listBibl biblStruct date:before { content: "Jahr: "; font-weight:bold;}
 sourceDesc listBibl biblStruct date:after { content: ", "; }
 
-sourceDesc listBibl biblStruct biblScope:before { content: "${i18n(css_css.standard.string.56)}"; font-weight:bold;}
+sourceDesc listBibl biblStruct biblScope:before { content: "Seiten: "; font-weight:bold;}
 sourceDesc listBibl biblStruct biblScope:after { content: ", "; font-weight:bold;}
-sourceDesc listBibl biblStruct idno:before { content: "${i18n(css_css.standard.string.57)}"; }
+sourceDesc listBibl biblStruct idno:before { content: "ID: "; }
 sourceDesc listBibl biblStruct idno:after { content: ", "; }
 
 
 /* Konjektoren */
 sourceDesc > listPerson:before{
-    content: "${i18n(css_css.standard.string.58)}";
+    content: "Konjektor:innen";
     font-weight:bold;
     font-size:110%;
 }
@@ -668,7 +674,7 @@ sourceDesc listPerson person {
 }
 
 sourceDesc listPerson person abbr[type='siglum']:before {
-  content: "${i18n(css_css.standard.string.59)}";
+  content: "Sigle: ";
   -oxy-display-tags: none;
 }
 
@@ -681,7 +687,7 @@ sourceDesc listPerson person persName {
 }
 
 sourceDesc listPerson person persName forename:before {
-  content: "${i18n(css_css.standard.string.60)}";
+  content: "Vorname: ";
 }
 
 sourceDesc listPerson person persName forename {
@@ -689,7 +695,7 @@ sourceDesc listPerson person persName forename {
 }
 
 sourceDesc listPerson person persName surname:before {
-  content: "${i18n(css_css.standard.string.61)}";
+  content: " \A  Nachname: ";
 }
 
 sourceDesc listPerson person persName surname {
@@ -698,12 +704,12 @@ sourceDesc listPerson person persName surname {
 
 sourceDesc listPerson note{
     display:block;
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.62)}";
+    -oxy-placeholder-content:"[Zitierhinweis]";
 }
 
 ref {
     -oxy-display-tags: none;
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.63)}";
+    -oxy-placeholder-content:"[Quelle]";
 }
 
 ref[target]{
@@ -726,6 +732,11 @@ ref[cRef]:after {
   font-size: 0.9em;
 }
 
+ref[cRef] + ref[cRef]:before {
+    content: " ";
+    font-size: 0.9em;
+}
+
 /*
 listWit[n='textWitnesses'] listWit witness{
     content: oxy_xpath(oxy_concat("string-join(//listWit[@n='textWitnesses']/witness[contains('",attr("sameAs"),"',@xml:id)]/idno[@type='siglum']/string(), ' ')")) " ";
@@ -742,17 +753,17 @@ revisionDesc {
     }
 
 revisionDesc:before {
-    content: "${i18n(css_css.standard.string.64)}";
+    content: "Bearbeitungshistorie";
     }
 
 revisionDesc[status]:not([status="approved"]):before {
         font-family: FontAwesome;
         font-size:120%;
-        content: "${i18n(css_css.standard.string.65)}" "\26ab"
+        content: "Bearbeitungshistorie \26ab"
         oxy_popup(
             edit, "@status", 
             values, "draft, unfinished, final, intern", 
-            labels, "${i18n(css_css.standard.string.66)}",
+            labels, "Entwurf, Noch in Bearbeitung, Finale Version, interne Version",
             resultSeparator, " ", 
             columns, 15, 
             selectionMode, "single",
@@ -763,7 +774,7 @@ revisionDesc[status]:not([status="approved"]):before {
 
 revisionDesc[status="approved"]:before{
         font-family: FontAwesome;
-        content: "${i18n(css_css.standard.string.67)}";
+        content: "\26ab Freigegebene, finale Version";
     }
 
 revisionDesc[status='draft']:before{
@@ -818,19 +829,19 @@ max-width : 50rem ;
 
 line-height : 1.4 ;
 -oxy-show-placeholder : always ;
--oxy-placeholder-content : "${i18n(css_css.standard.string.68)}" ;
+-oxy-placeholder-content : "[Kommentar zur Änderung eingeben]" ;
 }
 
 revisionDesc change {
     -oxy-show-placeholder: always;
-    -oxy-placeholder-content: "${i18n(css_css.standard.string.69)}";
+    -oxy-placeholder-content: "[Kommentar zur Änderung eingeben]";
     }
 revisionDesc change:before {
     	content: oxy_editor(type,datePicker,edit,'@when',format,'yyyy-MM-dd');
     }
  revisionDesc change[who]:before {
     	content: oxy_editor(type,datePicker,edit,'@when',format,'yyyy-MM-dd')
-        	     "${i18n(css_css.standard.string.70)}" oxy_editor(type,text,edit,'@who',columns,10) " ";
+        	     " von " oxy_editor(type,text,edit,'@who',columns,10) " ";
     }
 
 
@@ -929,13 +940,13 @@ text gb[n][edRef]:after {
 
 text pb[facs]:after,
 text gb[facs]:after{
-    content: "${i18n(css_css.standard.string.71)}";
+    content: "(folio)";
     /*font-family: "BBAWfont-italic";*/
 }
 
 text pb[facs][edRef]:after,
 text gb[facs][edRef]:after {
-  content: "${i18n(css_css.standard.string.72)}" attr(edRef) ")";
+  content: "(folio) (" attr(edRef) ")";
   /*font-family: "BBAWfont-italic";*/
 }
 
@@ -970,11 +981,11 @@ text list {
 }
 
 item{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.73)}";
+    -oxy-placeholder-content:"Listenpunkt";
 }
 
 list head{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.74)}";
+    -oxy-placeholder-content:"Überschrift einer Liste";
 }
 
 /* Authors editing */
@@ -996,20 +1007,20 @@ quote add,
 text add {
     color: green;
     -oxy-display-tags: none;
-    -oxy-placeholder-content: "${i18n(css_css.standard.string.75)}"
+    -oxy-placeholder-content: "[Hinzufügung]"
 }
 
 retrace {
     color: green;
     font-weight:bold;
     -oxy-display-tags: none;
-    -oxy-placeholder-content: "${i18n(css_css.standard.string.76)}";
+    -oxy-placeholder-content: "[Überschreiben bzw. Nachzeichnen des ursprünglichen Textes]";
 }
 
 text hi[rend="majuscule"] {
     text-transform: uppercase;
     -oxy-display-tags: none;
-    -oxy-placeholder-content: "${i18n(css_css.standard.string.77)}"
+    -oxy-placeholder-content: "[Majuskel]"
 }
 
 quote hi[rend="overline"],
@@ -1062,7 +1073,7 @@ app supplied:after,
 
 
 TEI[telota|doctype="transcripton"] text supplied[cert="low"]:before {
-    content: "${i18n(css_css.standard.string.78)}";
+    content: "zu ergänzen wohl ⟨";
     /*font-family: "BBAWfont-italic";*/
     color: gray;
 }
@@ -1111,17 +1122,17 @@ text choice expan {
     font-style: italic;
     background-color: #E8FFDD;
     -oxy-display-tags: none;
-    -oxy-placeholder-content: "${i18n(css_css.standard.string.79)}";
+    -oxy-placeholder-content: "[Normalisierte Schreibung]";
 }
 
 quote choice corr,
 text choice corr {
-    -oxy-placeholder-content: "${i18n(css_css.standard.string.80)}";
+    -oxy-placeholder-content: "[Korrigierte Schreibung]";
 }
 
 quote corr[type="deleted"],
 text corr[type="deleted"] {
-    content: "${i18n(css_css.standard.string.81)}";
+    content: "[gelöscht]";
     font-style: italic;
     color: green;
 }
@@ -1135,7 +1146,7 @@ text choice abbr {
 quote choice expan,
 text choice expan {
     background-color: #E8FFDD;
-    -oxy-placeholder-content: "${i18n(css_css.standard.string.82)}";
+    -oxy-placeholder-content: "[Aufgelöste Schreibung]";
 }
 
 quote gap,
@@ -1155,7 +1166,7 @@ text unclear:after {
 
 quote unclear,
 text unclear {
-    -oxy-placeholder-content: "${i18n(css_css.standard.string.83)}";
+    -oxy-placeholder-content: "[Unsichere Lesung]";
 }
 
 
@@ -1171,7 +1182,7 @@ text damage {
 
 text damage:empty {
     -oxy-display-tags: none;
-    content: "${i18n(css_css.standard.string.84)}";
+    content: "Schadhafte Stelle";
 }
 
 text damage:before {
@@ -1224,7 +1235,7 @@ titleStmt title {
 titleStmt author{
     display: block;
     -oxy-display-tags: none;
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.85)}"
+    -oxy-placeholder-content:"Autor"
 }
 
 msIdentifier altIdentifier{
@@ -1232,11 +1243,11 @@ msIdentifier altIdentifier{
 }
 
 msIdentifier altIdentifier[type='diktyon']:before{
-    content: "${i18n(css_css.standard.string.86)}" 
+    content: "Diktyon-Signatur: " 
 }
 
 msIdentifier altIdentifier:before{
-    content: "${i18n(css_css.standard.string.87)}" 
+    content: "weitere Signatur: " 
 }
 
 encodingDesc{
@@ -1244,14 +1255,14 @@ encodingDesc{
 }
 
 profileDesc creation:before{
-    content:"${i18n(css_css.standard.string.88)}";
+    content:"Erstellungs-";
     font-style:normal;
     font-weight:bold;
 }
 
 profileDesc creation date {
     display: block;
-    content: oxy_editor(type,button,actionID,ANT_creation_date_when) "${i18n(css_css.standard.string.89)}"oxy_editor(type,button,actionID,ANT_creation_date_fromTo) "${i18n(css_css.standard.string.90)}"oxy_editor(type,button,actionID,ANT_creation_date_notBeforeNotAfter);
+    content: oxy_editor(type,button,actionID,ANT_creation_date_when) " oder "oxy_editor(type,button,actionID,ANT_creation_date_fromTo) " oder "oxy_editor(type,button,actionID,ANT_creation_date_notBeforeNotAfter);
 }
 
 /* ANT_creation_date */
@@ -1259,12 +1270,12 @@ profileDesc creation date {
 profileDesc creation placeName {
     display: block;
     /*-oxy-editable: false;*/
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.91)}";
+    -oxy-placeholder-content:"Schreibort";
     -oxy-show-placeholder:always;
 }
 
 profileDesc creation date:before {
-    content: "${i18n(css_css.standard.string.92)}";
+    content: "Datum: ";
 }
 
 profileDesc creation date[when] {
@@ -1274,20 +1285,20 @@ profileDesc creation date[when] {
 }
 
 profileDesc creation date[from] {
-    content: oxy_editor(type,datePicker,edit,'@from',format,'yyyy-MM-dd') "${i18n(css_css.standard.string.93)}" oxy_editor(type,datePicker,edit,'@to',format,'yyyy-MM-dd');
+    content: oxy_editor(type,datePicker,edit,'@from',format,'yyyy-MM-dd') " bis " oxy_editor(type,datePicker,edit,'@to',format,'yyyy-MM-dd');
     -oxy-display-tags: none;
     background-color:transparent!important;
 }
 
 profileDesc creation date[notBefore] {
-    content: "${i18n(css_css.standard.string.94)}" oxy_editor(type,datePicker,edit,'@notBefore',format,'yyyy-MM-dd') "${i18n(css_css.standard.string.95)}" oxy_editor(type,datePicker,edit,'@notAfter',format,'yyyy-MM-dd');
+    content: "Nicht vor" oxy_editor(type,datePicker,edit,'@notBefore',format,'yyyy-MM-dd') " und nicht nach " oxy_editor(type,datePicker,edit,'@notAfter',format,'yyyy-MM-dd');
     -oxy-display-tags: none;
     background-color:transparent!important;
 }
 
 
 profileDesc creation placeName:before {
-    content: "${i18n(css_css.standard.string.96)}";
+    content: "Ort: ";
 }
 
 
@@ -1297,11 +1308,11 @@ profileDesc, langUsage, language{
 }
 
 language:before{
-    content:"${i18n(css_css.standard.string.97)}" attr(ident)" - "
+    content:"\A Schreibsprache: " attr(ident)" - "
 }
 
 language:empty{
-    -oxy-placeholder-content: "${i18n(css_css.standard.string.98)}";
+    -oxy-placeholder-content: "Schreibsprache (Freitext)";
     -oxy-show-placeholder:always;
 }
 
@@ -1320,7 +1331,7 @@ handDesc{
 }
 
 handDesc:before{
-    content: "${i18n(css_css.standard.string.99)}"attr(hands);
+    content: "Anzahl der Schreiber: "attr(hands);
     font-weight: bold!important;
 }
 
@@ -1329,12 +1340,12 @@ handDesc:before{
 
 div head title{
     -oxy-display-tags: none;
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.100)}";
+    -oxy-placeholder-content:"Titel eingeben";
     display: block;
 }
 
 div:not([xml|lang]):before{
-    content: "${i18n(css_css.standard.string.101)}" oxy_editor(type,button,actionID,ANT_div_xml-lang);;
+    content: "Schreibsprache: " oxy_editor(type,button,actionID,ANT_div_xml-lang);;
     color:gray;
     background-color:#abbcff
 }
@@ -1342,7 +1353,7 @@ div:not([xml|lang]):before{
 /* ANT_div/@xml:lang */
 
 div[xml|lang]:before{
-    content: "${i18n(css_css.standard.string.102)}" attr(xml|lang);
+    content: "Schreibsprache: " attr(xml|lang);
     color:gray;
     font-size: 75%;
 }
@@ -1350,6 +1361,10 @@ div[xml|lang]:before{
 div[xml|lang="syc"]{
 	direction: rtl;
     display: block;
+    font-family: "Estrangelo Edessa";
+}
+
+div[xml|lang="syc"] * {
     font-family: "Estrangelo Edessa";
 }
 
@@ -1364,65 +1379,69 @@ div[type='textpart'][subtype]:before{
 }
 
 div[type='textpart'][subtype='section']:before{
-    content: "${i18n(css_css.standard.string.103)}" attr(n);
+    content: "Sektion " attr(n);
 }
 
 div[type='textpart'][subtype='fragment']:before{
-    content: "${i18n(css_css.standard.string.104)}" attr(n);
+    content: "Fragment " attr(n);
 }
 
 div div[type='textpart'][subtype='commented']:before{
-    content: "${i18n(css_css.standard.string.105)}" attr(n);
+    content: "Kommentar " attr(n);
 }
 
 div div[type='textpart'][subtype='commentary']:before{
-    content: "${i18n(css_css.standard.string.106)}" attr(n);
+    content: "vergleichbarer Text " attr(n);
 }
 
 /* weitere Abschnitte (Editionstext) */
 
 div[type='edition'] div[type='textpart'][subtype='commented']:before{
-    content: "${i18n(css_css.standard.string.107)}" attr(n);
+    content: "Kommentierter Text " attr(n);
 }
 
 div[type='edition'] div[type='textpart'][subtype='commentary']:before{
-    content: "${i18n(css_css.standard.string.108)}" attr(n);
+    content: "Kommentierung " attr(n);
 }
 
 div[type='textpart'][subtype='book']:before{
-    content: "${i18n(css_css.standard.string.109)}" attr(n);
+    content: "Buch " attr(n);
 }
 
 div[type='textpart'][subtype='homily']:before{
-    content: "${i18n(css_css.standard.string.110)}" attr(n);
+    content: "Homilie " attr(n);
+}
+
+div[type='textpart'][subtype='letter']:before{
+    content: "Brief " attr(n);
 }
 
 div[type='textpart'][subtype='chapter']:before{
-    content: "${i18n(css_css.standard.string.111)}" attr(n);
+    content: "Kapitel " attr(n);
 }
 
 div[type='textpart'][subtype='subdok']:before{
-    content: "${i18n(css_css.standard.string.112)}" attr(n);
+    content: "Unterdokument " attr(n);
 }
 
 div[type='textpart'][subtype='praefatio']:before{
-    content: "${i18n(css_css.standard.string.113)}" ;
+    content: "Praefatio " ;
 }
 
 div[type='textpart'][subtype='hypopsalmos']:before{
-    content: "${i18n(css_css.standard.string.114)}";
+    content: "Hypopsalmos ";
 }
 
 div[type='textpart'][subtype='hypothesis']:before{
-    content: "${i18n(css_css.standard.string.115)}";
+    content: "Hypothesis ";
 }
 
 div[type='textpart'][subtype='perioche']:before{
-    content: "${i18n(css_css.standard.string.116)}";
+    content: "Perioche ";
 }
 
 div[type='textpart'][subtype='commented']:before{
-    content: "${i18n(css_css.standard.string.117)}" attr(n);
+    content: "Kommentar " attr(n);
 }
 
 TEI[telota|doctype='edition'] div[type='praefatio'] div[type='section']:after{
@@ -1450,67 +1469,6 @@ TEI[telota|doctype='edition'] div[type='textpart']:after{
 g{
     -oxy-display-tags: none;
     background-color:lightblue;
-}
-
-/* Sonderzeichen */
-
-g[type='diple']{
-    /*content:"›";*/
-    content:"${i18n(css_css.standard.string.118)}";
-}
-
-g[type='doubled_diple']{
-    /*content:"»";*/
-    content:"${i18n(css_css.standard.string.119)}";
-}
-
-g[type='paragraphos']{
-    /*content:"⸏"; = 2014 = Geviertstrich, Gedankenstrich = 2013*/
-    content:"${i18n(css_css.standard.string.120)}";
-}
-
-g[type='asteriskos']{
-    content:"${i18n(css_css.standard.string.121)}";
-}
-
-g[type='forked_paragraphos']{
-    content:"${i18n(css_css.standard.string.122)}";
-}
-
-g[type='reversed_forked_paragraphos']{
-    content:"${i18n(css_css.standard.string.123)}";
-}
-
-g[type='reference_mark']{
-    content:"${i18n(css_css.standard.string.124)}";
-}
-
-g[type='four_dot_mark']{
-    content:"${i18n(css_css.standard.string.125)}";
-}
-
-g[type='dotted_cross']{
-    content:"${i18n(css_css.standard.string.126)}";
-}
-
-g[type='editorial_coronis']{
-    content:"${i18n(css_css.standard.string.127)}";
-}
-
-g[type='dotted_obelos']{
-    content:"${i18n(css_css.standard.string.128)}";
-}
-
-g[type='downwards_ancora']{
-    content:"${i18n(css_css.standard.string.129)}";
-}
-
-g[type='upwards_ancora']{
-    content:"${i18n(css_css.standard.string.130)}";
-}
-
-g[type='dotted_right_pointing_angle']{
-    content:"${i18n(css_css.standard.string.131)}";
 }
 
 /* Sonderzeichen */
@@ -1558,6 +1516,14 @@ g[type='editorial_coronis']{
     content:"\2E0E";
 }
 
+g[type='hypodiastole']{
+    content:"\2E12";
+}
+
+g[type='obelos']{
+    content:"\2013";
+}
+
 g[type='dotted_obelos']{
     content:"\2E13";
 }
@@ -1573,6 +1539,53 @@ g[type='upwards_ancora']{
 g[type='dotted_diple']{
     content:"\2E16";
 }
+g[type='dagger']{
+    content:"\2020";
+}
+g[type='double_dagger']{
+    content:"\2021";
+}
+
+g[type='middle_dot']{
+    content:"\00B7";
+}
+
+g[type='four_dot_punctuation']{
+    content:"\2058";
+}
+
+g[type='five_dot_punctuation']{
+    content:"\2059";
+}
+
+g[type='greek_capital_dotted_lunate_sigma']{
+    content:"\03FE";
+}
+
+g[type='greek_capital_reversed_dotted_lunate_sigma']{
+    content:"\03FF";
+}
+
+g[type='greek_kai_symbol']{
+    content:"\03D7";
+}
+
+g[type='greek_numeral_sign']{
+    content:"\0374";
+}
+
+g[type='greek_lower_numeral_sign']{
+    content:"\0375";
+}
+
+g[type='greek_small_letter_archaic_koppa']{
+    content:"\03D9";
+}
+
+g[type='greek_small_letter_stigma']{
+    content:"\03DB";
+}
+
 
 
 
@@ -1581,14 +1594,14 @@ text hi[rend='initial']{
     font-weight:bold;
     -oxy-display-tags: none;
     font-size:2.2em;
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.132)}"
+    -oxy-placeholder-content:"Initiale"
 }
 
 text hi[rend='ekthesis']{
     font-weight:bold;
     -oxy-display-tags: none;
     font-size:1.6em;
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.133)}"
+    -oxy-placeholder-content:"Ekthesis"
 }
 
 text hi[rend='rubricated']{
@@ -1596,12 +1609,12 @@ text hi[rend='rubricated']{
     color: red;
     font-weight:bold;
     /*font-size:1.6em;*/
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.134)}"
+    -oxy-placeholder-content:"rubrizierter Text"
 }
 
 text hi[rend='superscript']{
     -oxy-display-tags: none;
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.135)}";
+    -oxy-placeholder-content:"hochgestellter Text";
     position: relative; 
     top: -0.5em;
     font-size: 0.7em;
@@ -1609,7 +1622,7 @@ text hi[rend='superscript']{
 
 text num{
     -oxy-display-tags: none;
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.136)}";
+    -oxy-placeholder-content:"Zahl";
 }
 
 text div[xml|lang="grc"] num{
@@ -1627,7 +1640,7 @@ text note[place^='top'],
 text note[place^='bottom'],
 text note[place='margin_inner'],
 text note[place='margin_outer']{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.137)}";
+    -oxy-placeholder-content:"Marginalie eingeben";
     background-color: #FFF5EE;
 }
 
@@ -1648,10 +1661,10 @@ text note[place='margin_outer']{
 }
 
 text note[type='splitter']:before{
-  content: '${i18n(css_css.standard.string.138)}';
+  content: 'Aufteilung: ';
 }
 text note[type='restructure']{
-  content: '${i18n(css_css.standard.string.139)}'
+  content: 'Umstellung: '
 }
 
 /* Nomina Sacra */
@@ -1705,7 +1718,7 @@ TEI[telota|doctype="edition"] cit{
 
 quote[xml|id][next]:before {
     display: block;
-    content: "${i18n(css_css.standard.string.140)}" attr(xml|id) "${i18n(css_css.standard.string.141)}" attr(next);
+    content: "ID: " attr(xml|id) " | Verkn. mit: " attr(next);
     text-align: right;
     color: #423E2C;
     font-size: 91%;
@@ -1714,7 +1727,7 @@ quote[xml|id][next]:before {
 
 quote[xml|id][prev]:before {
     display: block;
-    content: "${i18n(css_css.standard.string.142)}" attr(xml|id) "${i18n(css_css.standard.string.143)}" attr(prev);
+    content: "ID: " attr(xml|id) " | Verkn. mit: " attr(prev);
     text-align: right;
     color: #423E2C;
     font-size: 91%;
@@ -1723,7 +1736,7 @@ quote[xml|id][prev]:before {
 
 seg[xml|id][next]:before {
     display: block;
-    content: "${i18n(css_css.standard.string.144)}" attr(xml|id) "${i18n(css_css.standard.string.145)}" attr(next);
+    content: "ID: " attr(xml|id) " | Verkn. mit: " attr(next);
     text-align: right;
     color: #423E2C;
     font-size: 91%;
@@ -1732,7 +1745,7 @@ seg[xml|id][next]:before {
 
 seg[xml|id][prev]:before {
     display: block;
-    content: "${i18n(css_css.standard.string.146)}" attr(xml|id) "${i18n(css_css.standard.string.147)}" attr(prev);
+    content: "ID: " attr(xml|id) " | Verkn. mit: " attr(prev);
     text-align: right;
     color: #423E2C;
     font-size: 91%;
@@ -1745,7 +1758,8 @@ TEI[telota|doctype="edition"] cit quote,
 TEI[telota|doctype="edition"] seg[type="psq"],
 TEI[telota|doctype="edition"] seg[type="allusion"],
 TEI[telota|doctype="edition"] seg[type="similar"],
-TEI[telota|doctype="edition"] seg[type="source"]
+TEI[telota|doctype="edition"] seg[type="source"],
+TEI[telota|doctype="edition"] seg[type="testimonium"]
 {
     background-color:#ffee93;
     padding-left: 10px; 
@@ -1756,7 +1770,7 @@ TEI[telota|doctype="edition"] seg[type="source"]
 /* Zitat */
 
 TEI[telota|doctype="edition"] quote{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.148)}"   
+    -oxy-placeholder-content:"[Zitat eintragen]"   
 }
 
 /*Explizites Zitat*/
@@ -1766,17 +1780,17 @@ TEI[telota|doctype="edition"] cit ref{
     padding-left: 10px; 
     padding-right: 10px; 
     padding-bottom: 6px;
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.149)}"
+    -oxy-placeholder-content:"[Autor/anführende Phrase des expliziten Zitates]"
 }
 
 TEI[telota|doctype="edition"] cit quote{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.150)}"!important;
+    -oxy-placeholder-content:"[Explizites Zitat]"!important;
 }
 
 /* Pseudo-Zitat */
 
 TEI[telota|doctype="edition"] seg[type="psq"]{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.151)}"
+    -oxy-placeholder-content:"[Pseudo-Zitat eintragen]"
 }
 
 /* Einschub im Zitat */
@@ -1787,15 +1801,19 @@ TEI[telota|doctype="edition"] seg[type="insertion"]{
 /* Anspielung */
 
 TEI[telota|doctype="edition"] seg[type="allusion"]{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.152)}"
+    -oxy-placeholder-content:"[Text der Anspielung eintragen]"
 }
 
 TEI[telota|doctype="edition"] seg[type="similar"]{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.153)}"
+    -oxy-placeholder-content:"[Text der Simile eintragen]"
 }
 
 TEI[telota|doctype="edition"] seg[type="source"]{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.154)}"
+    -oxy-placeholder-content:"[Text der Quelle eintragen]"
+}
+
+TEI[telota|doctype="edition"] seg[type="testimonium"]{
+    -oxy-placeholder-content:"[Text des Testimoniums eintragen]"
 }
 
 /* direkte Rede */
@@ -1828,12 +1846,12 @@ sic:not(:empty):before,sic:not(:empty):after{
 /* Dialoge */
 
 sp speaker{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.155)}";
+    -oxy-placeholder-content:"[sprechende Person in einem Dialog]";
     font-weight:bold;
 }
 
 sp p{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.156)}";
+    -oxy-placeholder-content:"[Dialogtext]";
 }
 
 /* Nachweis von Textzeugen */
@@ -1851,28 +1869,28 @@ app[type="witnesses"] rdg[wit]{
 /* Beginn eines Textzeugen */
 
 witStart{
-    content:"${i18n(css_css.standard.string.157)}";   
+    content:" Beginn: ";   
 }
 
 /* Ende eines Textzeugen */
 
 
 witEnd{
-    content:"${i18n(css_css.standard.string.158)}";
+    content:" Ende: ";
 }
 
 /* Beginn einer Lücke eines Textzeugen */
 
 
 lacunaStart{
-    content:"${i18n(css_css.standard.string.159)}"; 
+    content:" Beginn Lücke: "; 
 }
 
 /* Ende einer Lücke eines Textzeugen */
 
 
 lacunaEnd{
-    content:"${i18n(css_css.standard.string.160)}";  
+    content:" Ende Lücke: ";  
 }
 
 
@@ -1903,12 +1921,12 @@ text app[type="variants"] rdg app{
 } 
 
 app[type="variants"][xml|id]:before {
-    content: "${i18n(css_css.standard.string.161)}" attr(xml|id);
+    content: "Id: " attr(xml|id);
 }
 
 app[type="variants"][xml|id][next]:before {
     display: block;
-    content: "${i18n(css_css.standard.string.162)}" attr(xml|id) "${i18n(css_css.standard.string.163)}" attr(next);
+    content: "ID: " attr(xml|id) " | Verkn. mit: " attr(next);
     text-align: right;
     color: #423E2C;
     font-size: 91%;
@@ -1917,7 +1935,7 @@ app[type="variants"][xml|id][next]:before {
 
 app[type="variants"][xml|id][prev]:before {
     display: block;
-    content: "${i18n(css_css.standard.string.164)}" attr(xml|id) "${i18n(css_css.standard.string.165)}" attr(prev);
+    content: "ID: " attr(xml|id) " | Verkn. mit: " attr(prev);
     text-align: right;
     color: #423E2C;
     font-size: 91%;
@@ -2089,90 +2107,106 @@ app[type="variants"] rdg[resp]:after {
 
 /* Ergänzungen für varSeq und hand */
 
-app[type="variants"] rdg[varSeq]:after {
-  content: " "attr(varSeq)"${i18n(css_css.standard.string.166)}";
+app[type="variants"] rdg[varSeq]:after,
+app[type="variants"] lem[varSeq]:after {
+  content: " ("attr(varSeq)". Fassung) ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[wit][source][resp][varSeq]:after {
-  content: " (" attr(wit)"; " attr(source) attr(resp)"; "attr(varSeq)"${i18n(css_css.standard.string.167)}";
+app[type="variants"] rdg[wit][source][resp][varSeq]:after,
+app[type="variants"] lem[wit][source][resp][varSeq]:after {
+  content: " (" attr(wit)"; " attr(source) attr(resp)"; "attr(varSeq)". Fassung) ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[wit][source][varSeq]:after {
-  content: " (" attr(wit)"; " attr(source)"; "attr(varSeq)"${i18n(css_css.standard.string.168)}";
+app[type="variants"] rdg[wit][source][varSeq]:after,
+app[type="variants"] lem[wit][source][varSeq]:after {
+  content: " (" attr(wit)"; " attr(source)"; "attr(varSeq)". Fassung) ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[wit][resp][varSeq]:after {
-  content: " (" attr(wit)"; " attr(resp)"; "attr(varSeq)"${i18n(css_css.standard.string.169)}";
+app[type="variants"] rdg[wit][resp][varSeq]:after,
+app[type="variants"] lem[wit][resp][varSeq]:after {
+  content: " (" attr(wit)"; " attr(resp)"; "attr(varSeq)". Fassung) ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[source][resp][varSeq]:after {
-  content: " (" attr(resp)"; " attr(source)"; "attr(varSeq)"${i18n(css_css.standard.string.170)}";
+app[type="variants"] rdg[source][resp][varSeq]:after,
+app[type="variants"] lem[source][resp][varSeq]:after {
+  content: " (" attr(resp)"; " attr(source)"; "attr(varSeq)". Fassung) ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[wit][varSeq]:after {
-  content: " (" attr(wit)"; "attr(varSeq)"${i18n(css_css.standard.string.171)}";
+app[type="variants"] rdg[wit][varSeq]:after,
+app[type="variants"] lem[wit][varSeq]:after {
+  content: " (" attr(wit)"; "attr(varSeq)". Fassung) ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[source][varSeq]:after {
-  content: " (" attr(source)"; "attr(varSeq)"${i18n(css_css.standard.string.172)}";
+app[type="variants"] rdg[source][varSeq]:after,
+app[type="variants"] lem[source][varSeq]:after {
+  content: " (" attr(source)"; "attr(varSeq)". Fassung) ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[resp][varSeq]:after {
-  content: " (" attr(resp)"; "attr(varSeq)"${i18n(css_css.standard.string.173)}";
+app[type="variants"] rdg[resp][varSeq]:after,
+app[type="variants"] lem[resp][varSeq]:after {
+  content: " (" attr(resp)"; "attr(varSeq)". Fassung) ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[wit][source][resp][varSeq][hand]:after {
-  content: " (" attr(wit)"; " attr(source) attr(resp)"; "attr(varSeq)"${i18n(css_css.standard.string.174)}" attr(hand) ") ";
+app[type="variants"] rdg[wit][source][resp][varSeq][hand]:after,
+app[type="variants"] lem[wit][source][resp][varSeq][hand]:after {
+  content: " (" attr(wit)"; " attr(source) attr(resp)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[wit][source][varSeq][hand]:after {
-  content: " (" attr(wit)"; " attr(source)"; "attr(varSeq)"${i18n(css_css.standard.string.175)}" attr(hand) ") ";
+app[type="variants"] rdg[wit][source][varSeq][hand]:after,
+app[type="variants"] lem[wit][source][varSeq][hand]:after {
+  content: " (" attr(wit)"; " attr(source)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[wit][resp][varSeq][hand]:after {
-  content: " (" attr(wit)"; " attr(resp)"; "attr(varSeq)"${i18n(css_css.standard.string.176)}" attr(hand) ") ";
+app[type="variants"] rdg[wit][resp][varSeq][hand]:after,
+app[type="variants"] lem[wit][resp][varSeq][hand]:after {
+  content: " (" attr(wit)"; " attr(resp)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[source][resp][varSeq][hand]:after {
-  content: " (" attr(resp)"; " attr(source)"; "attr(varSeq)"${i18n(css_css.standard.string.177)}" attr(hand) ") ";
+app[type="variants"] rdg[source][resp][varSeq][hand]:after,
+app[type="variants"] lem[source][resp][varSeq][hand]:after {
+  content: " (" attr(resp)"; " attr(source)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[wit][varSeq][hand]:after {
-  content: " (" attr(wit)"; "attr(varSeq)"${i18n(css_css.standard.string.178)}" attr(hand) ") ";
+app[type="variants"] rdg[wit][varSeq][hand]:after,
+app[type="variants"] lem[wit][varSeq][hand]:after {
+  content: " (" attr(wit)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[source][varSeq][hand]:after {
-  content: " (" attr(source)"; "attr(varSeq)"${i18n(css_css.standard.string.179)}" attr(hand) ") ";
+app[type="variants"] rdg[source][varSeq][hand]:after,
+app[type="variants"] lem[source][varSeq][hand]:after {
+  content: " (" attr(source)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[resp][varSeq][hand]:after {
-  content: " (" attr(resp)"; "attr(varSeq)"${i18n(css_css.standard.string.180)}" attr(hand) ") ";
+app[type="variants"] rdg[resp][varSeq][hand]:after,
+app[type="variants"] lem[resp][varSeq][hand]:after {
+  content: " (" attr(resp)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[varSeq][hand]:after {
-  content: " ("attr(varSeq)"${i18n(css_css.standard.string.181)}" attr(hand) ") ";
+app[type="variants"] rdg[varSeq][hand]:after,
+app[type="variants"] lem[varSeq][hand]:after {
+  content: " ("attr(varSeq)". Fassung, " attr(hand) ") ";
   font-size: 81%;
 }
 
 /* Kommentierung der Variante note */
 
 app[type="variants"] note[corresp]{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.182)}";
+    -oxy-placeholder-content:"[Variante kommentieren]";
     -oxy-show-placeholder:always;
     color: #423E2C;
     background-color: #D6D2C2;
@@ -2185,10 +2219,24 @@ app[type="variants"] note[corresp]:before{
 }
 
 app[type="variants"] note{
-    -oxy-placeholder-content:"${i18n(css_css.standard.string.183)}";
+    -oxy-placeholder-content:"[Variantenapparat kommentieren]";
     -oxy-show-placeholder:always;
     color: #423E2C;
     background-color: #D6D2C2;
+}
+
+/* Inhaltlicher Kommentar */
+
+text note[type='commentary']{
+    -oxy-placeholder-content:"[Kommentar]";
+    -oxy-show-placeholder:always;
+    color: #2C3E42;
+    background-color: #C2D2D6;
+}
+
+text note[type='commentary']:before{
+    content:" [Kommentar] ";
+    font-size: 81%;
 }
 
 witDetail {
@@ -2220,28 +2268,28 @@ rdg[type="omission"]{
 /* Homoioteleuton */
 
 rdg[cause="homoioteleuton"]{
-    content:"${i18n(css_css.standard.string.184)}";
+    content:" [om. - Homoioteleuton] ";
     /* font-size: 81%; */
 }
 
 /* Homoiarkton */
 
 rdg[cause="homoiarkton"]{
-    content:"${i18n(css_css.standard.string.185)}";
+    content:" [om. - Homoiarkton] ";
     /* font-size: 81%; */
 }
 
 /* saut du même */
 
 rdg[cause="saut_du_meme"]{
-    content:"${i18n(css_css.standard.string.186)}";
+    content:" [om. - saut du même] ";
     /* font-size: 81%; */
 }
 
 /* Dittographie */
 
 rdg[cause="dittography"]{
-    content: "${i18n(css_css.standard.string.187)}";
+    content: " [add. - dittography] ";
     /* font-size: 81%; */
 }
 
@@ -2260,27 +2308,27 @@ rdg[type="deletion"]{
 /* Nicht lesbarer Text */
 
 rdg[type="illegible"]{
-    content:"${i18n(css_css.standard.string.188)}";
+    content:" [illegible] ";
     /* font-size: 81%; */
 }
 
 /* Lücke (Beschädigung) */
 rdg[type="damage"]{
-    content:"${i18n(css_css.standard.string.189)}";
+    content:" [damage] ";
     /* font-size: 81%; */
 }
 
 /* Lücke (freigelassen) */
 
 rdg[type="fenestra"]{
-    content:"${i18n(css_css.standard.string.190)}";
+    content:" [fenestra] ";
     /* font-size: 81%; */
 }
 
 /* Umstellung */
 
 rdg[type="transposition"]{
-    content:"${i18n(css_css.standard.string.191)}";
+    content:" [transp.] ";
     /* font-size: 81%;     */
 }
 
