@@ -5,7 +5,7 @@
          xmlns:xlink="http://www.w3.org/1999/xlink"
          datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes"
          ns="http://www.tei-c.org/ns/1.0"><!--
-Schema generated from ODD source 2026-11-06T12:34:34Z. . 
+Schema generated from ODD source 2026-11-18T12:29:04Z. . 
 TEI Edition: P5 Version 4.12.0. Last updated on 28th July 2026, revision 113e933e2 
 TEI Edition Location: https://www.tei-c.org/Vault/P5/4.12.0/ 
   
@@ -3931,7 +3931,7 @@ Sample values include: 1] rubbing (rubbing); 2] mildew (mildew); 3] smoke (smoke
          <optional>
             <attribute name="hand">
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">
-Suggested values include: 1] #mr; 2] #m1; 3] #m2; 4] #m3; 5] #m4; 6] #m5; 7] #mr; 8] unknown</a:documentation>
+Suggested values include: 1] #mr; 2] #m1; 3] #m2; 4] #m3; 5] #m4; 6] #m5; 7] unknown</a:documentation>
                <choice>
                   <value>#mr</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">manus recentior</a:documentation>
@@ -3945,8 +3945,6 @@ Suggested values include: 1] #mr; 2] #m1; 3] #m2; 4] #m3; 5] #m4; 6] #m5; 7] #mr
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Fourth hand (as defined in header)</a:documentation>
                   <value>#m5</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Fifths hand (as defined in header)</a:documentation>
-                  <value>#mr</value>
-                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">more recent hand than the main hand - Manus recentior (as defined in header)</a:documentation>
                   <value>unknown</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Unknown hand</a:documentation>
                   <data type="Name"/>
@@ -4039,6 +4037,7 @@ Sample values include: 1] rubbing; 2] mildew; 3] smoke</a:documentation>
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:name">
                <sch:report test="not(parent::tei:witness)">name may only be used within a witness element</sch:report>
+               <sch:assert test="tei:witness/tei:name/@key">name within a witness element needs to carry @key</sch:assert>
             </sch:rule>
          </pattern>
          <ref name="tei_att.global.attributes"/>
@@ -6432,6 +6431,8 @@ Suggested values include: 1] intern; 2] draft; 3] unfinished; 4] final; 5] appro
                <value>dotted_diple</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Dotted Diple / Diple periestigmene (U+2E16)</a:documentation>
                <value>obelos</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Obelos / Obelos (U+2013)</a:documentation>
+               <value>dotted_obelos</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Dotted obelos / Obelos periestigmenos (U+2E13)</a:documentation>
                <value>paragraphos</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Paragraphos (U+2E0F)</a:documentation>
@@ -7554,7 +7555,7 @@ Suggested values include: 1] paper; 2] parch (parchment); 3] mixed</a:documentat
          <optional>
             <attribute name="hand">
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">
-Suggested values include: 1] #mr; 2] #m1; 3] #m2; 4] #m3; 5] #m4; 6] #m5; 7] #mr; 8] unknown</a:documentation>
+Suggested values include: 1] #mr; 2] #m1; 3] #m2; 4] #m3; 5] #m4; 6] #m5; 7] unknown</a:documentation>
                <choice>
                   <value>#mr</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">manus recentior</a:documentation>
@@ -7568,8 +7569,6 @@ Suggested values include: 1] #mr; 2] #m1; 3] #m2; 4] #m3; 5] #m4; 6] #m5; 7] #mr
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Fourth hand (as defined in header)</a:documentation>
                   <value>#m5</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Fifths hand (as defined in header)</a:documentation>
-                  <value>#mr</value>
-                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">more recent hand than the main hand - Manus recentior (as defined in header)</a:documentation>
                   <value>unknown</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Unknown hand</a:documentation>
                   <data type="Name"/>
@@ -8570,9 +8569,9 @@ Suggested values include: 1] label; 2] data</a:documentation>
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       xmlns:xi="http://www.w3.org/2001/XInclude"
                       context="tei:seg">
-               <sch:report test="@type='insertion' and not(ancestor::tei:quote or ancestor::tei:seg[@type='psq'] or ancestor::tei:said)">Only to be used in a quote or a pseudo-quote or said</sch:report>
-               <sch:report test="(@type='allusion' or @type='similar' or @type='source') and not(@next or child::tei:ref)">If it's an allusion, a reference needs to be added</sch:report>
-               <sch:report test="(@type='textpart') and not(@subtype and @n)">If it's a textpart, a subtype needs to be added. The segment needs also to be numbered.</sch:report>
+               <sch:report test="@type='insertion' and not(ancestor::tei:quote or ancestor::tei:seg[@type='psq'] or ancestor::tei:said)">[ant_seg-1] Only to be used in a quote or a pseudo-quote or said</sch:report>
+               <sch:report test="(@type='allusion' or @type='similar' or @type='source' or @type='testimonium') and not(@next or child::tei:ref)">[ant_seg-2] If it's an allusion, similie or a testimonium, a reference needs to be added</sch:report>
+               <sch:report test="(@type='textpart') and not(@subtype and @n)">[ant_seg-3] If it's a textpart, a subtype needs to be added. The segment needs also to be numbered.</sch:report>
             </sch:rule>
          </pattern>
          <ref name="tei_att.global.attributes"/>
