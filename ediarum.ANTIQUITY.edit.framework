@@ -32315,7 +32315,7 @@ ANT_quote_add_ref</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Art des Auszeichnungszeichens', combobox, ('diple':'Diple einfach';'doubled_diple':'Diple doppelt'; 'dotted_diple':'Diple periestigmene';'obelos': 'Obelos'; 'dotted_obelos':'Obelos periestigmenos'; 'paragraphos': 'Paragrafos'; 'forked_paragraphos': 'Gegabelter Paragrafos'; 'reverse_forked_paragraphos': 'Gespiegelt gegabelter Paragrafos'; 'editorial_coronis': 'Koronis'; 'hypodiastole': 'Hypodiastole'; 'downwards_ancora': 'Ancora nach unten'; 'upwards_ancora': 'Ancora nach oben'; ), 'diple')}"/></String>
+																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Art des Auszeichnungszeichens', combobox, ('diple':'Diple einfach';'doubled_diple':'Diple doppelt'; 'dotted_diple':'Diple periestigmene';'obelos': 'Obelos'; 'dotted_obelos':'Obelos periestigmenos'; 'paragraphos': 'Paragrafos'; 'forked_paragraphos': 'Gegabelter Paragrafos'; 'reversed_forked_paragraphos': 'Gespiegelt gegabelter Paragrafos'; 'editorial_coronis': 'Koronis'; 'hypodiastole': 'Hypodiastole'; 'downwards_ancora': 'Ancora nach unten'; 'upwards_ancora': 'Ancora nach oben'; ), 'diple')}"/></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
