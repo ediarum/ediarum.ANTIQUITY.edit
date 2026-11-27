@@ -27642,7 +27642,7 @@ ANT_writingSession[@n]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&amp;#x2019;</String>
+																<String>’</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -32383,7 +32383,7 @@ ANT_quote_add_ref</String>
 											<String>Interpunktionszeichen</String>
 										</field>
 										<field name="description">
-											<String>Mittelpunkt ( · ), Apostroph ( ’ ), Vierpunkt-Interpunktionszeichen ( ⁘ ), Fünfpunktinterpunktionszeichen ( ⁙ ) in der Handschrift auszeichnen | &lt;g type="middle_dot | &amp;#x2019; | four_dot_punctuation | five_dot_punctuation"/></String>
+											<String>Mittelpunkt ( · ), Apostroph ( ’ ), Vierpunkt-Interpunktionszeichen ( ⁘ ), Fünfpunktinterpunktionszeichen ( ⁙ ) in der Handschrift auszeichnen | &lt;g type="middle_dot | ’ | four_dot_punctuation | five_dot_punctuation"/></String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -32407,7 +32407,7 @@ ANT_quote_add_ref</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>${ask('Art des Interpunktionszeichens', combobox, ('&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="middle_dot"/>':'Mittelpunkt';'&amp;#x2019;':'Apostroph';'&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="four_dot_punctuation"/>':'Vierpunkt-Interpunktionszeichen';'&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="five_dot_punctuation"/>':'Fünfpunkt-Interpunktionszeichen';),'&amp;#x2019;')}</String>
+																<String>${ask('Art des Interpunktionszeichens', combobox, ('&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="middle_dot"/>':'Mittelpunkt';'’':'Apostroph';'&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="four_dot_punctuation"/>':'Vierpunkt-Interpunktionszeichen';'&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="five_dot_punctuation"/>':'Fünfpunkt-Interpunktionszeichen';),'’')}</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
