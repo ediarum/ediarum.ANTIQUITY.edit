@@ -4812,8 +4812,8 @@ ${xpath_eval(
     </key>
     <key value="action_ANT_symbol_symbols_08.argValues.8590ffb018df">
         <comment>Argvalues for action ANT_symbol_symbols_08</comment>
-        <val lang="de_DE">&amp;#x2019;</val>
-        <val lang="en_US">&amp;#x2019;</val>
+        <val lang="de_DE">’</val>
+        <val lang="en_US">’</val>
     </key>
     <key value="action_ANT_[who].name.bf2898cbcd2d">
         <comment>Name for action ANT_[who]</comment>
@@ -5906,13 +5906,13 @@ ${xpath_eval(
     </key>
     <key value="action_ANT_punctuation_symbols.description.45be078d616a">
         <comment>Description for action ANT_punctuation_symbols</comment>
-        <val lang="de_DE">Mittelpunkt ( · ), Apostroph ( ’ ), Vierpunkt-Interpunktionszeichen ( ⁘ ), Fünfpunktinterpunktionszeichen ( ⁙ ) in der Handschrift auszeichnen | &lt;g type="middle_dot | &amp;#x2019; | four_dot_punctuation | five_dot_punctuation"/&gt;</val>
-        <val lang="en_US">Mark up middle dot ( · ), apostrophe ( ’ ), four dot punctuation ( ⁘ ), five dot punctuation ( ⁙ ) in the manuscript | &lt;g type="middle_dot | &amp;#x2019; | four_dot_punctuation | five_dot_punctuation"/&gt;</val>
+        <val lang="de_DE">Mittelpunkt ( · ), Apostroph ( ’ ), Vierpunkt-Interpunktionszeichen ( ⁘ ), Fünfpunktinterpunktionszeichen ( ⁙ ) in der Handschrift auszeichnen | &lt;g type="middle_dot | ’ | four_dot_punctuation | five_dot_punctuation"/&gt;</val>
+        <val lang="en_US">Mark up middle dot ( · ), apostrophe ( ’ ), four dot punctuation ( ⁘ ), five dot punctuation ( ⁙ ) in the manuscript | &lt;g type="middle_dot | ’ | four_dot_punctuation | five_dot_punctuation"/&gt;</val>
     </key>
     <key value="action_ANT_punctuation_symbols.argValues.dca675b36ea7">
         <comment>Argvalues for action ANT_punctuation_symbols</comment>
-        <val lang="de_DE">${ask('Art des Interpunktionszeichens', combobox, ('&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="middle_dot"/&gt;':'Mittelpunkt';'&amp;#x2019;':'Apostroph';'&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="four_dot_punctuation"/&gt;':'Vierpunkt-Interpunktionszeichen';'&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="five_dot_punctuation"/&gt;':'Fünfpunkt-Interpunktionszeichen';),'&amp;#x2019;')}</val>
-        <val lang="en_US">${ask('Type of punctuation mark', combobox, ('&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="middle_dot"/&gt;':'Middle dot';'&amp;#x2019;':'Apostrophe';'&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="four_dot_punctuation"/&gt;':'Four dot punctuation';'&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="five_dot_punctuation"/&gt;':'Five dot punctuation';),'&amp;#x2019;')}</val>
+        <val lang="de_DE">${ask('Art des Interpunktionszeichens', combobox, ('&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="middle_dot"/&gt;':'Mittelpunkt';'’':'Apostroph';'&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="four_dot_punctuation"/&gt;':'Vierpunkt-Interpunktionszeichen';'&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="five_dot_punctuation"/&gt;':'Fünfpunkt-Interpunktionszeichen';),'’')}</val>
+        <val lang="en_US">${ask('Type of punctuation mark', combobox, ('&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="middle_dot"/&gt;':'Middle dot';'’':'Apostrophe';'&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="four_dot_punctuation"/&gt;':'Four dot punctuation';'&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="five_dot_punctuation"/&gt;':'Five dot punctuation';),'’')}</val>
     </key>
     <key value="action_ANT_greek_symbols.name.a3a5ae04751f">
         <comment>Name for action ANT_greek_symbols</comment>
