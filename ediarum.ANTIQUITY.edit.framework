@@ -10753,7 +10753,59 @@ ${ask('Endatum im Format JJJJ-MM-TT')}</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>not(//keywords[@scheme="#comphistsem"]/term) and not(//keywords[@scheme="#editionstatus"])</String>
+														<String>//keywords[@scheme="#comphistsem"] and not(//keywords[@scheme="#comphistsem"]/term)</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>URL</String>
+																<String>${framework(ediarum.ANTIQUITY.edit)}/resources/textTypeClasses.xml</String>
+															</entry>
+															<entry>
+																<String>element</String>
+																<String>&lt;term xmlns="http://www.tei-c.org/ns/1.0">$ITEMS&lt;/term></String>
+															</entry>
+															<entry>
+																<String>insertLocation</String>
+																<String>//keywords[@scheme="#comphistsem"]</String>
+															</entry>
+															<entry>
+																<String>insertPosition</String>
+																<String>Inside as first child</String>
+															</entry>
+															<entry>
+																<String>item rendering</String>
+																<String>$XPATH{//label}</String>
+															</entry>
+															<entry>
+																<String>item separator</String>
+																<String> </String>
+															</entry>
+															<entry>
+																<String>item variable</String>
+																<String>$XPATH{//label}</String>
+															</entry>
+															<entry>
+																<String>multiple selection</String>
+																<String>false</String>
+															</entry>
+															<entry>
+																<String>namespaces</String>
+																<String>tei:http://www.tei-c.org/ns/1.0</String>
+															</entry>
+															<entry>
+																<String>node</String>
+																<String>//tei:list[@type="text_class"]//tei:item</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>org.bbaw.telota.ediarum.RegisterInsertFragmentOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>not(//keywords[@scheme="#comphistsem"]/term) and not(//keywords[@scheme="#editionstatus"]) and not(//keywords[@scheme="#comphistsem"])</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -10807,7 +10859,7 @@ ${ask('Endatum im Format JJJJ-MM-TT')}</String>
 												</actionMode>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>not(//keywords[@scheme="#comphistsem"]/term) and //keywords[@scheme="#editionstatus"]</String>
+														<String>not(//keywords[@scheme="#comphistsem"]/term) and //keywords[@scheme="#editionstatus"] and not(//keywords[@scheme="#comphistsem"])</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -19708,18 +19760,18 @@ ANT_moveCaret</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>//keywords[@scheme="#comphistsem"]</String>
+														<String>//keywords[@scheme="#comphistsem"]/term</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
 															<entry>
-																<String>elementLocation</String>
-																<String>//keywords[@scheme="#comphistsem"]</String>
+																<String>elementLocations</String>
+																<String>//keywords[@scheme="#comphistsem"]/term</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
 													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.DeleteElementOperation</String>
+														<String>ro.sync.ecss.extensions.commons.operations.DeleteElementsOperation</String>
 													</field>
 												</actionMode>
 											</actionMode-array>
@@ -27352,7 +27404,7 @@ ANT_@[remove]</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>//keywords[@scheme="#comphistsem"] and not(//keywords[@scheme="#editionstatus"]/term)</String>
+														<String>//keywords[@scheme="#editionstatus"] and not(//keywords[@scheme="#editionstatus"]/term)</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -27415,7 +27467,7 @@ ANT_keywords[editionstatus]_01</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>//keywords[@scheme="#comphistsem"] and not(//keywords[@scheme="#editionstatus"]/term)</String>
+														<String>//keywords[@scheme="#editionstatus"] and not(//keywords[@scheme="#editionstatus"]/term)</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
