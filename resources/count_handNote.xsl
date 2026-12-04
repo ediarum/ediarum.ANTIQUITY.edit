@@ -30,39 +30,9 @@ This file is part of ediarum.PTA.edit.
     </xsl:template>
     
     <xsl:template match="tei:handNote">
-        <!-- Variable: Zähle alle handNote -->
-        <xsl:variable name="count_handNote" select="count(parent::tei:handDesc/handNote)"/>
-        <!-- Variable: zusamenngesetzte xml:id-Variable -->
-        <xsl:variable name="temp_new_ID">
-            <xsl:text>m</xsl:text>
-            <xsl:value-of select="$count_handNote"/>
-        </xsl:variable>
-        <!-- Variable: vorhandene xml:id -->
-        <xsl:variable name="existing_IDs" select="parent::handDesc//handNote/@xml:id"/>
-        <!-- Variable: xml:id-Wert schon vorhanden, dann zähle eins drauf -->
-        <xsl:variable name="generate_new_ID">
-            <xsl:choose>
-                <xsl:when test="$temp_new_ID = $existing_IDs">
-                    <xsl:variable name="new_ID">
-                        <xsl:text>m</xsl:text>
-                        <xsl:value-of select="$count_handNote + 1"/>
-                    </xsl:variable>
-                    <!-- Variable: xml:id-Wert immer noch vorhanden, dann zähle nochmal eins drauf -->
-                    <xsl:choose>
-                        <xsl:when test="$new_ID = $existing_IDs">
-                            <xsl:text>m</xsl:text>
-                            <xsl:value-of select="$count_handNote + 2"/>
-                        </xsl:when>
-                        <xsl:otherwise>
-                            <xsl:value-of select="$new_ID"/>
-                        </xsl:otherwise> 
-                    </xsl:choose>
-                </xsl:when>
-                <xsl:otherwise>
-                    <xsl:value-of select="$temp_new_ID"/>
-                </xsl:otherwise>
-            </xsl:choose>
-        </xsl:variable>
+        <!-- neue ID: höchste vorhandene Nummer m<n> + 1; andere IDs (z.B. mr für die jüngere Hand) zählen nicht mit -->
+        <xsl:variable name="max_number" select="max((0, for $id in parent::tei:handDesc/tei:handNote/@xml:id[matches(., '^m[0-9]+$')] return xs:integer(substring($id, 2))))"/>
+        <xsl:variable name="generate_new_ID" select="concat('m', $max_number + 1)"/>
         
         <xsl:copy>
             <xsl:choose>

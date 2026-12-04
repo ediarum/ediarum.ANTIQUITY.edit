@@ -27,7 +27,8 @@ This file is part of ediarum.PTA.edit.
     -->
     
     <xsl:template match="tei:keywords[@scheme='#comphistsem']">
-        <xsl:variable name="terms" select="tokenize(./tei:term, '-')"/>
+        <!-- split only at ' - ' (with spaces): labels like 'Rent-roll' or 'non-hagiographical' stay intact -->
+        <xsl:variable name="terms" select="tokenize(string-join(tei:term, ' - '), '\s+-\s+')"/>
         <keywords>
             <xsl:copy-of select="@*"/>
             <xsl:for-each select="$terms">

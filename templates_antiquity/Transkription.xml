@@ -7,7 +7,7 @@
         <author>${ask('Autor eintragen', generic, '')}</author>
         <respStmt>
           <resp>${ask('Art der Mitarbeit', editable_combobox, ('Mitarbeit':'Mitarbeit';'Redaktionelle Mitarbeit':'Redaktionelle Mitarbeit';'Transkription':'Transkription';'Kommentar':'Kommentar';'Register':'Register';'':'';), 'transkribiert von')}</resp>
-          <persName xml:id="${ask('Mitarbeiter*in: Kürzel (bestehend aus dem jeweiligen Anfangsbuchstaben Ihres Vor- und Nachnamens)', generic, '', @editor)}" ref="${ask('GND, VIAF etc. (URI) der Person', generic, '')}">${ask('Mitarbeiter*in: Vor- und Nachname', generic, '')}</persName>
+          <persName xml:id="${ask('Mitarbeiter*in: Kürzel (bestehend aus dem jeweiligen Anfangsbuchstaben Ihres Vor- und Nachnamens)', generic, '', @editor)}" ref="${ask('ORCID, GND, VIAF etc. (URI) der Person', generic, '')}">${ask('Mitarbeiter*in: Vor- und Nachname', generic, '')}</persName>
         </respStmt>
       </titleStmt>
       <publicationStmt>
@@ -51,15 +51,21 @@
           <p>References to Perseus-CTS-URNs</p>
         </cRefPattern>
       </refsDecl>
+      <refsDecl xml:id="cllg">
+        <cRefPattern matchPattern="urn:cts:greekLit:(tlg[0-9]{4})\.(tlg[0-9]{3})\.(.+)"
+          replacementPattern="https://gitlab.inria.fr/almanach/cllg/freed-corpus/-/blob/main/data/$1/$2/$1.$2.$3">
+          <p>References to CLLG-CTS-URNs</p>
+        </cRefPattern>
+      </refsDecl>
       <editorialDecl>
         <interpretation>
-          <p>This file is encoded according to the guidelines of the Patristic Text Archive (PTA). See <ref target="https://pta.bbaw.de/project/encoding-guidelines">https://pta.bbaw.de/project/encoding-guidelines</ref> and <ref target="https://doi.org/10.5281/zenodo.3737666">https://doi.org/10.5281/zenodo.3737666</ref>.</p>
-          <p xml:id="biblical-quotations" ana="fully-annotated fully-identified">Biblical quotations are fully annotated and fully referenced. References follow the scheme declared <ref target="#biblical">above</ref>.</p>
-          <p xml:id="other-references" ana="fully-annotated fully-identified">Other references are fully annotated and fully referenced. References to texts in the PTA follow the scheme declared <ref target="#pta">above (pta)</ref>, references to texts available in the <ref target="https://scaife.perseus.org/">Perseus Digital Library</ref> follow the scheme declared <ref target="#perseus">above (perseus)</ref>. If the referenced text is not available in either repository, the reference for the referenced text is given in the attribute @source in the form “Authorabbrev_Workabbrev_Location”; ancient Greek authors should be referenced according to the lists of H. G. Liddell/R. Scott/H. S. Jones, A Greek - English Lexicon, Oxford 1968 (9th edition) and G. W. H. Lampe, A Patristic Greek Lexicon, Oxford 1987 (3rd edition), for Latin ones the abbreviations of the Thesaurus Linguae Latinae (cf. Index librorum scriptorum inscriptionum ex quibus exempla afferuntur) should be used, with dots in the abbreviations deleted without replacement.</p>
+          <p>This file is encoded according to the ediarum.ANTIQUITY guidelines. See <ref target="https://www.ediarum.org/docs/ediarum.ANTIQUITY.data-model/">https://www.ediarum.org/docs/ediarum.ANTIQUITY.data-model</ref>. These guidelines are largely based on the data model for the PTA project, see <ref target="https://pta.bbaw.de/project/encoding-guidelines">https://pta.bbaw.de/project/encoding-guidelines</ref> and <ref target="https://doi.org/10.5281/zenodo.3737666">https://doi.org/10.5281/zenodo.3737666</ref>.</p>
+          <p xml:id="biblical-quotations" ana="fully-annotated fully-identified">Biblical quotations should be fully annotated and fully referenced. References follow the scheme declared <ref target="#biblical">above</ref>.</p>
+          <p xml:id="other-references" ana="fully-annotated fully-identified">Other references should be fully annotated and fully referenced. References to texts in the PTA follow the scheme declared <ref target="#pta">above (pta)</ref>, references to texts available in the <ref target="https://scaife.perseus.org/">Perseus Digital Library</ref> follow the scheme declared <ref target="#perseus">above (perseus)</ref>. If the referenced text is not available in either repository, the reference for the referenced text is given in the attribute @source in the form “Authorabbrev_Workabbrev_Location”; ancient Greek authors should be referenced according to the lists of H. G. Liddell/R. Scott/H. S. Jones, A Greek - English Lexicon, Oxford 1968 (9th edition) and G. W. H. Lampe, A Patristic Greek Lexicon, Oxford 1987 (3rd edition), for Latin ones the abbreviations of the Thesaurus Linguae Latinae (cf. Index librorum scriptorum inscriptionum ex quibus exempla afferuntur) should be used, with dots in the abbreviations deleted without replacement.</p>
           <p xml:id="persons" ana="fully-annotated fully-identified">
-            Persons are fully annotated and fully referenced with IDs according to the <ref target="https://github.com/PatristicTextArchive/tipnr_data">TIPNR - Tyndale Individualised Proper Names with all References</ref> list for biblical persons and IDs of <ref target="https://github.com/PatristicTextArchive/pta_metadata/blob/main/pta_persons.json">PTA persons index</ref> for all other persons.</p>
-          <p xml:id="groups" ana="fully-annotated fully-identified">Groups of persons and organisations are fully annotated and fully referenced with IDs according to the IDs of <ref target="https://github.com/PatristicTextArchive/pta_metadata/blob/main/pta_groups.json">PTA groups index</ref> for all other groups.</p>
-          <p xml:id="places" ana="fully-annotated fully-identified">Places are fully annotated and fully referenced with <ref target="https://pleiades.stoa.org/">Pleiades Gazetteer</ref> IDs.</p>
+            Persons can be fully annotated and fully referenced with IDs according to the <ref target="https://github.com/PatristicTextArchive/tipnr_data">TIPNR - Tyndale Individualised Proper Names with all References</ref> list for biblical persons and IDs of <ref target="https://github.com/PatristicTextArchive/pta_metadata/blob/main/pta_persons.json">PTA persons index</ref> for all other persons.</p>
+          <p xml:id="groups" ana="fully-annotated fully-identified">Groups of persons and organisations can be fully annotated and fully referenced with IDs according to the IDs of <ref target="https://github.com/PatristicTextArchive/pta_metadata/blob/main/pta_groups.json">PTA groups index</ref> for all other groups.</p>
+          <p xml:id="places" ana="fully-annotated fully-identified">Places should be fully annotated and fully referenced with <ref target="https://pleiades.stoa.org/">Pleiades Gazetteer</ref> IDs.</p>
           <p xml:id="text-analysis" ana="not-tagged not-analyzed">Words are not tagged and not analyzed.</p>
         </interpretation>
         <normalization>
@@ -72,10 +78,10 @@
       </editorialDecl>
       <classDecl>
         <taxonomy xml:id="comphistsem">
-          <bibl>Text Type Classification by <ref target="https://www.comphistsem.org/46.html">"Computational Historical Semantics</ref></bibl>
+          <bibl>Text Type Classification by <ref target="https://www.comphistsem.org/46.html">Computational Historical Semantics</ref></bibl>
         </taxonomy>
         <taxonomy xml:id="editionstatus">
-          <bibl>Patristic Text Archive Status of edition</bibl>
+          <bibl>Status of edition</bibl>
           <category xml:id="critical-edition">
             <catDesc>Critical edition in which the text-critical variants have been encoded.</catDesc>
           </category>
@@ -90,7 +96,7 @@
           </category>
         </taxonomy>
         <taxonomy xml:id="annotationstatus">
-          <bibl>Patristic Text Archive Status of annotation</bibl>
+          <bibl>Status of annotation</bibl>
           <category xml:id="fully-annotated">
             <catDesc>All instances of a phenomenon (e.g. biblical quotations, persons, places) are encoded with the respective element.</catDesc>
           </category>
@@ -111,7 +117,7 @@
           </category>
         </taxonomy>
         <taxonomy xml:id="analysisstatus">
-          <bibl>Patristic Text Archive Status of linguistic analysis</bibl>
+          <bibl>Status of linguistic analysis</bibl>
           <category xml:id="automatically-tagged">
             <catDesc>Words are automatically tagged.</catDesc>
           </category>
@@ -132,6 +138,8 @@
           </category>
         </taxonomy>
       </classDecl>
+      <schemaRef key="ediarum.ANTIQUITY"
+        url="https://gitup.uni-potsdam.de/TELOTA/ediarum/ediarum.ANTIQUITY.data-model/-/raw/develop_odd/Datenmodell/out/ediarum.ANTIQUITY.rng"/>
     </encodingDesc>
     <profileDesc>
       <creation>
@@ -144,14 +152,12 @@
       </textClass>
     </profileDesc>
     <revisionDesc status="draft">
-      <listChange>
-        <change when="${date(yyyy-MM-dd)}" who="#${answer(@editor)}">Created new record</change>
-      </listChange>
+      <change when="${date(yyyy-MM-dd)}" who="#${answer(@editor)}">Created new record</change>
     </revisionDesc>
   </teiHeader>
   <text>
     <body>
-      <div type="edition" n="urn:cts:pta:${ask('PTA-Autor-ID', generic, '')}.${ask('PTA-Werk-ID', generic, '')}.pta-ms${ask('Sigle der Handschrift', generic, '')}" xml:lang="${ask('Schreibsprache eintragen', generic, 'la')}">
+      <div type="edition" n="${ask('CTS-URN des Textes eintragen (z.B. urn:cts:greekLit:tlg0001.tlg001.perseus-grc1)', generic, 'urn:cts:')}" xml:lang="${answer(@xmlLang)}">
         <head>
           <title/>
         </head>
