@@ -1046,8 +1046,8 @@ text hi[rend="underline"] del{
 
 
 /* Publishers editing */
-TEI[telota|doctype="transcripton"] quote supplied,
-TEI[telota|doctype="transcripton"] text supplied,
+TEI[telota|doctype="transcription"] quote supplied,
+TEI[telota|doctype="transcription"] text supplied,
 app supplied,
 supplied{
     /* font-family: "BBAWfont-italic"; */
@@ -1055,16 +1055,16 @@ supplied{
     -oxy-display-tags: none;    
 }
 
-TEI[telota|doctype="transcripton"] quote supplied:before,
-TEI[telota|doctype="transcripton"] text supplied:before,
+TEI[telota|doctype="transcription"] quote supplied:before,
+TEI[telota|doctype="transcription"] text supplied:before,
 app supplied:before,
 supplied:before  {
     content: "⟨";
     font-style: normal;
 }
 
-TEI[telota|doctype="transcripton"] quote supplied:after,
-TEI[telota|doctype="transcripton"] text supplied:after,
+TEI[telota|doctype="transcription"] quote supplied:after,
+TEI[telota|doctype="transcription"] text supplied:after,
 app supplied:after,
  supplied:after{
     content: "⟩";
@@ -1072,26 +1072,26 @@ app supplied:after,
 }
 
 
-TEI[telota|doctype="transcripton"] text supplied[cert="low"]:before {
+TEI[telota|doctype="transcription"] text supplied[cert="low"]:before {
     content: "zu ergänzen wohl ⟨";
     /*font-family: "BBAWfont-italic";*/
     color: gray;
 }
 
-TEI[telota|doctype="transcripton"] quote surplus,
-TEI[telota|doctype="transcripton"] text surplus {
+TEI[telota|doctype="transcription"] quote surplus,
+TEI[telota|doctype="transcription"] text surplus {
     text-decoration: line-through;
     color: #395B8C;
 }
 
-TEI[telota|doctype="transcripton"] quote surplus:before,
-TEI[telota|doctype="transcripton"] text surplus:before {
+TEI[telota|doctype="transcription"] quote surplus:before,
+TEI[telota|doctype="transcription"] text surplus:before {
   content: "[";
   color: #395B8C;
 }
 
-TEI[telota|doctype="transcripton"] quote surplus:after,
-TEI[telota|doctype="transcripton"] text surplus:after {
+TEI[telota|doctype="transcription"] quote surplus:after,
+TEI[telota|doctype="transcription"] text surplus:after {
   content: "]";
   color: #395B8C;
 }
@@ -1444,12 +1444,14 @@ div[type='textpart'][subtype='commented']:before{
     content: "Kommentar " attr(n);
 }
 
-TEI[telota|doctype='edition'] div[type='praefatio'] div[type='section']:after{
+TEI[telota|doctype='edition'] div[type='praefatio'] div[type='section']:after,
+TEI[telota|doctype='edition'] div[subtype='praefatio'] div[type='section']:after{
     content: oxy_editor(type, button, actionID, ANT_writingSession_edition_praefatio_subsection, transparent, true, color, black, text-align, right)" ";
     display:block;
 }
 
-TEI[telota|doctype='edition'] div[type='praefatio']:after{
+TEI[telota|doctype='edition'] div[type='praefatio']:after,
+TEI[telota|doctype='edition'] div[subtype='praefatio']:after{
     content: oxy_editor(type, button, actionID, ANT_writingSession_edition_praefatio_section, transparent, true, color, black, text-align, right)" ";
     display:block;
 }

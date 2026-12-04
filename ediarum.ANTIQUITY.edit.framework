@@ -1124,7 +1124,7 @@ or ancestor-or-self::notesStmt/note</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;date xmlns="http://www.tei-c.org/ns/1.0" from="${ask('Anfangsdatum im Format JJJJ-MM-TT')}" to="${ask('Endatum im Format JJJJ-MM-TT')}" cert="${ask('Wahrscheinlichkeit der Datierung', combobox, ('high':'hoch';'low':'niedrig';), 'high')}" 
+																<String>&lt;date xmlns="http://www.tei-c.org/ns/1.0" from="${ask('Anfangsdatum im Format JJJJ-MM-TT')}" to="${ask('Enddatum im Format JJJJ-MM-TT')}" cert="${ask('Wahrscheinlichkeit der Datierung', combobox, ('high':'hoch';'low':'niedrig';), 'high')}" 
 calendar="${ask('In der Quelle verwendeter Kalender', combobox, ('#Gregorian':'Gregorianischer';'#Julian':'Julianischer';), '#Gregorian')}" /></String>
 															</entry>
 														</serializableOrderedMap>
@@ -1171,7 +1171,7 @@ calendar="${ask('In der Quelle verwendeter Kalender', combobox, ('#Gregorian':'G
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;date xmlns="http://www.tei-c.org/ns/1.0" notBefore="${ask('Anfangsdatum im Format JJJJ-MM-TT')}" notAfter="${ask('Endatum im Format JJJJ-MM-TT')}" cert="${ask('Wahrscheinlichkeit der Datierung', combobox, ('high':'hoch';'low':'niedrig';), 'high')}"  calendar="${ask('In der Quelle verwendeter Kalender', combobox, ('#Gregorian':'Gregorianischer';'#Julian':'Julianischer';), '#Gregorian')}" /></String>
+																<String>&lt;date xmlns="http://www.tei-c.org/ns/1.0" notBefore="${ask('Anfangsdatum im Format JJJJ-MM-TT')}" notAfter="${ask('Enddatum im Format JJJJ-MM-TT')}" cert="${ask('Wahrscheinlichkeit der Datierung', combobox, ('high':'hoch';'low':'niedrig';), 'high')}"  calendar="${ask('In der Quelle verwendeter Kalender', combobox, ('#Gregorian':'Gregorianischer';'#Julian':'Julianischer';), '#Gregorian')}" /></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -6408,7 +6408,7 @@ or ancestor-or-self::list[@rendition='#et']</String>
 											<String>Autor des Manuskripts (Organisation)</String>
 										</field>
 										<field name="description">
-											<String>Fügt eine Insitution als Urheber des Manuskripts ein</String>
+											<String>Fügt eine Institution als Urheber des Manuskripts ein</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -7750,22 +7750,6 @@ ANT_handNote_count</String>
 														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
 													</field>
 												</actionMode>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::text and oxy:allows-child-element("{http://www.tei-c.org/ns/1.0}add")</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>fragment</String>
-																<String>&lt;add xmlns="http://www.tei-c.org/ns/1.0" place="${ask('Art der Hinzufügung', combobox, ('superlinear':'über der Zeile eingetragen';'sublinear':'unter der Zeile eingetragen';'intralinear':'innerhalb der Zeile eingetragen';'across':'über den ursprünglichen Text geschrieben';'left':'am linken Rand eingetragen';'right':'am rechten Rand eingetragen';'mTop':'am oberen Rand eingetragen';'mBottom':'am unteren Rand eingetragen';), 'intralinear')}" /></String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
-													</field>
-												</actionMode>
 											</actionMode-array>
 										</field>
 										<field name="enabledInReadOnlyContext">
@@ -7852,7 +7836,7 @@ or ancestor-or-self::quote and //TEI[@telota:doctype='transcription']</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>element</String>
-																<String>&lt;unclear xmlns="http://www.tei-c.org/ns/1.0" reason="${ask('Grund der unsicheren Lesung:', combobox, ('damage':'physische Beschädigung';'illegible':'nicht lesbar';'retraced':'Text nachgezeichnet'), 'physische Beschädigung')}" cert="${ask('Wahrscheinlichkeit, dass Lesart zutrifft:', combobox, ('low':'geringe Sicherheit der Lesart';'high':'hohe Sicherheit der Lesart';), 'geringe Sicherheit der Lesart')}"/></String>
+																<String>&lt;unclear xmlns="http://www.tei-c.org/ns/1.0" reason="${ask('Grund der unsicheren Lesung:', combobox, ('damage':'physische Beschädigung';'illegible':'nicht lesbar';'retraced':'Text nachgezeichnet'), 'damage')}" cert="${ask('Wahrscheinlichkeit, dass Lesart zutrifft:', combobox, ('low':'geringe Sicherheit der Lesart';'high':'hohe Sicherheit der Lesart';), 'low')}"/></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -7980,7 +7964,7 @@ ANT_remove_attributes</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<null/>
+											<String>M3 I</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -8118,7 +8102,7 @@ ANT_remove_attributes</String>
 											<String>U</String>
 										</field>
 										<field name="accelerator">
-											<String>M1 M2 O</String>
+											<String>M3 O</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -9845,7 +9829,7 @@ ANT_moveCaret</String>
 											<String>Textgliederungs- und Auszeichnungs-Zeichen</String>
 										</field>
 										<field name="description">
-											<String>Fügt das ausgewählte Zeichen ein. Auswahl aus: U+2E0E (Koronis), U+2E0F (Paragrafos), U+2E10 (Gegabelter Paragrafos), U+2E11 (Gespiegelter gegabelter Paragrafos), U+2E12 (Hypodiastole), U+2E13 (Obelos periestigmenos), U+2E14 (Ankerzeichen nach unten), U+2E15 (Ankerzeichen nach oben) und U+2E16 (Diple periestigmene).</String>
+											<String>Fügt das ausgewählte Zeichen ein. Auswahl aus: U+2E0E (Koronis), U+2E0F (Paragraphos), U+2E10 (Gegabelter Paragraphos), U+2E11 (Gespiegelter gegabelter Paragraphos), U+2E12 (Hypodiastole), U+2E13 (Obelos periestigmenos), U+2E14 (Ankerzeichen nach unten), U+2E15 (Ankerzeichen nach oben) und U+2E16 (Diple periestigmene).</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -9869,7 +9853,7 @@ ANT_moveCaret</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>${ask('Wählen Sie ein Zeichen aus', combobox, ('&amp;#x2E0E;':'⸎ (Koronis)';'&amp;#x2E0F;':'⸏ (Paragrafos)';'&amp;#x2E10;':'⸐ (Gegabelter Paragrafos)';'&amp;#x2E11;':'⸑ (Gespiegelter gegabelter Paragrafos)';'&amp;#x2E12;':'⸒ (Hypodiastole)';'&amp;#x2E13;':'⸓ (Obelos periestigmenos)';'&amp;#x2E14;':'⸔ (Ancora nach unten)';'&amp;#x2E15;':'⸕ (Ancora nach oben)';'&amp;#x2E16;':'⸖ (Diple periestigmene)';),'&amp;#x2E0E;')}</String>
+																<String>${ask('Wählen Sie ein Zeichen aus', combobox, ('&amp;#x2E0E;':'⸎ (Koronis)';'&amp;#x2E0F;':'⸏ (Paragraphos)';'&amp;#x2E10;':'⸐ (Gegabelter Paragraphos)';'&amp;#x2E11;':'⸑ (Gespiegelter gegabelter Paragraphos)';'&amp;#x2E12;':'⸒ (Hypodiastole)';'&amp;#x2E13;':'⸓ (Obelos periestigmenos)';'&amp;#x2E14;':'⸔ (Ancora nach unten)';'&amp;#x2E15;':'⸕ (Ancora nach oben)';'&amp;#x2E16;':'⸖ (Diple periestigmene)';),'&amp;#x2E0E;')}</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -10488,7 +10472,7 @@ to</String>
 															<entry>
 																<String>values</String>
 																<String>${ask('Anfangsdatum im Format JJJJ-MM-TT')}
-${ask('Endatum im Format JJJJ-MM-TT')}</String>
+${ask('Enddatum im Format JJJJ-MM-TT')}</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -10544,7 +10528,7 @@ notAfter</String>
 															<entry>
 																<String>values</String>
 																<String>${ask('Anfangsdatum im Format JJJJ-MM-TT')}
-${ask('Endatum im Format JJJJ-MM-TT')}</String>
+${ask('Enddatum im Format JJJJ-MM-TT')}</String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -11724,7 +11708,7 @@ ANT_quote_add_ref</String>
 											<String>Neue Sektion beginnen (Editionstext)</String>
 										</field>
 										<field name="description">
-											<String>Weiterere Sektion im Editionstext beginnen</String>
+											<String>Weitere Sektion im Editionstext beginnen</String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/new_section_24.png</String>
@@ -15917,7 +15901,7 @@ ANT_lem[@copyOf]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in des Konjekturvorschlags',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}" type="proposition" cert="${ask('Wahrscheinlichkeitsgrad des Zutreffens',combobox,('low':'niedrig';'medium':'mittel';'high':'hoch'),' ')}">${ask('Vorschlag für Konjektur eintragen', generic, '')}${caret}&lt;/rdg></String>
+																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in des Konjekturvorschlags',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}" type="proposition" cert="${ask('Wahrscheinlichkeitsgrad des Zutreffens',combobox,('low':'niedrig';'high':'hoch'),' ')}">${ask('Vorschlag für Konjektur eintragen', generic, '')}${caret}&lt;/rdg></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -15941,7 +15925,7 @@ ANT_lem[@copyOf]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in des Konjekturvorschlags',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}" type="proposition" cert="${ask('Wahrscheinlichkeitsgrad des Zutreffens',combobox,('low':'niedrig';'medium':'mittel';'high':'hoch'),' ')}">${ask('Vorschlag für Konjektur eintragen', generic, '')}${caret}&lt;/rdg></String>
+																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in des Konjekturvorschlags',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}" type="proposition" cert="${ask('Wahrscheinlichkeitsgrad des Zutreffens',combobox,('low':'niedrig';'high':'hoch'),' ')}">${ask('Vorschlag für Konjektur eintragen', generic, '')}${caret}&lt;/rdg></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -16365,7 +16349,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Lücken-Vermutung',combobox,('resp':'Konjektorin';'source':'Edition'),'resp')}" type="lacunam_indicavit">${caret}&lt;/rdg></String>
+																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Lücken-Vermutung',combobox,('resp':'Konjektor:in';'source':'Edition'),'resp')}" type="lacunam_indicavit">${caret}&lt;/rdg></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -16389,7 +16373,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Lücken-Vermutung',combobox,('resp':'Konjektorin';'source':'Edition'),'resp')}" type="lacunam_indicavit">${caret}&lt;/rdg></String>
+																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Lücken-Vermutung',combobox,('resp':'Konjektor:in';'source':'Edition'),'resp')}" type="lacunam_indicavit">${caret}&lt;/rdg></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -16435,7 +16419,7 @@ ANT_@[remove]</String>
 											<String>Hinzufügung (nicht übernommen)</String>
 										</field>
 										<field name="description">
-											<String>Fügt eine nicht übernommene Hinzufügug aus einer Edition oder von einer Konjektorin bzw. einem Konjektor als Variante in Apparateintrag ein | @type="addition"</String>
+											<String>Fügt eine nicht übernommene Hinzufügung aus einer Edition oder von einer Konjektorin bzw. einem Konjektor als Variante in Apparateintrag ein | @type="addition"</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -16559,7 +16543,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektorin';'source':'Edition'),'resp')}">${caret}&lt;/lem>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition'),'resp')}">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -16897,7 +16881,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Tilgung',combobox,('resp':'Konjektorin';'source':'Edition'),'resp')}" type="deletion">&lt;surplus>${ask('ggf. nicht übernommene Tilgung eintragen', generic, '')}&lt;/surplus>${caret}&lt;/rdg></String>
+																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Tilgung',combobox,('resp':'Konjektor:in';'source':'Edition'),'resp')}" type="deletion">&lt;surplus>${ask('ggf. nicht übernommene Tilgung eintragen', generic, '')}&lt;/surplus>${caret}&lt;/rdg></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -16921,7 +16905,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Tilgung',combobox,('resp':'Konjektorin';'source':'Edition'),'resp')}" type="deletion">&lt;surplus>${ask('ggf. nicht übernommene Tilgung eintragen', generic, '')}&lt;/surplus>${caret}&lt;/rdg></String>
+																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Tilgung',combobox,('resp':'Konjektor:in';'source':'Edition'),'resp')}" type="deletion">&lt;surplus>${ask('ggf. nicht übernommene Tilgung eintragen', generic, '')}&lt;/surplus>${caret}&lt;/rdg></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -19515,7 +19499,7 @@ ANT_moveCaret</String>
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<String>M3 M2 G</String>
+											<null/>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -19937,7 +19921,7 @@ ANT_moveCaret</String>
 											<String>Majuskeln</String>
 										</field>
 										<field name="description">
-											<String>Durch Verwendung von Großbuchstaben hervorgehobener Text (z.B. Lemmata in Kommentaren) | &lt;hi rend="majuscle"></String>
+											<String>Durch Verwendung von Großbuchstaben hervorgehobener Text (z.B. Lemmata in Kommentaren) | &lt;hi rend="majuscule"></String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/majuskel_24.png</String>
@@ -20814,24 +20798,6 @@ ancestor-or-self::rdg[@source] or ancestor-or-self::lem[@source]</String>
 																<String>actionIDs</String>
 																<String>ANT_app_note_1
 ANT_app_note_2
-ANT_[who]</String>
-															</entry>
-														</serializableOrderedMap>
-													</field>
-													<field name="operationID">
-														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
-													</field>
-												</actionMode>
-												<actionMode>
-													<field name="xpathCondition">
-														<String>ancestor-or-self::rdg[@wit] or ancestor-or-self::lem[@wit]</String>
-													</field>
-													<field name="argValues">
-														<serializableOrderedMap>
-															<entry>
-																<String>actionIDs</String>
-																<String>ANT_app_witDetail_1
-ANT_app_witDetail_2
 ANT_[who]</String>
 															</entry>
 														</serializableOrderedMap>
@@ -23324,7 +23290,7 @@ ANT_@[remove]</String>
 											<String>Geschachtelte Variante: Hinzufügung (nicht übernommen)</String>
 										</field>
 										<field name="description">
-											<String>Fügt eine nicht übernommene Hinzufügug aus einer Edition oder von einer Konjektorin
+											<String>Fügt eine nicht übernommene Hinzufügung aus einer Edition oder von einer Konjektorin
     bzw. einem Konjektor als geschachtelte Variante in Apparateintrag ein</String>
 										</field>
 										<field name="largeIconPath">
@@ -23403,7 +23369,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lemn="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektorin';'source':'Edition'),'resp')}">${caret}&lt;/lem>&lt;/app></String>
+																<String>&lt;app xmlns="http://www.tei-c.org/ns/1.0" type="variants">&lt;lem n="${ask('Urheber:in des Lemma',combobox,('resp':'Konjektor:in';'source':'Edition'),'resp')}">${caret}&lt;/lem>&lt;/app></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -24440,7 +24406,7 @@ Folgeapparates. Teil einer MultipleAction: ANT_overlap_split_app_with_text, ANT_
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<String>M3 F</String>
+											<String>M3 M2 A</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -26247,7 +26213,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;rdg xmlns="http://www.tei-c.org/ns/1.0" n="wit" type="${ask('Art der Lücke',combobox,('damage':'Beschädigung';'fenestra':'freigelassen';'deletion':'Tilgung';),'Beschädigung')}">${caret}&lt;/rdg></String>
+																<String>&lt;rdg xmlns="http://www.tei-c.org/ns/1.0" n="wit" type="${ask('Art der Lücke',combobox,('damage':'Beschädigung';'fenestra':'freigelassen';'deletion':'Tilgung';),'damage')}">${caret}&lt;/rdg></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -26271,7 +26237,7 @@ ANT_@[remove]</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;rdg xmlns="http://www.tei-c.org/ns/1.0" n="wit" type="${ask('Art der Lücke',combobox,('damage':'Beschädigung';'fenestra':'freigelassen';'deletion':'Tilgung';),'Beschädigung')}">${caret}&lt;/rdg></String>
+																<String>&lt;rdg xmlns="http://www.tei-c.org/ns/1.0" n="wit" type="${ask('Art der Lücke',combobox,('damage':'Beschädigung';'fenestra':'freigelassen';'deletion':'Tilgung';),'damage')}">${caret}&lt;/rdg></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -27394,7 +27360,7 @@ ANT_@[remove]</String>
 											<String>ANT_keywords[editionstatus]</String>
 										</field>
 										<field name="name">
-											<String>Editionstatus</String>
+											<String>Editionsstatus</String>
 										</field>
 										<field name="description">
 											<String>Editionsstatus setzen und/oder ändern</String>
@@ -27457,7 +27423,7 @@ ANT_keywords[editionstatus]_01</String>
 											<String>ANT_keywords[editionstatus]_01</String>
 										</field>
 										<field name="name">
-											<String>Editionstatus 01: insert</String>
+											<String>Editionsstatus 01: insert</String>
 										</field>
 										<field name="description">
 											<String>Teil einer multipleAction</String>
@@ -27535,7 +27501,7 @@ ANT_keywords[editionstatus]_01</String>
 											<String>ANT_keywords[editionstatus]_02</String>
 										</field>
 										<field name="name">
-											<String>Editionstatus 02: delete</String>
+											<String>Editionsstatus 02: delete</String>
 										</field>
 										<field name="description">
 											<String>Teil einer multipleAction</String>
@@ -27634,7 +27600,7 @@ ANT_keywords[editionstatus]_01</String>
 											<String>Neue Sektion beginnen (Transkription)</String>
 										</field>
 										<field name="description">
-											<String>Weiterere Sektion in der Transkription beginnen</String>
+											<String>Weitere Sektion in der Transkription beginnen</String>
 										</field>
 										<field name="largeIconPath">
 											<String>${framework}/icons/new_section_24.png</String>
@@ -28313,7 +28279,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>name</String>
-																<String>${ask('Bibelzitat oder Referenztext aus PTA- oder Perseus-Repositorium?',combobox,('decls':'Ja';'source':'Nein'),'Ja')}</String>
+																<String>${ask('Bibelzitat oder Referenztext aus PTA- oder Perseus-Repositorium?',combobox,('decls':'Ja';'source':'Nein'),'decls')}</String>
 															</entry>
 															<entry>
 																<String>value</String>
@@ -28929,7 +28895,7 @@ ANT_quote_add_ref_4</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;rdg xmlns="http://www.tei-c.org/ns/1.0" n="wit" type="${ask('Art der Lücke',combobox,('damage':'Beschädigung';'fenestra':'freigelassen';'deletion':'Tilgung';),'Beschädigung')}">&lt;/rdg></String>
+																<String>&lt;rdg xmlns="http://www.tei-c.org/ns/1.0" n="wit" type="${ask('Art der Lücke',combobox,('damage':'Beschädigung';'fenestra':'freigelassen';'deletion':'Tilgung';),'damage')}">&lt;/rdg></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -29199,7 +29165,7 @@ ANT_quote_add_ref_4</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in des Konjekturvorschlags',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}" type="proposition" cert="${ask('Wahrscheinlichkeitsgrad des Zutreffens',combobox,('low':'niedrig';'medium':'mittel';'high':'hoch'),' ')}">${ask('Vorschlag für Konjektur eintragen', generic, '')}${caret}&lt;/rdg></String>
+																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in des Konjekturvorschlags',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}" type="proposition" cert="${ask('Wahrscheinlichkeitsgrad des Zutreffens',combobox,('low':'niedrig';'high':'hoch'),' ')}">${ask('Vorschlag für Konjektur eintragen', generic, '')}${caret}&lt;/rdg></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -29307,7 +29273,7 @@ ANT_quote_add_ref_4</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Tilgung',combobox,('resp':'Konjektorin';'source':'Edition'),'resp')}" type="deletion">&lt;surplus>${ask('ggf. nicht übernommene Tilgung eintragen', generic, '')}&lt;/surplus>${caret}&lt;/rdg></String>
+																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Tilgung',combobox,('resp':'Konjektor:in';'source':'Edition'),'resp')}" type="deletion">&lt;surplus>${ask('ggf. nicht übernommene Tilgung eintragen', generic, '')}&lt;/surplus>${caret}&lt;/rdg></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -29415,7 +29381,7 @@ ANT_quote_add_ref_4</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Lücken-Vermutung',combobox,('resp':'Konjektorin';'source':'Edition'),'resp')}" type="lacunam_indicavit">${caret}&lt;/rdg></String>
+																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Lücken-Vermutung',combobox,('resp':'Konjektor:in';'source':'Edition'),'resp')}" type="lacunam_indicavit">${caret}&lt;/rdg></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -30092,7 +30058,7 @@ ${xpath_eval(concat('#',./ancestor-or-self::body/descendant::quote[@n="splitter"
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<String>M1 M2 T</String>
+											<String>M3 M2 Q</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -30273,7 +30239,7 @@ ${xpath_eval(concat('#',./ancestor-or-self::body/descendant::seg[@n="splitter"]/
 											<String></String>
 										</field>
 										<field name="accelerator">
-											<String>M1 M2 T</String>
+											<String>M3 M2 S</String>
 										</field>
 										<field name="actionModes">
 											<actionMode-array>
@@ -30687,7 +30653,7 @@ ANT_overlap_move_splitter_xsl</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;rdg xmlns="http://www.tei-c.org/ns/1.0" n="wit" type="${ask('Art der Lücke',combobox,('damage':'Beschädigung';'fenestra':'freigelassen';'deletion':'Tilgung';),'Beschädigung')}">&lt;/rdg></String>
+																<String>&lt;rdg xmlns="http://www.tei-c.org/ns/1.0" n="wit" type="${ask('Art der Lücke',combobox,('damage':'Beschädigung';'fenestra':'freigelassen';'deletion':'Tilgung';),'damage')}">&lt;/rdg></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -30903,7 +30869,7 @@ ANT_overlap_move_splitter_xsl</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Tilgung',combobox,('resp':'Konjektorin';'source':'Edition'),'resp')}" type="deletion">&lt;surplus>${ask('ggf. nicht übernommene Tilgung eintragen', generic, '')}&lt;/surplus>${caret}&lt;/rdg></String>
+																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Tilgung',combobox,('resp':'Konjektor:in';'source':'Edition'),'resp')}" type="deletion">&lt;surplus>${ask('ggf. nicht übernommene Tilgung eintragen', generic, '')}&lt;/surplus>${caret}&lt;/rdg></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -31011,7 +30977,7 @@ ANT_overlap_move_splitter_xsl</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Lücken-Vermutung',combobox,('resp':'Konjektorin';'source':'Edition'),'resp')}" type="lacunam_indicavit">${caret}&lt;/rdg></String>
+																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in der nicht übernommenen Lücken-Vermutung',combobox,('resp':'Konjektor:in';'source':'Edition'),'resp')}" type="lacunam_indicavit">${caret}&lt;/rdg></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -31119,7 +31085,7 @@ ANT_overlap_move_splitter_xsl</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in des Konjekturvorschlags',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}" type="proposition" cert="${ask('Wahrscheinlichkeitsgrad des Zutreffens',combobox,('low':'niedrig';'medium':'mittel';'high':'hoch'),' ')}">${ask('Vorschlag für Konjektur eintragen', generic, '')}${caret}&lt;/rdg></String>
+																<String>&lt;rdg  xmlns="http://www.tei-c.org/ns/1.0" n="${ask('Urheber:in des Konjekturvorschlags',combobox,('resp':'Konjektor:in';'source':'Edition';'wit':'Handschrift'),'resp')}" type="proposition" cert="${ask('Wahrscheinlichkeitsgrad des Zutreffens',combobox,('low':'niedrig';'high':'hoch'),' ')}">${ask('Vorschlag für Konjektur eintragen', generic, '')}${caret}&lt;/rdg></String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
@@ -31308,10 +31274,10 @@ ANT_overlap_move_splitter_xsl</String>
 											<String>ANT_gap_@extent</String>
 										</field>
 										<field name="name">
-											<String>Aumaß der Lücke</String>
+											<String>Ausmaß der Lücke</String>
 										</field>
 										<field name="description">
-											<String>Aumaß der Lücke angeben wenn @extent="known"</String>
+											<String>Ausmaß der Lücke angeben wenn @extent="known"</String>
 										</field>
 										<field name="largeIconPath">
 											<String></String>
@@ -31329,7 +31295,7 @@ ANT_overlap_move_splitter_xsl</String>
 											<actionMode-array>
 												<actionMode>
 													<field name="xpathCondition">
-														<String>//gap[@extent="known"] and //TEI[@telota:doctype='transcription']</String>
+														<String>//gap[@extent="known"]</String>
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
@@ -31564,7 +31530,7 @@ ANT_gap_@extent</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;gap xmlns="http://www.tei-c.org/ns/1.0" reason="${ask('Grund der Unleserlichkeit', combobox, ('illegible':'nicht lesbar';' damage':'Verlust durch Schaden';), 'illegible')}"  extent="${ask('Ausmaß bekannt', combobox, ('known':'Ja';'unknown':'Nein';), '')}">${caret}&lt;/gap></String>
+																<String>&lt;gap xmlns="http://www.tei-c.org/ns/1.0" reason="${ask('Grund der Unleserlichkeit', combobox, ('illegible':'nicht lesbar';'damage':'Verlust durch Schaden';), 'illegible')}"  extent="${ask('Ausmaß bekannt', combobox, ('known':'Ja';'unknown':'Nein';), '')}">${caret}&lt;/gap></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -31824,7 +31790,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>insertLocation</String>
-																<String>//div[@type="praefatio"]</String>
+																<String>//div[@type="praefatio" or @subtype="praefatio"]</String>
 															</entry>
 															<entry>
 																<String>insertPosition</String>
@@ -32378,7 +32344,7 @@ ANT_quote_add_ref</String>
 														<serializableOrderedMap>
 															<entry>
 																<String>fragment</String>
-																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Art des Auszeichnungszeichens', combobox, ('diple':'Diple einfach';'doubled_diple':'Diple doppelt'; 'dotted_diple':'Diple periestigmene';'obelos': 'Obelos'; 'dotted_obelos':'Obelos periestigmenos'; 'paragraphos': 'Paragrafos'; 'forked_paragraphos': 'Gegabelter Paragrafos'; 'reversed_forked_paragraphos': 'Gespiegelt gegabelter Paragrafos'; 'editorial_coronis': 'Koronis'; 'hypodiastole': 'Hypodiastole'; 'downwards_ancora': 'Ancora nach unten'; 'upwards_ancora': 'Ancora nach oben'; ), 'diple')}"/></String>
+																<String>&lt;g xmlns="http://www.tei-c.org/ns/1.0" type="${ask('Art des Auszeichnungszeichens', combobox, ('diple':'Diple einfach';'doubled_diple':'Diple doppelt'; 'dotted_diple':'Diple periestigmene';'obelos': 'Obelos'; 'dotted_obelos':'Obelos periestigmenos'; 'paragraphos': 'Paragraphos'; 'forked_paragraphos': 'Gegabelter Paragraphos'; 'reversed_forked_paragraphos': 'Gespiegelt gegabelter Paragraphos'; 'editorial_coronis': 'Koronis'; 'hypodiastole': 'Hypodiastole'; 'downwards_ancora': 'Ancora nach unten'; 'upwards_ancora': 'Ancora nach oben'; ), 'diple')}"/></String>
 															</entry>
 														</serializableOrderedMap>
 													</field>
@@ -33606,11 +33572,6 @@ ANT_quote_add_ref</String>
 												</field>
 											</toolbarItem>
 											<toolbarSeparator/>
-											<toolbarItem>
-												<field name="actionID">
-													<String>ANT_gap[ed/tr]</String>
-												</field>
-											</toolbarItem>
 											<toolbarItem>
 												<field name="actionID">
 													<String>ANT_supplied</String>
