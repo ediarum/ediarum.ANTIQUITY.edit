@@ -1,0 +1,254 @@
+/* 
+Copyright 2026 Berlin-Brandenburg Academy of Sciences and Humanities
+
+This file is part of ediarum.ANTIQUITY.edit
+
+ediarum.ANTIQUITY.edit is free software: you can redistribute it and/or modify
+it under the terms of the GNU Lesser General Public License as published 
+by the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+ediarum.ANTIQUITY.edit is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public License
+along with ediarum.ANTIQUITY.edit. If not, see <http://www.gnu.org/licenses/>.
+*/
+
+/* Metadatenansicht: only the teiHeader, incl. encodingDesc ("Kodierungsrichtlinien") */
+
+@import url("standard.css");
+@namespace oxy "http://www.oxygenxml.com/extensions/author";
+@namespace xml "http://www.w3.org/XML/1998/namespace";
+@namespace telota "http://www.telota.de";
+
+/* hide everything except the header (text, facsimile, standOff, nested TEI, ...) */
+TEI > *:not(teiHeader) {
+    display: none;
+}
+
+teiHeader {
+    border-bottom: none;
+}
+
+/* ################ encodingDesc ############ */
+/* Layout: white frame = editable (Editionsrichtlinien), grey frame = information/read-only
+   (Referenzsysteme, Klassifikationen); colours from the header (#465E7A). */
+
+encodingDesc {
+    display: block;
+    margin: 1em 0 1em 0;
+}
+
+encodingDesc:before {
+    display: block;
+    content: "Kodierungsrichtlinien";
+    font-weight: bold;
+    font-size: 1.2em;
+    color: #465E7A;
+    margin-bottom: 0.5em;
+}
+
+encodingDesc variantEncoding {
+    display: none;
+}
+
+/* links: no duplicated target (ref text is often the URL itself), clickable instead */
+encodingDesc ref[target] {
+    link: attr(target);
+}
+
+encodingDesc ref[target]:after {
+    content: "";
+}
+
+/* ---------- grey frames: Referenzsysteme, Klassifikationen (read-only) ---------- */
+
+encodingDesc refsDecl,
+encodingDesc classDecl {
+    display: block;
+    background-color: #f2f4f6;
+    border-left: 3px solid #465E7A;
+    padding: 0.2em 0.6em 0.2em 0.6em;
+    -oxy-foldable: true;
+    -oxy-folded: true;
+    -oxy-editable: false;
+}
+
+/* refsDecls have no wrapper: no vertical gap, so they read as one block */
+encodingDesc refsDecl {
+    margin: 0;
+}
+
+encodingDesc refsDecl:before {
+    content: "Referenzsystem: " attr(xml|id) attr(n);
+}
+
+/* group heading once, at the first refsDecl (Oxygen: :before(2) sits above :before) */
+encodingDesc variantEncoding + refsDecl:before(2) {
+    display: block;
+    content: "Referenzsysteme";
+    font-weight: bold;
+    color: #465E7A;
+    margin-bottom: 0.2em;
+}
+
+encodingDesc refsDecl cRefPattern,
+encodingDesc refsDecl p {
+    display: block;
+    -oxy-editable: false;
+}
+
+encodingDesc refsDecl cRefPattern {
+    margin: 0.3em 0 0.3em 1em;
+}
+
+encodingDesc refsDecl cRefPattern:before {
+    display: block;
+    content: attr(matchPattern) "  \2192  " attr(replacementPattern);
+    color: gray;
+    font-size: 0.85em;
+}
+
+encodingDesc classDecl {
+    margin: 1em 0 0 0;
+}
+
+encodingDesc classDecl:before {
+    content: "Klassifikationen";
+    font-weight: bold;
+    color: #465E7A;
+}
+
+encodingDesc classDecl taxonomy,
+encodingDesc classDecl taxonomy bibl,
+encodingDesc classDecl category {
+    display: block;
+    -oxy-editable: false;
+}
+
+encodingDesc classDecl taxonomy {
+    margin: 0.5em 0 0.5em 1em;
+}
+
+encodingDesc classDecl taxonomy:before {
+    content: attr(xml|id);
+    font-weight: bold;
+}
+
+encodingDesc classDecl category {
+    margin-left: 1em;
+}
+
+encodingDesc classDecl category:before {
+    content: attr(xml|id) ": ";
+    color: gray;
+}
+
+/* ---------- white frame: Editionsrichtlinien (editable) ---------- */
+
+encodingDesc editorialDecl {
+    display: block;
+    background-color: white;
+    border: 1px solid #c0c8d0;
+    padding: 0.5em 0.8em 0.5em 0.8em;
+    margin: 1em 0 0 0;
+}
+
+encodingDesc editorialDecl:before {
+    display: block;
+    content: "Editionsrichtlinien";
+    font-weight: bold;
+    color: #465E7A;
+    margin-bottom: 0.3em;
+}
+
+encodingDesc interpretation,
+encodingDesc normalization,
+encodingDesc punctuation,
+encodingDesc editorialDecl p {
+    display: block;
+}
+
+/* sub-sections, separated by a dashed line */
+encodingDesc interpretation:before,
+encodingDesc normalization:before,
+encodingDesc punctuation:before {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.2em;
+}
+
+encodingDesc interpretation:before {
+    content: "Auszeichnung";
+}
+
+encodingDesc normalization:before {
+    content: "Normalisierung";
+}
+
+encodingDesc punctuation:before {
+    content: "Interpunktion";
+}
+
+encodingDesc normalization,
+encodingDesc punctuation {
+    border-top: 1px dashed gray;
+    margin-top: 0.6em;
+    padding-top: 0.4em;
+}
+
+encodingDesc editorialDecl p {
+    margin: 0 0 0 1em;
+    padding: 0.3em 0 0.3em 0;
+}
+
+/* Auszeichnung: one entry per phenomenon, separated like revision history entries */
+encodingDesc interpretation p {
+    border-bottom: 1px solid #e0e4e8;
+}
+
+/* status per phenomenon (@ana): values = categories in classDecl */
+encodingDesc interpretation p[ana]:before {
+    display: block;
+    color: gray;
+    content: "Status: "
+        oxy_popup(
+            edit, "@ana",
+            values, "fully-annotated, partially-annotated, not-annotated, fully-identified, partially-identified, not-identified",
+            labels, "vollständig ausgezeichnet, teilweise ausgezeichnet, nicht ausgezeichnet, vollständig identifiziert, teilweise identifiziert, nicht identifiziert",
+            resultSeparator, " ",
+            selectionMode, "multiple",
+            columns, 40,
+            fontInherit, false,
+            color, black);
+}
+
+encodingDesc interpretation p[ana][xml|id="text-analysis"]:before {
+    content: "Status: "
+        oxy_popup(
+            edit, "@ana",
+            values, "automatically-tagged, manually-tagged, not-tagged, automatically-analyzed, manually-analyzed, not-analyzed",
+            labels, "automatisch getaggt, manuell getaggt, nicht getaggt, automatisch analysiert, manuell analysiert, nicht analysiert",
+            resultSeparator, " ",
+            selectionMode, "multiple",
+            columns, 40,
+            fontInherit, false,
+            color, black);
+}
+
+/* ---------- schemaRef: small footer line ---------- */
+
+encodingDesc schemaRef {
+    display: block;
+    margin-top: 0.8em;
+    font-size: 0.85em;
+    -oxy-editable: false;
+}
+
+encodingDesc schemaRef:before {
+    content: "Schema: " attr(key) " (" attr(url) ")";
+    color: gray;
+}

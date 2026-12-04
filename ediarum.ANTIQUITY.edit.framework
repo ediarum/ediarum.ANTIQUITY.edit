@@ -93,6 +93,17 @@
 											<Boolean>false</Boolean>
 										</field>
 									</cssFile>
+									<cssFile>
+										<field name="href">
+											<String>${framework}/css/metadata_view.css</String>
+										</field>
+										<field name="title">
+											<String>Metadatenansicht</String>
+										</field>
+										<field name="alternate">
+											<Boolean>false</Boolean>
+										</field>
+									</cssFile>
 								</cssFile-array>
 							</field>
 							<field name="mergeCSSsFromDocument">
