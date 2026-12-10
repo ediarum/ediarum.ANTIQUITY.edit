@@ -31292,6 +31292,57 @@ ANT_delete_sigle_3</String>
 											</toolbarEntry-array>
 										</field>
 									</toolbar>
+									<toolbar>
+										<field name="id">
+											<String>Editionsfeatures</String>
+										</field>
+										<field name="type">
+											<Integer>2</Integer>
+										</field>
+										<field name="largeIconPath">
+											<null/>
+										</field>
+										<field name="smallIconPath">
+											<null/>
+										</field>
+										<field name="toolbarEntriesDescriptorList">
+											<toolbarEntry-array>
+												<toolbar>
+													<field name="id">
+														<String>eScriptorium</String>
+													</field>
+													<field name="type">
+														<Integer>3</Integer>
+													</field>
+													<field name="largeIconPath">
+														<String></String>
+													</field>
+													<field name="smallIconPath">
+														<String></String>
+													</field>
+													<field name="toolbarEntriesDescriptorList">
+														<toolbarEntry-array>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_escriptorium_import_dialog</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_escriptorium_import_wizard</String>
+																</field>
+															</toolbarItem>
+															<toolbarItem>
+																<field name="actionID">
+																	<String>ANT_escriptorium_open_in_browser</String>
+																</field>
+															</toolbarItem>
+														</toolbarEntry-array>
+													</field>
+												</toolbar>
+											</toolbarEntry-array>
+										</field>
+									</toolbar>
 								</toolbar-array>
 							</field>
 							<field name="contextualItems">
