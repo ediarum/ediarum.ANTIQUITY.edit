@@ -28279,7 +28279,7 @@ ANT_writingSession[@n]</String>
 															</entry>
 															<entry>
 																<String>name</String>
-																<String>${ask('Bibelzitat oder Referenztext aus PTA- oder Perseus-Repositorium?',combobox,('decls':'Ja';'source':'Nein'),'decls')}</String>
+																<String>${ask('Bibelzitat oder Referenztext mit CTS-URN (PTA, Perseus, CLLG)?',combobox,('decls':'Ja';'source':'Nein'),'decls')}</String>
 															</entry>
 															<entry>
 																<String>value</String>
@@ -32534,6 +32534,540 @@ ANT_quote_add_ref</String>
 													</field>
 													<field name="operationID">
 														<String>ro.sync.ecss.extensions.commons.operations.SurroundWithFragmentOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_delete_sigle</String>
+										</field>
+										<field name="name">
+											<String>Sigle in Variante bearbeiten</String>
+										</field>
+										<field name="description">
+											<String>Nachträgliches Entfernen oder Ändern einer Sigle in einer Variante</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<String>M1 M2 D</String>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>(self::lem[(@wit or @source or @resp)] or self::rdg[(@wit or @source or @resp)]) and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>actionIDs</String>
+																<String>ANT_delete_sigle_1
+ANT_delete_sigle_2
+ANT_delete_sigle_3</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ExecuteMultipleActionsOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_delete_sigle_1</String>
+										</field>
+										<field name="name">
+											<String>Teil einer Multiple Action</String>
+										</field>
+										<field name="description">
+											<String>Teil der Multiple Action zur nachträglichen Bearbeitung einer Sigle</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>self::lem[@wit] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>attributeNames</String>
+																<String>wit</String>
+															</entry>
+															<entry>
+																<String>elementLocations</String>
+																<String>self::lem</String>
+															</entry>
+															<entry>
+																<String>values</String>
+																<String>${ask('Sigle bearbeiten (Handschrift)', generic, '${xpath_eval(@wit)}')}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>self::rdg[@wit] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>attributeNames</String>
+																<String>wit</String>
+															</entry>
+															<entry>
+																<String>elementLocations</String>
+																<String>self::rdg</String>
+															</entry>
+															<entry>
+																<String>values</String>
+																<String>${ask('Sigle bearbeiten (Handschrift)', generic, '${xpath_eval(@wit)}')}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_delete_sigle_2</String>
+										</field>
+										<field name="name">
+											<String>Teil einer Multiple Action</String>
+										</field>
+										<field name="description">
+											<String>Teil der Multiple Action zur nachträglichen Bearbeitung einer Sigle</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>self::lem[@source] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>attributeNames</String>
+																<String>source</String>
+															</entry>
+															<entry>
+																<String>elementLocations</String>
+																<String>self::lem</String>
+															</entry>
+															<entry>
+																<String>values</String>
+																<String>${ask('Sigle bearbeiten (Frühere Edition)', generic, '${xpath_eval(@source)}')}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>self::rdg[@source] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>attributeNames</String>
+																<String>source</String>
+															</entry>
+															<entry>
+																<String>elementLocations</String>
+																<String>self::rdg</String>
+															</entry>
+															<entry>
+																<String>values</String>
+																<String>${ask('Sigle bearbeiten (Frühere Edition)', generic, '${xpath_eval(@source)}')}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_delete_sigle_3</String>
+										</field>
+										<field name="name">
+											<String>Teil einer Multiple Action</String>
+										</field>
+										<field name="description">
+											<String>Teil der Multiple Action zur nachträglichen Bearbeitung einer Sigle</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>self::lem[@resp] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>attributeNames</String>
+																<String>resp</String>
+															</entry>
+															<entry>
+																<String>elementLocations</String>
+																<String>self::lem</String>
+															</entry>
+															<entry>
+																<String>values</String>
+																<String>${ask('Sigle bearbeiten (Konjektor:in)', generic, '${xpath_eval(@resp)}')}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>self::rdg[@resp] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>attributeNames</String>
+																<String>resp</String>
+															</entry>
+															<entry>
+																<String>elementLocations</String>
+																<String>self::rdg</String>
+															</entry>
+															<entry>
+																<String>values</String>
+																<String>${ask('Sigle bearbeiten (Konjektor:in)', generic, '${xpath_eval(@resp)}')}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributesOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_add_@cause</String>
+										</field>
+										<field name="name">
+											<String>Grund für Variante eingeben</String>
+										</field>
+										<field name="description">
+											<String>Legt nachträglich den Grund für die Variante fest bzw. ändert einen bestehenden</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String></String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>self::rdg[@type="addition"] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>elementLocation</String>
+																<String>self::rdg</String>
+															</entry>
+															<entry>
+																<String>name</String>
+																<String>cause</String>
+															</entry>
+															<entry>
+																<String>namespace</String>
+																<String></String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>${ask('Grund für die Hinzufügung',combobox,('dittography':'Dittographie';),'')}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>self::rdg[not(@type)] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>elementLocation</String>
+																<String>self::rdg</String>
+															</entry>
+															<entry>
+																<String>name</String>
+																<String>cause</String>
+															</entry>
+															<entry>
+																<String>namespace</String>
+																<String></String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>${ask('Grund für Variante',combobox,('orthographic':'Orthographische Variante';),'')}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+												<actionMode>
+													<field name="xpathCondition">
+														<String>self::rdg[@type="omission"] and //TEI[@telota:doctype='edition']</String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>elementLocation</String>
+																<String>self::rdg</String>
+															</entry>
+															<entry>
+																<String>name</String>
+																<String>cause</String>
+															</entry>
+															<entry>
+																<String>namespace</String>
+																<String></String>
+															</entry>
+															<entry>
+																<String>value</String>
+																<String>${ask('Grund für die Auslassung',combobox,('homoioteleuton':'Homoioteleuton';'homoiarkton':'Homoiarkton';'saut_du_meme':'saut du même au même'),'')}</String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>ro.sync.ecss.extensions.commons.operations.ChangeAttributeOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_escriptorium_import_dialog</String>
+										</field>
+										<field name="name">
+											<String>eScriptorium Import</String>
+										</field>
+										<field name="description">
+											<String>Öffnet den Dialog zum Import von Daten aus einer eScriptorium-Instanz</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String>${framework}/icons/escriptorium_small.png</String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String></String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>element</String>
+																<String></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>org.bbaw.telota.ediarum.extensions.escriptoriumimport.operation.EscriptoriumImportDialogOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_escriptorium_import_wizard</String>
+										</field>
+										<field name="name">
+											<String>eScriptorium Import (Wizard)</String>
+										</field>
+										<field name="description">
+											<String>Öffnet den Wizard zum Import von Daten aus einer eScriptorium-Instanz</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String>${framework}/icons/escriptorium_small.png</String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String></String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>element</String>
+																<String></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>org.bbaw.telota.ediarum.extensions.escriptoriumimport.operation.EscriptoriumImportWizardOperation</String>
+													</field>
+												</actionMode>
+											</actionMode-array>
+										</field>
+										<field name="enabledInReadOnlyContext">
+											<Boolean>false</Boolean>
+										</field>
+									</action>
+									<action>
+										<field name="id">
+											<String>ANT_escriptorium_open_in_browser</String>
+										</field>
+										<field name="name">
+											<String>eScriptorium öffnen</String>
+										</field>
+										<field name="description">
+											<String>Öffnet eScriptorium im Browser</String>
+										</field>
+										<field name="largeIconPath">
+											<String></String>
+										</field>
+										<field name="smallIconPath">
+											<String>${framework}/icons/escriptorium_small.png</String>
+										</field>
+										<field name="accessKey">
+											<String></String>
+										</field>
+										<field name="accelerator">
+											<null/>
+										</field>
+										<field name="actionModes">
+											<actionMode-array>
+												<actionMode>
+													<field name="xpathCondition">
+														<String></String>
+													</field>
+													<field name="argValues">
+														<serializableOrderedMap>
+															<entry>
+																<String>projectSlug</String>
+																<String></String>
+															</entry>
+														</serializableOrderedMap>
+													</field>
+													<field name="operationID">
+														<String>org.bbaw.telota.ediarum.extensions.escriptoriumimport.operation.EscriptoriumOpenInBrowserOperation</String>
 													</field>
 												</actionMode>
 											</actionMode-array>

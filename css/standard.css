@@ -175,10 +175,6 @@ publicationStmt idno{
     -oxy-show-placeholder:always;
 }
 
-publicationStmt idno[type="PTA"]:before{
-    content: "PTA-Signatur: "
-}
-
 publicationStmt idno[type="CPG"]:before{
     content: "CPG-Signatur: "
 }
@@ -1226,7 +1222,7 @@ rs[type='term'] {
     -oxy-display-tags: none;
 } 
 
-/* Bibelexegese */
+/* teiHeader: titleStmt, msIdentifier, creation, langUsage, handDesc */
 
 titleStmt title {
     -oxy-show-placeholder: always;
