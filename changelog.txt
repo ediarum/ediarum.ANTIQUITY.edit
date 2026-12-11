@@ -1,5 +1,16 @@
 CHANGELOG ediarum.ANTIQUITY.edit
 ------------------------------------------------------------------------------------------------
+1.0.0 vom ⟨TT.MM.2026⟩ (Auswahl, für Details siehe git-History)
+
+	* Englische Benutzeroberfläche (TEI-Daten bleiben deutsch)
+	* Überarbeitetes RNG aus ediarum.ANTIQUITY.data-model 1.0.0, inkl. eingebetteter Schematron-Regeln
+	* eScriptorium-Import (Werkzeugleiste "Editionsfeatures"), überarbeitete ediarum.jar ⟨Version⟩
+	* Neue Ansicht "Metadatenansicht" zum Bearbeiten der encodingDesc
+	* Überarbeitete Vorlagen und Header-Aktionen (Personen, Änderungsgeschichte, Freigabe)
+	* Sonderzeichen und Symbole überarbeitet; syrische Schrift Estrangelo Edessa
+	* Menüs und Werkzeugleisten neu geordnet, neue Shortcuts, neue Shortcutübersicht
+	* Zahlreiche neue und überarbeitete Aktionen (u.a. Variantenapparat, Zitate, Hände, Register- und Header-Aktionen)
+
 0.9.0 vom 13.06.2025 (Auswahl, für Details siehe git-History)
 
 	* Lösche obsolete Features

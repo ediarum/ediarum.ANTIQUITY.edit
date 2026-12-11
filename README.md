@@ -48,6 +48,7 @@ ediarum.ANTIQUITY.edit is an oXygen framework designed for the Author mode of th
 * Revised file templates and header actions (persons, revision history, approval)
 * Revised special characters and symbols; Syriac font Estrangelo Edessa
 * Reorganised menus and toolbars, new keyboard shortcuts (see the shortcut overview PDF)
+* Many new actions and revisions of existing ones (e.g. variant apparatus, quotes, hands, register and header actions); see the git history for details
 
 ## Components
 
