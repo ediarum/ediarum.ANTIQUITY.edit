@@ -1,2 +1,0 @@
-[2026-11-20 15:40:50] Batch 2/27 (de_DE -> en_US): Verbindungsfehler: ('Connection aborted.', ConnectionResetError(10054, 'Eine vorhandene Verbindung wurde vom Remotehost geschlossen', None, 10054, None))
-

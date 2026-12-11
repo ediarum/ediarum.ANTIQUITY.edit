@@ -29,31 +29,31 @@ titleStmt title:after{
 }
 
 handDesc:before{
-    content: "${i18n(css_ediarum.antiquity.edit.css.editorial_view.e8e321748712)}"oxy_textfield(edit, "hands",color, "black",columns, 2)")";
+    content: "Anzahl der Schreiber ("oxy_textfield(edit, "hands",color, "black",columns, 2)")";
 }
 
 layout:before{
-    content: "${i18n(css_ediarum.antiquity.edit.css.editorial_view.c348159b88a5)}" " " oxy_textfield(edit, "columns",color, "black",columns, 2);
+    content: "Spalte(n): " oxy_textfield(edit, "columns",color, "black",columns, 2);
 }
 
 language:before{
-   content:"\A " "${i18n(css_ediarum.antiquity.edit.css.editorial_view.72ae2d665f2c)}" " " oxy_textfield(edit, "ident",color, "black",columns, 4)" - ";
+   content:"\A Schreibsprache: " oxy_textfield(edit, "ident",color, "black",columns, 4)" - ";
 }
 
 
 
 msIdentifier[xml|id]{
-    content:"${i18n(css_ediarum.antiquity.edit.css.editorial_view.d789a1e992ad)}" " " oxy_textfield(edit, "xml:id",color, "black",columns, 10)" - "; 
+    content:"ID: " oxy_textfield(edit, "xml:id",color, "black",columns, 10)" - "; 
 }
 
 
 div[type='transcription']:not([xml|lang])[n]:before{
-    content: "\A " "${i18n(css_ediarum.antiquity.edit.css.editorial_view.1b6061300ad2)}" " \A " "${i18n(css_ediarum.antiquity.edit.css.editorial_view.72ae2d665f2c)}" " "oxy_editor(type,button,actionID,ANT_div_xml-lang) "\A " "${i18n(css_ediarum.antiquity.edit.css.editorial_view.48a13a70d4f6)}" " " oxy_textfield(edit, "n",color, "black",columns, 30) "\A\A";
+    content: "\A Transkription \A Schreibsprache: "oxy_editor(type,button,actionID,ANT_div_xml-lang) "\A CTS-PTA-URN: " oxy_textfield(edit, "n",color, "black",columns, 30) "\A\A";
     font-size: 105%;
 }
 
 div[type='transcription'][n]:before{
-    content: "\A " "${i18n(css_ediarum.antiquity.edit.css.editorial_view.1b6061300ad2)}" " \A " "${i18n(css_ediarum.antiquity.edit.css.editorial_view.72ae2d665f2c)}" " "oxy_textfield(edit, "xml:lang",color, "black",columns, 3) "\A " "${i18n(css_ediarum.antiquity.edit.css.editorial_view.48a13a70d4f6)}" " " oxy_textfield(edit, "n",color, "black",columns, 30) "\A\A";
+    content: "\A Transkription \A Schreibsprache: "oxy_textfield(edit, "xml:lang",color, "black",columns, 3) "\A CTS-PTA-URN: " oxy_textfield(edit, "n",color, "black",columns, 30) "\A\A";
     font-size: 105%;
 }
 
@@ -63,7 +63,7 @@ div[type='textpart'][subtype][n]:before{
         oxy_popup(
             edit, "@subtype", 
             values, "section, letter, fragment, commented, commentary", 
-            labels, "${i18n(css_ediarum.antiquity.edit.css.editorial_view.b25f3f29fc1c)}",
+            labels, "Fließtext, Brief, fragmentarische Überlieferung, Kommentar, vergleichbarer Text",
             resultSeparator, " ", 
             columns, 5, 
             selectionMode, "single",
@@ -89,7 +89,7 @@ text note[place]:after{
         oxy_popup(
             edit, "@place", 
             values, "top, top_inner, top_center, top_outer, bottom, bottom_inner, bottom_center, bottom_outer, margin_inner, margin_outer", 
-            labels, "${i18n(css_ediarum.antiquity.edit.css.editorial_view.0f4ee64ad02b)}",
+            labels, "am oberen Rand eingetragen, am oberen Rand innen eingetragen, am oberen Rand mittig eingetragen, am oberen Rand außen eingetragen, am unteren Rand eingetragen, am unteren Rand innen eingetragen, am unteren Rand mittig eingetragen, am unteren Rand außen eingetragen, am Rand innen, am Rand außen",
             resultSeparator, " ", 
             columns, 20, 
             selectionMode, "single",
@@ -106,7 +106,7 @@ text add:after{
         oxy_popup(
             edit, "@place", 
             values, "above, inline, margin", 
-            labels, "${i18n(css_ediarum.antiquity.edit.css.editorial_view.22546f871d4a)}",
+            labels, "über der Zeile eingetragen, innerhalb der Zeile eingetragen, am Rand eingetragen",
             resultSeparator, " ", 
             columns, 15, 
             selectionMode, "single",
@@ -121,7 +121,7 @@ text add[hand^="#"]:after{
         oxy_popup(
             edit, "@place", 
             values, "above, inline, margin", 
-            labels, "${i18n(css_ediarum.antiquity.edit.css.editorial_view.22546f871d4a)}",
+            labels, "über der Zeile eingetragen, innerhalb der Zeile eingetragen, am Rand eingetragen",
             resultSeparator, " ", 
             columns, 15, 
             selectionMode, "single",
@@ -133,11 +133,11 @@ text add[hand^="#"]:after{
 text add[hand="unknown"]:after{
     font-size: 75%;
     color:black;
-    content: " " "${i18n(css_ediarum.antiquity.edit.css.editorial_view.41e1010f2cc9)}" " " 
+    content: " (Unbekannt - " 
         oxy_popup(
             edit, "@place", 
             values, "above, inline, margin", 
-            labels, "${i18n(css_ediarum.antiquity.edit.css.editorial_view.22546f871d4a)}",
+            labels, "über der Zeile eingetragen, innerhalb der Zeile eingetragen, am Rand eingetragen",
             resultSeparator, " ", 
             columns, 15, 
             selectionMode, "single",
@@ -154,7 +154,7 @@ text del:after{
         oxy_popup(
             edit, "@rend", 
             values, "overwrite, strikethrough, erasure, expunction", 
-            labels, "${i18n(css_ediarum.antiquity.edit.css.editorial_view.d2e1e9d5a391)}",
+            labels, "Tilgung durch Überschreibung des ursprünglichen Textes, Tilgung durch Streichung, Tilgung durch Radieren, Tilgung duch Punkte (unter dem Text)",
             resultSeparator, " ", 
             columns, 15, 
             selectionMode, "single",
@@ -170,7 +170,7 @@ text del[hand^="#"]:after{
         oxy_popup(
             edit, "@rend", 
             values, "overwrite, strikethrough, erasure, expunction", 
-            labels, "${i18n(css_ediarum.antiquity.edit.css.editorial_view.d2e1e9d5a391)}",
+            labels, "Tilgung durch Überschreibung des ursprünglichen Textes, Tilgung durch Streichung, Tilgung durch Radieren, Tilgung duch Punkte (unter dem Text)",
             resultSeparator, " ", 
             columns, 15, 
             selectionMode, "single",
@@ -182,11 +182,11 @@ text del[hand^="unknown"]:after{
     font-size: 75%;
     color:black;
     text-decoration-line: none;
-    content: " " "${i18n(css_ediarum.antiquity.edit.css.editorial_view.41e1010f2cc9)}" " "
+    content: " (Unbekannt - "
         oxy_popup(
             edit, "@rend", 
             values, "overwrite, strikethrough, erasure, expunction", 
-            labels, "${i18n(css_ediarum.antiquity.edit.css.editorial_view.d2e1e9d5a391)}",
+            labels, "Tilgung durch Überschreibung des ursprünglichen Textes, Tilgung durch Streichung, Tilgung durch Radieren, Tilgung duch Punkte (unter dem Text)",
             resultSeparator, " ", 
             columns, 15, 
             selectionMode, "single",
@@ -200,12 +200,12 @@ text subst[hand]:after{
 }
 
 text subst[hand^="#"]:before{
-    content: "${i18n(css_ediarum.antiquity.edit.css.editorial_view.2dc00d0a1ab4)}" " " oxy_xpath(oxy_concat("string-join(//handDesc/handNote[contains('",attr("hand"),"',@xml:id)]/string(), ' ')")) ": ";
+    content: "(Ersetzung durch " oxy_xpath(oxy_concat("string-join(//handDesc/handNote[contains('",attr("hand"),"',@xml:id)]/string(), ' ')")) ": ";
     font-size:75%;    
 }
 
 text subst[hand="unknown"]:before{
-    content: "${i18n(css_ediarum.antiquity.edit.css.editorial_view.2f7c66aa5b27)}" " ";
+    content: "(Ersetzung durch Unbekannt: ";
     font-size:75%;    
 }
 
@@ -217,7 +217,7 @@ text subst>del:after{
         oxy_popup(
             edit, "@rend", 
             values, "overwrite, strikethrough, erasure, expunction, unmarked, marker", 
-            labels, "${i18n(css_ediarum.antiquity.edit.css.editorial_view.ed64ca2a0ca3)}",
+            labels, "Tilgung durch Überschreibung des ursprünglichen Textes, Tilgung durch Streichung, Tilgung durch Radieren, Tilgung duch Punkte (unter dem Text), Der zu ersetzende Text ist überhaupt nicht explizit markiert, Der zu ersetzende Text ist mit einem Zeichen (z.B. einem Obelus o.ä.) markiert",
             resultSeparator, " ", 
             columns, 15, 
             selectionMode, "single",
@@ -233,7 +233,7 @@ text subst>del[hand^="#"]:after{
         oxy_popup(
             edit, "@rend", 
             values, "overwrite, strikethrough, erasure, expunction", 
-            labels, "${i18n(css_ediarum.antiquity.edit.css.editorial_view.ed64ca2a0ca3)}",
+            labels, "Tilgung durch Überschreibung des ursprünglichen Textes, Tilgung durch Streichung, Tilgung durch Radieren, Tilgung duch Punkte (unter dem Text), Der zu ersetzende Text ist überhaupt nicht explizit markiert, Der zu ersetzende Text ist mit einem Zeichen (z.B. einem Obelus o.ä.) markiert",
             resultSeparator, " ", 
             columns, 15, 
             selectionMode, "single",
@@ -245,11 +245,11 @@ text subst>del[hand^="unknown"]:after{
     font-size: 75%;
     color:black;
     text-decoration-line: none;
-    content: " " "${i18n(css_ediarum.antiquity.edit.css.editorial_view.41e1010f2cc9)}" " "
+    content: " (Unbekannt - "
         oxy_popup(
             edit, "@rend", 
             values, "overwrite, strikethrough, erasure, expunction", 
-            labels, "${i18n(css_ediarum.antiquity.edit.css.editorial_view.ed64ca2a0ca3)}",
+            labels, "Tilgung durch Überschreibung des ursprünglichen Textes, Tilgung durch Streichung, Tilgung durch Radieren, Tilgung duch Punkte (unter dem Text), Der zu ersetzende Text ist überhaupt nicht explizit markiert, Der zu ersetzende Text ist mit einem Zeichen (z.B. einem Obelus o.ä.) markiert",
             resultSeparator, " ", 
             columns, 15, 
             selectionMode, "single",
@@ -260,7 +260,7 @@ text subst>del[hand^="unknown"]:after{
 
 
 text unclear:after{
-    content: " " "${i18n(css_ediarum.antiquity.edit.css.editorial_view.80092e839446)}";
+    content: " (unleserlich)";
     font-style:italic;
 }
 
@@ -274,10 +274,10 @@ text gap[reason="illegible"][unit][quantity]:before{
             edit, "@unit", 
             editable, false,
             values, "character, page, line", 
-            labels, "${i18n(css_ediarum.antiquity.edit.css.editorial_view.1ea794dd16e4)}",
+            labels, "Zeichen, Seiten, Zeilen",
             fontInherit, false,
             color, black)
-            " " "${i18n(css_ediarum.antiquity.edit.css.editorial_view.0c2e09526bff)}"     
+            " = nicht lesbar"     
 }
 
 text gap[reason="damage"][unit][quantity]:before,
@@ -289,7 +289,7 @@ text gap[reason="fenestra"][unit][quantity]:before{
             edit, "@unit", 
             editable, false,
             values, "character, page, line", 
-            labels, "${i18n(css_ediarum.antiquity.edit.css.editorial_view.1ea794dd16e4)}",
+            labels, "Zeichen, Seiten, Zeilen",
             fontInherit, false,
             color, black)
             " = "            
@@ -297,7 +297,7 @@ text gap[reason="fenestra"][unit][quantity]:before{
             edit, "@reason", 
             editable, false,
             values, "damage, fenestra", 
-            labels, "${i18n(css_ediarum.antiquity.edit.css.editorial_view.ec83c5f502d9)}",
+            labels, "physische Beschädigung, Fenestra",
             fontInherit, false,
             color, black)")"
 }
@@ -310,10 +310,10 @@ text del[rend='erasure'] > gap[reason="illegible"][unit][quantity]:before{
             edit, "@unit", 
             editable, false,
             values, "character, page, line", 
-            labels, "${i18n(css_ediarum.antiquity.edit.css.editorial_view.1ea794dd16e4)}",
+            labels, "Zeichen, Seiten, Zeilen",
             fontInherit, false,
             color, black)
-            " " "${i18n(css_ediarum.antiquity.edit.css.editorial_view.5b3508c94aa2)}" " ";
+            " durch Schreiber zerstört) ";
     text-decoration:none;
 }          
 
@@ -339,7 +339,7 @@ text hi[rend='ekthesis']:before{
     content: oxy_popup(
             edit, "@rend", 
             values, "initial, ekthesis", 
-            labels, "${i18n(css_ediarum.antiquity.edit.css.editorial_view.5eebb452839e)}",
+            labels, "(Initiale), (Ekthesis)",
             resultSeparator, " ", 
             columns, 6, 
             selectionMode, "single",
@@ -395,59 +395,59 @@ witness:focus-within,bibl:focus-within, person:focus-within{
 
 
 listWit[xml|id]:before{
-    content: "\A " "${i18n(css_ediarum.antiquity.edit.css.editorial_view.f57d01d39d58)}" oxy_textfield(edit, "xml:id",color, "black",columns, 10) ")\A"!important;
+    content: "\A xml:id des Hyparchetyps (" oxy_textfield(edit, "xml:id",color, "black",columns, 10) ")\A"!important;
     color:red;
 }
 
 witness:before{
-    content: "${i18n(css_ediarum.antiquity.edit.css.editorial_view.2559c637a9f3)}" " "oxy_xpath(oxy_concat("string-join(child::abbr/string(), ' ')")) " \A ""${i18n(css_ediarum.antiquity.edit.css.editorial_view.fe569d5b5065)}" oxy_textfield(edit, "xml:id",color, "black",columns, 10) "${i18n(css_ediarum.antiquity.edit.css.editorial_view.ab22ed61521f)}"oxy_textfield(edit, "source",color, "black",columns, 10) "${i18n(css_ediarum.antiquity.edit.css.editorial_view.e38c52346976)}"oxy_textfield(edit, "source",color, "black",columns, 10) "${i18n(css_ediarum.antiquity.edit.css.editorial_view.54d521d2d525)}" " ";
+    content: "Handschriftlicher Zeuge: "oxy_xpath(oxy_concat("string-join(child::abbr/string(), ' ')")) " \A ""xml:id (" oxy_textfield(edit, "xml:id",color, "black",columns, 10) "), Abschrift ("oxy_textfield(edit, "source",color, "black",columns, 10) "), Transkriptionsdatei: ("oxy_textfield(edit, "source",color, "black",columns, 10) "), Sigle: ";
     font-style:italic;
     font-size:110%;
 }
 
 witness name:before{
-    content: "${i18n(css_ediarum.antiquity.edit.css.editorial_view.a95cfb2f5dfe)}" " ";
+    content: "lat. Name der Handschrift: ";
     font-style:italic;
 }
 
 witness name[key]:after{
-    content: "\A " "${i18n(css_ediarum.antiquity.edit.css.editorial_view.a270dfbdb607)}" " " 
+    content: "\A ID der Handschriftenbeschreibung: " 
     oxy_textfield(edit, "key",color, "black",columns, 15);
     font-style:italic;
 }
 
 witness origDate:before{
-    content: "${i18n(css_ediarum.antiquity.edit.css.editorial_view.786eff57118b)}" " ";
+    content: "Datierung: ";
     font-style:italic;
 }
 
 witness origDate:after{
-    content: "${i18n(css_ediarum.antiquity.edit.css.editorial_view.4f7ae5b73f09)}" " "oxy_textfield(edit, "notBefore",color, "black",columns, 5) " " "${i18n(css_ediarum.antiquity.edit.css.editorial_view.8b0c71933019)}" " "oxy_textfield(edit, "notAfter",color, "black",columns, 5);
+    content: "maschinenlesbare Datierung: Nicht vor: "oxy_textfield(edit, "notBefore",color, "black",columns, 5) " und nicht nach "oxy_textfield(edit, "notAfter",color, "black",columns, 5);
     display:block;
     font-style:italic;
 }
 
 witness locus:before{
-    content: "${i18n(css_ediarum.antiquity.edit.css.editorial_view.72cb7e46a8dc)}" " ";
+    content: "Folio bzw. Seiten der Handschrift: ";
     font-style:italic;
 }
 
 listBibl bibl:before{
     content:
-    "${i18n(css_ediarum.antiquity.edit.css.editorial_view.f5f4d38f1326)}" " "oxy_xpath(oxy_concat("string-join(child::abbr/string(), ' ')")) " \A "
-    "${i18n(css_ediarum.antiquity.edit.css.editorial_view.fe569d5b5065)}" oxy_textfield(edit, "xml:id",color, "black",columns, 10) "${i18n(css_ediarum.antiquity.edit.css.editorial_view.54d521d2d525)}" " "
+    "frühere Edition: "oxy_xpath(oxy_concat("string-join(child::abbr/string(), ' ')")) " \A "
+    "xml:id (" oxy_textfield(edit, "xml:id",color, "black",columns, 10) "), Sigle: "
 }
 
 listBibl bibl[facs]:after{
     content:
-    "\A " "${i18n(css_ediarum.antiquity.edit.css.editorial_view.38ac81474857)}" " " oxy_textfield(edit, "facs",color, "black",columns, 50) " "url(gfx/link.png);
+    "\A Faksimile-Link: " oxy_textfield(edit, "facs",color, "black",columns, 50) " "url(gfx/link.png);
     link: url(attr(facs));
 }
 
 sourceDesc listPerson person:before{
     content: 
-    "${i18n(css_ediarum.antiquity.edit.css.editorial_view.a738cd2e72ef)}" " "oxy_xpath(oxy_concat("string-join(child::abbr/string(), ' ')")) " \A "
-    "${i18n(css_ediarum.antiquity.edit.css.editorial_view.fe569d5b5065)}" oxy_textfield(edit, "xml:id",color, "black",columns, 10) "${i18n(css_ediarum.antiquity.edit.css.editorial_view.518a3454b435)}" " "
+    "Konjektor:in: "oxy_xpath(oxy_concat("string-join(child::abbr/string(), ' ')")) " \A "
+    "xml:id (" oxy_textfield(edit, "xml:id",color, "black",columns, 10) "), Kürzel: "
 }
 
 person note ref[target]:after{
@@ -462,7 +462,7 @@ TEI[telota|doctype="edition"] quote:after{
         oxy_popup(
             edit, "@type", 
             values, "marked, unmarked, paraphrasis, lemma", 
-            labels, "${i18n(css_ediarum.antiquity.edit.css.editorial_view.e9d1e29b9ef5)}",
+            labels, "markiertes Zitat, nicht-markiertes Zitat, paraphrasierendes Zitat, Lemma-Zitat",
             resultSeparator, " ", 
             columns, 8, 
             selectionMode, "single",
@@ -480,7 +480,7 @@ TEI[telota|doctype="edition"] seg[type="testimonium"]:after{
         oxy_popup(
             edit, "@type", 
             values, "psq, allusion, similar, source, testimonium", 
-            labels, "${i18n(css_ediarum.antiquity.edit.css.editorial_view.7e1a152d6b1b)}",
+            labels, "Pseudo-Zitat, Anspielung, Simile, Quelle, Testimonium",
             resultSeparator, " ", 
             columns, 6, 
             selectionMode, "single",
