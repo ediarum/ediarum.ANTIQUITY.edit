@@ -8,14 +8,17 @@ authors:
     - family-names: Ioannu
       given-names: Johannes
       orcid: "https://orcid.org/0009-0000-3952-0730"
-    - family-names: Sobkowski	
-      given-names: Steven 
+    - family-names: Sobkowski
+      given-names: Steven
       orcid: "https://orcid.org/0009-0006-5098-2550"
-    - family-names: Arndt	
-      given-names: Nadine 
+    - family-names: Stahn
+      given-names: Lena-Luise
+      orcid: "https://orcid.org/0000-0003-1298-5145"
+    - family-names: Arndt
+      given-names: Nadine
       orcid: "https://orcid.org/0000-0002-2257-7236"
-    - family-names: Fechner	
-      given-names: Martin 
+    - family-names: Fechner
+      given-names: Martin
       orcid: "https://orcid.org/0000-0001-9233-0653"
     - family-names: Wierzoch
       given-names: Jan
@@ -28,26 +31,35 @@ abstract: >-
   from antiquity, late antiquity and the Byzantine period.
   It enables easy and convenient transcription and
   annotation of manuscripts or prints in TEI-XML. The data
-  model is based on the PTA-Schema (Patristic Text Archive),
+  model is defined in ediarum.ANTIQUITY.data-model, which
+  is based on the PTA-Schema (Patristic Text Archive),
   a subset of the TEI guidelines.
-license: GPL-3.0
-version: 0.9.0
-date-released: '2025-06-13'
-references: 
+license: GPL-3.0-or-later
+version: 1.0.0
+date-released: '⟨2026-12-DD⟩'
+references:
   - authors:
       - given-names: Martin
         family-names: Fechner
         orcid: 'https://orcid.org/0000-0001-9233-0653'
     title: "ediarum.JAR"
     type: software
-    repository-code: "https://github.com/ediarum/ediarum.JAR" 
-    version: 3.1.0
+    repository-code: "https://github.com/ediarum/ediarum.JAR"
+    version: "⟨public version⟩"
   - authors:
-    - given-names: Annette
-      name-particle: von
-      family-names: Stockhausen
-      orcid: 'https://orcid.org/0000-0001-5382-6322'
-    title: "Patristisches Textarchiv (PTA) � TEI-Schema"
-    type: dataset
-    repository-code: "https://github.com/PatristicTextArchive/Schema" 
-    version: 3.0
+      - given-names: "Martina"
+        family-names: "Gödel"
+        orcid: "https://orcid.org/0009-0002-4707-0404"
+    title: "ediarum.ANTIQUITY.data-model"
+    type: data
+    repository-code: "https://github.com/ediarum/ediarum.ANTIQUITY.data-model"
+    version: 1.0.0
+  - authors:
+      - given-names: Annette
+        name-particle: von
+        family-names: Stockhausen
+        orcid: 'https://orcid.org/0000-0001-5382-6322'
+    title: "Patristisches Textarchiv (PTA) – TEI-Schema"
+    type: data
+    repository-code: "https://github.com/PatristicTextArchive/Schema"
+    version: '3.0'

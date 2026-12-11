@@ -33,6 +33,12 @@ along with ediarum.ANTIQUITY.edit. If not, see <http://www.gnu.org/licenses/>.
     font-weight: normal;
 }
 
+@font-face{
+    font-family: "Estrangelo Edessa";
+    src: url("../fonts/SyrCOMEdessa.otf");
+    font-weight: normal;
+}
+
 oxy|processing-instruction{
     visibility:-oxy-collapse-text;
     -oxy-display-tags: none;
@@ -64,14 +70,14 @@ titleStmt {
 }
 
 titleStmt title {
-    -oxy-placeholder-content: "Titel";
+    -oxy-placeholder-content: "${i18n(css_ediarum.antiquity.edit.css.standard.950701e758d1)}";
     -oxy-display-tags: none;
     font-size: 1.5em;
 }
 
 titleStmt title idno {
     padding: 0 0.5em 0 0;
-    -oxy-placeholder-content: "Briefnummer";
+    -oxy-placeholder-content: "${i18n(css_ediarum.antiquity.edit.css.standard.8d4fa50a1629)}";
     -oxy-display-tags: none;
 }
 
@@ -86,7 +92,7 @@ titleStmt respStmt {
 }
 
 teiHeader > editor:after {
-    content: "(Herausgeber)";
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.5092edd40ace)}";
 }
 
 respStmt resp,
@@ -145,13 +151,13 @@ publicationStmt availability{
 }
 
 publicationStmt date:before{
-    content:"(Geplantes) Veröffentlichungsdatum : "
+    content:"${i18n(css_ediarum.antiquity.edit.css.standard.845f5f5ae0b6)}" " "
 }
 
 publicationStmt date{
     display:block;
     margin-bottom:1em;
-    -oxy-placeholder-content:"Datum der Veröffentlichung";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.e2b6affccccf)}";
     -oxy-show-placeholder:always;
     color:black;
     text-align:right;
@@ -165,48 +171,44 @@ publicationStmt idno{
 }
 
 publicationStmt idno{
-    -oxy-placeholder-content:"Bitte ausfüllen oder löschen über 'Rechtsklick > Komplett löschen'";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.7d7bf4ba0ec1)}";
     -oxy-show-placeholder:always;
-}
-
-publicationStmt idno[type="PTA"]:before{
-    content: "PTA-Signatur: "
 }
 
 publicationStmt idno[type="CPG"]:before{
-    content: "CPG-Signatur: "
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.2b25c2b1fa77)}" " "
 }
 
 publicationStmt idno[type="BHG"]:before{
-    content: "BHG-Signatur: "
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.38839d17857d)}" " "
 }
 
 publicationStmt idno[type="Aldama"]:before{
-    content: "Aldama: "
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.cf0734ab5e1b)}" " "
 }
 
 publicationStmt idno[type="Pinakes-Oeuvre"]:before{
-    content: "Pinakes-Oeuvre-Signatur: "
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.c8afadd2f9ce)}" " "
 }
 
 publicationStmt idno[type="ClaCla"]:before{
-    content: "ClaCla-Signatur: "
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.ced65e070fd3)}" " "
 }
 
 publicationStmt idno[type="TLG"]:before{
-    content: "TLG-Signatur: "
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.fefeeaa232db)}" " "
 }
 
 msDesc msIdentifier settlement{
-    -oxy-placeholder-content:"Aufbewahrungsort der Handschrift";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.414722c31e6a)}";
     -oxy-show-placeholder:always;
 }
 msDesc msIdentifier repository{
-    -oxy-placeholder-content:"Bibliothek der Handschrift";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.24a1366a16a0)}";
     -oxy-show-placeholder:always;
 }
 msDesc msIdentifier idno{
-    -oxy-placeholder-content:"Signatur der Handschrift";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.9cc8a0ef9cb0)}";
     -oxy-show-placeholder:always;
 }
 
@@ -220,15 +222,15 @@ msIdentifier[xml|id='_']{
 }
 
 msIdentifier[xml|id][corresp]:after {
-  content: "\A Sigle: " attr(xml|id) ", ID: " attr(corresp);
+  content: "\A " "${i18n(css_ediarum.antiquity.edit.css.standard.57c26f581062)}" " " attr(xml|id) "${i18n(css_ediarum.antiquity.edit.css.standard.083e537d18be)}" " " attr(corresp);
 }
 
 msIdentifier[xml|id]:after {
-  content: "\A Sigle: " attr(xml|id);
+  content: "\A " "${i18n(css_ediarum.antiquity.edit.css.standard.57c26f581062)}" " " attr(xml|id);
 }
 
 msIdentifier[corresp]:after {
-  content: "\A ID: " attr(corresp);
+  content: "\A " "${i18n(css_ediarum.antiquity.edit.css.standard.d789a1e992ad)}" " " attr(corresp);
 }
 
 
@@ -248,12 +250,12 @@ keywords[scheme="#editionstatus"]:empty{
 }
 
 keywords[scheme="#comphistsem"]:before{
-    content: "Textklasse(n):" oxy_editor(type, button, actionID, ANT_textClass, transparent, true, color, black, text-align, right);
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.a3bbf1ca3071)}" oxy_editor(type, button, actionID, ANT_textClass, transparent, true, color, black, text-align, right);
     font-weight:bold;
 }
 
 keywords[scheme="#editionstatus"]:before{
-    content: "Editionsstatus " oxy_editor(type, button, actionID, ANT_keywords\[editionstatus\], transparent, true, color, black, text-align, right);
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.190f67f4b854)}" " " oxy_editor(type, button, actionID, ANT_keywords\[editionstatus\], transparent, true, color, black, text-align, right);
     font-weight:bold;
 }
 
@@ -278,12 +280,12 @@ textClass keywords term{
 }
 
 textClass keywords term{
-    -oxy-placeholder-content: "[Textklasse]";
+    -oxy-placeholder-content: "${i18n(css_ediarum.antiquity.edit.css.standard.a408ab69460f)}";
     -oxy-show-placeholder : always ;
 }
 
 sourceDesc:empty{
-    content:"Textzeugen eintragen über die Symbolleiste > Variantenapparat (Metadaten)";
+    content:"${i18n(css_ediarum.antiquity.edit.css.standard.c23d1d0b7b05)}";
     font-weight:bold;
     font-size:120%;
     background-color: #abbcff;;
@@ -314,7 +316,7 @@ sourceDesc msDesc {
 }
 
 sourceDesc msDesc:before {
-    content: "Handschrift: ";
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.03b3f0ea5d07)}" " ";
     font-weight:bold;
 }
 
@@ -323,12 +325,12 @@ sourceDesc msDesc * {
 }
 
 sourceDesc msDesc idno[type='uri']:before {
-    content: "\A URI: ";
+    content: "\A " "${i18n(css_ediarum.antiquity.edit.css.standard.0d7fbabf900d)}" " ";
 }
 
 sourceDesc msDesc physDesc p {
     display: block;
-    -oxy-placeholder-content: "[Hier Papier, Format etc. eintragen]";
+    -oxy-placeholder-content: "${i18n(css_ediarum.antiquity.edit.css.standard.ded3c427c697)}";
 }
 
 sourceDesc msDesc physDesc objectDesc{
@@ -337,7 +339,7 @@ sourceDesc msDesc physDesc objectDesc{
 }
 
 sourceDesc msDesc physDesc objectDesc:before {
-    content: "Handschriftenbeschreibung: ";
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.50eae1485082)}" " ";
     font-style: normal;
     font-weight: bold;
 }
@@ -351,9 +353,9 @@ sourceDesc listPerson person
 }
 
 /* TEXTZEUGEN METADATEN */
-listWit:not([xml|id]),
-sourceDesc listBibl,
-sourceDesc listPerson{
+sourceDesc > listWit:not([xml|id]),
+sourceDesc > listBibl,
+sourceDesc > listPerson{
     -oxy-foldable: true;
     -oxy-folded: true;
     margin-top: 2em;
@@ -363,6 +365,7 @@ sourceDesc listPerson{
 
 listWit[xml|id] witness,
 listBibl bibl,
+listBibl biblStruct,
 listPerson person{
     display:block;
     margin-top:1em;
@@ -374,15 +377,15 @@ abbr[type='siglum']{
 }
 
 listWit witness abbr{
-    -oxy-placeholder-content:"[Sigle der Handschrift]";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.091a23e2d087)}";
 }
 
 listBibl bibl abbr{
-    -oxy-placeholder-content:"[Sigle der Edition]";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.c62f3470b730)}";
 }
 
 listPerson person abbr{
-    -oxy-placeholder-content:"[Sigle Konjektor:in]";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.18beac848c3d)}";
 }
 
 listWit witness abbr:after,
@@ -392,8 +395,8 @@ listPerson person abbr:after{
 }
 
 /* Handschriftliche Textzeugen */
-listWit:not([xml|id]):before{
-    content: "Liste der Textzeugen: Handschriftliche Zeugen";
+sourceDesc > listWit:not([xml|id]):before{
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.f4198926a12e)}";
     font-weight:bold;
     font-size:110%;
 }
@@ -413,7 +416,11 @@ listWit{
 }
 
 listWit:not([xml|id]) head{
+    margin-top:1em;
     display:block;
+    text-decoration:underline;
+    font-weight:bold;
+    font-size:110%;
 }
 
 listWit:not([xml|id]) witness{
@@ -422,29 +429,29 @@ listWit:not([xml|id]) witness{
 }
 
 witness name{
-    -oxy-placeholder-content:"[Lateinischer Name der Handschrift]";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.8b905076a0b4)}";
     -oxy-show-placeholder:always;
 }
 
 witness name:not([key]):after{
-    content: "Bitte Verweis auf die Handschriftenbeschreibung setzen, ggf. diese neu anlegen";
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.135968ff86ae)}";
     border:solid red;
     padding: 1px;
     display:block;
 }
 
 witness origDate{
-    -oxy-placeholder-content:"[Datierung der Handschrift]";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.2904f219359d)}";
     -oxy-show-placeholder:always;
 }
 
 witness locus{
-    -oxy-placeholder-content:"[Folia bzw. Seiten der Handschrift]";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.349c27744ac1)}";
     -oxy-show-placeholder:always;
 }
 
 sourceDesc listWit name:before {
-  content: "Name: ";
+  content: "${i18n(css_ediarum.antiquity.edit.css.standard.71dd2eff9b4d)}" " ";
 }
 
 sourceDesc listWit name {
@@ -452,7 +459,7 @@ sourceDesc listWit name {
 }
 
 sourceDesc listWit abbr[type='siglum']:before {
-  content: "Sigle: ";
+  content: "${i18n(css_ediarum.antiquity.edit.css.standard.57c26f581062)}" " ";
   -oxy-display-tags: none;
 }
 
@@ -461,7 +468,7 @@ sourceDesc listWit abbr[type='siglum'] {
 }
 
 sourceDesc listWit origDate:before {
-  content: "Datierung: ";
+  content: "${i18n(css_ediarum.antiquity.edit.css.standard.786eff57118b)}" " ";
 }
 
 sourceDesc listWit origDate {
@@ -469,7 +476,7 @@ sourceDesc listWit origDate {
 }
 
 sourceDesc listWit locus:before {
-  content: "Folia/Seiten: ";
+  content: "${i18n(css_ediarum.antiquity.edit.css.standard.26505f0496ac)}" " ";
 }
 
 sourceDesc listWit locus {
@@ -478,8 +485,8 @@ sourceDesc listWit locus {
 
 /* frühere Editionen */
 
-sourceDesc listBibl:before{
-    content: "Liste der Textzeugen: frühere Editionen";
+sourceDesc > listBibl:before{
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.02bf03070477)}";
     font-weight:bold;
     font-size:110%;
 }
@@ -495,27 +502,27 @@ listBibl listBibl[xml|id] > head{
 }
 
 listBibl editor{
-    -oxy-placeholder-content:"[Herausgeber der Edition]";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.f1190f8fe0e5)}";
     -oxy-show-placeholder:always;
 }
 
 listBibl title{
-    -oxy-placeholder-content:"[Titel der Edition]";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.d319e8e28399)}";
     -oxy-show-placeholder:always;
 }
 
 listBibl pubPlace{
-    -oxy-placeholder-content:"[Erscheinungsort der Edition]";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.0941fe1eef15)}";
     -oxy-show-placeholder:always;
 }
 
 listBibl publisher{
-    -oxy-placeholder-content:"[Verlag/Verleger der Edition]";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.baa35b000d80)}";
     -oxy-show-placeholder:always;
 }
 
 listBibl date{
-    -oxy-placeholder-content:"[Veröffentlichungsjahr der Edition]";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.088b2e0d35a9)}";
     -oxy-show-placeholder:always;
 }
 
@@ -527,7 +534,7 @@ listBibl title:after{
 }
 
 sourceDesc listBibl bibl abbr[type='siglum']:before {
-  content: "Sigle: ";
+  content: "${i18n(css_ediarum.antiquity.edit.css.standard.57c26f581062)}" " ";
   -oxy-display-tags: none;
 }
 
@@ -536,7 +543,7 @@ sourceDesc listBibl bibl abbr[type='siglum'] {
 }
 
 sourceDesc listBibl bibl title:before {
-  content: ", Titel: ";
+  content: "${i18n(css_ediarum.antiquity.edit.css.standard.d60797e21a9d)}" " ";
   -oxy-display-tags: none;
 }
 
@@ -549,7 +556,7 @@ sourceDesc listBibl bibl title {
 } */
 
 sourceDesc listBibl bibl editor:before {
-  content: "Herausgeber: ";
+  content: "${i18n(css_ediarum.antiquity.edit.css.standard.c88db0b84a32)}" " ";
   -oxy-display-tags: none;
 }
 sourceDesc listBibl bibl editor {
@@ -557,7 +564,7 @@ sourceDesc listBibl bibl editor {
 }
 
 sourceDesc listBibl bibl pubPlace:before {
-  content: "Erscheinungsort: ";
+  content: "${i18n(css_ediarum.antiquity.edit.css.standard.19cc68cbba6d)}" " ";
   -oxy-display-tags: none;
 }
 
@@ -566,7 +573,7 @@ sourceDesc listBibl bibl pubPlace {
 }
 
 sourceDesc listBibl bibl publisher:before {
-  content: ", Verlag: ";
+  content: "${i18n(css_ediarum.antiquity.edit.css.standard.fb8b453fb851)}" " ";
   -oxy-display-tags: none;
 }
 
@@ -579,13 +586,75 @@ sourceDesc listBibl bibl date {
 }
 
 sourceDesc listBibl head {
+  margin-top:1em;
+  display: block;
+  text-decoration:underline;
+    font-weight:bold;
+    font-size:110%;
+}
+
+sourceDesc listBibl * {
   -oxy-display-tags: none;
 }
 
+/* Simple rendering for biblStruct entries (similar to bibl) */
+sourceDesc listBibl biblStruct,
+sourceDesc listBibl biblStruct * {
+  -oxy-display-tags: none;
+}
+
+sourceDesc listBibl biblStruct {
+  display: block;
+  margin-top: 1em;
+  margin-left: 1em;
+}
+
+sourceDesc listBibl biblStruct analytic,
+sourceDesc listBibl biblStruct monogr,
+sourceDesc listBibl biblStruct imprint,
+sourceDesc listBibl biblStruct editor,
+sourceDesc listBibl biblStruct author,
+sourceDesc listBibl biblStruct forename,
+sourceDesc listBibl biblStruct surname,
+sourceDesc listBibl biblStruct title,
+sourceDesc listBibl biblStruct pubPlace,
+sourceDesc listBibl biblStruct publisher,
+sourceDesc listBibl biblStruct date,
+sourceDesc listBibl biblStruct biblScope,
+sourceDesc listBibl biblStruct idno {
+  display: inline;
+}
+
+/* clean separators and labels */
+sourceDesc listBibl biblStruct title:before { content: "${i18n(css_ediarum.antiquity.edit.css.standard.d60797e21a9d)}" " "; font-weight:bold;}
+sourceDesc listBibl biblStruct title:after { content: ", "; }
+
+sourceDesc listBibl biblStruct editor:before,
+sourceDesc listBibl biblStruct author:before { content: "${i18n(css_ediarum.antiquity.edit.css.standard.c88db0b84a32)}" " "; font-weight:bold;}
+sourceDesc listBibl biblStruct editor:after,
+sourceDesc listBibl biblStruct author:after { content: ", "; }
+
+/* sourceDesc listBibl biblStruct forename:after { content: " "; } */
+/* sourceDesc listBibl biblStruct surname:after { content: ", "; } */
+
+sourceDesc listBibl biblStruct pubPlace:before { content: "${i18n(css_ediarum.antiquity.edit.css.standard.19cc68cbba6d)}" " "; font-weight:bold;}
+sourceDesc listBibl biblStruct pubPlace:after { content: ", "; }
+
+sourceDesc listBibl biblStruct publisher:before { content: "${i18n(css_ediarum.antiquity.edit.css.standard.fb8b453fb851)}" " "; font-weight:bold;}
+sourceDesc listBibl biblStruct publisher:after { content: ", "; }
+
+sourceDesc listBibl biblStruct date:before { content: "${i18n(css_ediarum.antiquity.edit.css.standard.21faa938eb66)}" " "; font-weight:bold;}
+sourceDesc listBibl biblStruct date:after { content: ", "; }
+
+sourceDesc listBibl biblStruct biblScope:before { content: "${i18n(css_ediarum.antiquity.edit.css.standard.a8c0aacd1038)}" " "; font-weight:bold;}
+sourceDesc listBibl biblStruct biblScope:after { content: ", "; font-weight:bold;}
+sourceDesc listBibl biblStruct idno:before { content: "${i18n(css_ediarum.antiquity.edit.css.standard.d789a1e992ad)}" " "; }
+sourceDesc listBibl biblStruct idno:after { content: ", "; }
+
 
 /* Konjektoren */
-sourceDesc listPerson:before{
-    content: "Konjektor:innen";
+sourceDesc > listPerson:before{
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.512340c09fde)}";
     font-weight:bold;
     font-size:110%;
 }
@@ -601,7 +670,7 @@ sourceDesc listPerson person {
 }
 
 sourceDesc listPerson person abbr[type='siglum']:before {
-  content: "Sigle: ";
+  content: "${i18n(css_ediarum.antiquity.edit.css.standard.57c26f581062)}" " ";
   -oxy-display-tags: none;
 }
 
@@ -614,7 +683,7 @@ sourceDesc listPerson person persName {
 }
 
 sourceDesc listPerson person persName forename:before {
-  content: "Vorname: ";
+  content: "${i18n(css_ediarum.antiquity.edit.css.standard.92c98a3c12b0)}" " ";
 }
 
 sourceDesc listPerson person persName forename {
@@ -622,7 +691,7 @@ sourceDesc listPerson person persName forename {
 }
 
 sourceDesc listPerson person persName surname:before {
-  content: " \A  Nachname: ";
+  content: " \A  " "${i18n(css_ediarum.antiquity.edit.css.standard.177dc5c513e0)}" " ";
 }
 
 sourceDesc listPerson person persName surname {
@@ -631,12 +700,12 @@ sourceDesc listPerson person persName surname {
 
 sourceDesc listPerson note{
     display:block;
-    -oxy-placeholder-content:"[Zitierhinweis]";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.fe3f90ce32e3)}";
 }
 
 ref {
     -oxy-display-tags: none;
-    -oxy-placeholder-content:"[Quelle]";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.7f8ced78e39d)}";
 }
 
 ref[target]{
@@ -659,6 +728,11 @@ ref[cRef]:after {
   font-size: 0.9em;
 }
 
+ref[cRef] + ref[cRef]:before {
+    content: " ";
+    font-size: 0.9em;
+}
+
 /*
 listWit[n='textWitnesses'] listWit witness{
     content: oxy_xpath(oxy_concat("string-join(//listWit[@n='textWitnesses']/witness[contains('",attr("sameAs"),"',@xml:id)]/idno[@type='siglum']/string(), ' ')")) " ";
@@ -675,17 +749,17 @@ revisionDesc {
     }
 
 revisionDesc:before {
-    content: "Bearbeitungshistorie";
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.75d8dac77fa5)}";
     }
 
 revisionDesc[status]:not([status="approved"]):before {
         font-family: FontAwesome;
         font-size:120%;
-        content: "Bearbeitungshistorie \26ab"
+        content: "${i18n(css_ediarum.antiquity.edit.css.standard.75d8dac77fa5)}" " \26ab"
         oxy_popup(
             edit, "@status", 
             values, "draft, unfinished, final, intern", 
-            labels, "Entwurf, Noch in Bearbeitung, Finale Version, interne Version",
+            labels, "${i18n(css_ediarum.antiquity.edit.css.standard.acbe92069350)}",
             resultSeparator, " ", 
             columns, 15, 
             selectionMode, "single",
@@ -696,7 +770,7 @@ revisionDesc[status]:not([status="approved"]):before {
 
 revisionDesc[status="approved"]:before{
         font-family: FontAwesome;
-        content: "\26ab Freigegebene, finale Version";
+        content: "\26ab " "${i18n(css_ediarum.antiquity.edit.css.standard.6ef92ddb5224)}";
     }
 
 revisionDesc[status='draft']:before{
@@ -751,19 +825,19 @@ max-width : 50rem ;
 
 line-height : 1.4 ;
 -oxy-show-placeholder : always ;
--oxy-placeholder-content : "[Kommentar zur Änderung eingeben]" ;
+-oxy-placeholder-content : "${i18n(css_ediarum.antiquity.edit.css.standard.5e94559df6a6)}" ;
 }
 
 revisionDesc change {
     -oxy-show-placeholder: always;
-    -oxy-placeholder-content: "[Kommentar zur Änderung eingeben]";
+    -oxy-placeholder-content: "${i18n(css_ediarum.antiquity.edit.css.standard.5e94559df6a6)}";
     }
 revisionDesc change:before {
     	content: oxy_editor(type,datePicker,edit,'@when',format,'yyyy-MM-dd');
     }
  revisionDesc change[who]:before {
     	content: oxy_editor(type,datePicker,edit,'@when',format,'yyyy-MM-dd')
-        	     " von " oxy_editor(type,text,edit,'@who',columns,10) " ";
+        	     " " "${i18n(css_ediarum.antiquity.edit.css.standard.445584edc4cc)}" " " oxy_editor(type,text,edit,'@who',columns,10) " ";
     }
 
 
@@ -862,13 +936,13 @@ text gb[n][edRef]:after {
 
 text pb[facs]:after,
 text gb[facs]:after{
-    content: "(folio)";
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.f23393890ab4)}";
     /*font-family: "BBAWfont-italic";*/
 }
 
 text pb[facs][edRef]:after,
 text gb[facs][edRef]:after {
-  content: "(folio) (" attr(edRef) ")";
+  content: "${i18n(css_ediarum.antiquity.edit.css.standard.618e0c7b94e4)}" attr(edRef) ")";
   /*font-family: "BBAWfont-italic";*/
 }
 
@@ -903,11 +977,11 @@ text list {
 }
 
 item{
-    -oxy-placeholder-content:"Listenpunkt";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.87e43665b7b9)}";
 }
 
 list head{
-    -oxy-placeholder-content:"Überschrift einer Liste";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.cd3f27d9ca97)}";
 }
 
 /* Authors editing */
@@ -929,20 +1003,20 @@ quote add,
 text add {
     color: green;
     -oxy-display-tags: none;
-    -oxy-placeholder-content: "[Hinzufügung]"
+    -oxy-placeholder-content: "${i18n(css_ediarum.antiquity.edit.css.standard.cc2796c167ca)}"
 }
 
 retrace {
     color: green;
     font-weight:bold;
     -oxy-display-tags: none;
-    -oxy-placeholder-content: "[Überschreiben bzw. Nachzeichnen des ursprünglichen Textes]";
+    -oxy-placeholder-content: "${i18n(css_ediarum.antiquity.edit.css.standard.25b544d33d89)}";
 }
 
 text hi[rend="majuscule"] {
     text-transform: uppercase;
     -oxy-display-tags: none;
-    -oxy-placeholder-content: "[Majuskel]"
+    -oxy-placeholder-content: "${i18n(css_ediarum.antiquity.edit.css.standard.b2ab47ec0724)}"
 }
 
 quote hi[rend="overline"],
@@ -968,8 +1042,8 @@ text hi[rend="underline"] del{
 
 
 /* Publishers editing */
-TEI[telota|doctype="transcripton"] quote supplied,
-TEI[telota|doctype="transcripton"] text supplied,
+TEI[telota|doctype="transcription"] quote supplied,
+TEI[telota|doctype="transcription"] text supplied,
 app supplied,
 supplied{
     /* font-family: "BBAWfont-italic"; */
@@ -977,16 +1051,16 @@ supplied{
     -oxy-display-tags: none;    
 }
 
-TEI[telota|doctype="transcripton"] quote supplied:before,
-TEI[telota|doctype="transcripton"] text supplied:before,
+TEI[telota|doctype="transcription"] quote supplied:before,
+TEI[telota|doctype="transcription"] text supplied:before,
 app supplied:before,
 supplied:before  {
     content: "⟨";
     font-style: normal;
 }
 
-TEI[telota|doctype="transcripton"] quote supplied:after,
-TEI[telota|doctype="transcripton"] text supplied:after,
+TEI[telota|doctype="transcription"] quote supplied:after,
+TEI[telota|doctype="transcription"] text supplied:after,
 app supplied:after,
  supplied:after{
     content: "⟩";
@@ -994,29 +1068,30 @@ app supplied:after,
 }
 
 
-TEI[telota|doctype="transcripton"] text supplied[cert="low"]:before {
-    content: "zu ergänzen wohl ⟨";
+TEI[telota|doctype="transcription"] text supplied[cert="low"]:before {
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.39c234cffd4c)}";
     /*font-family: "BBAWfont-italic";*/
     color: gray;
 }
 
-TEI[telota|doctype="transcripton"] quote surplus,
-TEI[telota|doctype="transcripton"] text surplus {
+TEI[telota|doctype="transcription"] quote surplus,
+TEI[telota|doctype="transcription"] text surplus {
     text-decoration: line-through;
     color: #395B8C;
 }
 
-TEI[telota|doctype="transcripton"] quote surplus:before,
-TEI[telota|doctype="transcripton"] text surplus:before {
+TEI[telota|doctype="transcription"] quote surplus:before,
+TEI[telota|doctype="transcription"] text surplus:before {
   content: "[";
   color: #395B8C;
 }
 
-TEI[telota|doctype="transcripton"] quote surplus:after,
-TEI[telota|doctype="transcripton"] text surplus:after {
+TEI[telota|doctype="transcription"] quote surplus:after,
+TEI[telota|doctype="transcription"] text surplus:after {
   content: "]";
   color: #395B8C;
 }
+
 
 quote choice,
 text choice {
@@ -1043,17 +1118,17 @@ text choice expan {
     font-style: italic;
     background-color: #E8FFDD;
     -oxy-display-tags: none;
-    -oxy-placeholder-content: "[Normalisierte Schreibung]";
+    -oxy-placeholder-content: "${i18n(css_ediarum.antiquity.edit.css.standard.8f602d8c9a57)}";
 }
 
 quote choice corr,
 text choice corr {
-    -oxy-placeholder-content: "[Korrigierte Schreibung]";
+    -oxy-placeholder-content: "${i18n(css_ediarum.antiquity.edit.css.standard.272f1ab41b55)}";
 }
 
 quote corr[type="deleted"],
 text corr[type="deleted"] {
-    content: "[gelöscht]";
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.83eab83e73fe)}";
     font-style: italic;
     color: green;
 }
@@ -1067,7 +1142,7 @@ text choice abbr {
 quote choice expan,
 text choice expan {
     background-color: #E8FFDD;
-    -oxy-placeholder-content: "[Aufgelöste Schreibung]";
+    -oxy-placeholder-content: "${i18n(css_ediarum.antiquity.edit.css.standard.62ce2d5dd6c2)}";
 }
 
 quote gap,
@@ -1087,7 +1162,7 @@ text unclear:after {
 
 quote unclear,
 text unclear {
-    -oxy-placeholder-content: "[Unsichere Lesung]";
+    -oxy-placeholder-content: "${i18n(css_ediarum.antiquity.edit.css.standard.7c4c0e192b41)}";
 }
 
 
@@ -1103,7 +1178,7 @@ text damage {
 
 text damage:empty {
     -oxy-display-tags: none;
-    content: "Schadhafte Stelle";
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.2655500cee97)}";
 }
 
 text damage:before {
@@ -1147,7 +1222,7 @@ rs[type='term'] {
     -oxy-display-tags: none;
 } 
 
-/* Bibelexegese */
+/* teiHeader: titleStmt, msIdentifier, creation, langUsage, handDesc */
 
 titleStmt title {
     -oxy-show-placeholder: always;
@@ -1156,7 +1231,7 @@ titleStmt title {
 titleStmt author{
     display: block;
     -oxy-display-tags: none;
-    -oxy-placeholder-content:"Autor"
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.7cf3052036d7)}"
 }
 
 msIdentifier altIdentifier{
@@ -1164,11 +1239,11 @@ msIdentifier altIdentifier{
 }
 
 msIdentifier altIdentifier[type='diktyon']:before{
-    content: "Diktyon-Signatur: " 
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.be23e43368c7)}" " " 
 }
 
 msIdentifier altIdentifier:before{
-    content: "weitere Signatur: " 
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.276893c5f802)}" " " 
 }
 
 encodingDesc{
@@ -1176,14 +1251,14 @@ encodingDesc{
 }
 
 profileDesc creation:before{
-    content:"Erstellungs-";
+    content:"${i18n(css_ediarum.antiquity.edit.css.standard.472e72e06469)}";
     font-style:normal;
     font-weight:bold;
 }
 
 profileDesc creation date {
     display: block;
-    content: oxy_editor(type,button,actionID,ANT_creation_date_when) " oder "oxy_editor(type,button,actionID,ANT_creation_date_fromTo) " oder "oxy_editor(type,button,actionID,ANT_creation_date_notBeforeNotAfter);
+    content: oxy_editor(type,button,actionID,ANT_creation_date_when) " " "${i18n(css_ediarum.antiquity.edit.css.standard.4b937dbc6178)}" " "oxy_editor(type,button,actionID,ANT_creation_date_fromTo) " " "${i18n(css_ediarum.antiquity.edit.css.standard.4b937dbc6178)}" " "oxy_editor(type,button,actionID,ANT_creation_date_notBeforeNotAfter);
 }
 
 /* ANT_creation_date */
@@ -1191,12 +1266,12 @@ profileDesc creation date {
 profileDesc creation placeName {
     display: block;
     /*-oxy-editable: false;*/
-    -oxy-placeholder-content:"Schreibort";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.a8c914037dae)}";
     -oxy-show-placeholder:always;
 }
 
 profileDesc creation date:before {
-    content: "Datum: ";
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.77544223ada8)}" " ";
 }
 
 profileDesc creation date[when] {
@@ -1206,20 +1281,20 @@ profileDesc creation date[when] {
 }
 
 profileDesc creation date[from] {
-    content: oxy_editor(type,datePicker,edit,'@from',format,'yyyy-MM-dd') " bis " oxy_editor(type,datePicker,edit,'@to',format,'yyyy-MM-dd');
+    content: oxy_editor(type,datePicker,edit,'@from',format,'yyyy-MM-dd') " " "${i18n(css_ediarum.antiquity.edit.css.standard.1094cd06521b)}" " " oxy_editor(type,datePicker,edit,'@to',format,'yyyy-MM-dd');
     -oxy-display-tags: none;
     background-color:transparent!important;
 }
 
 profileDesc creation date[notBefore] {
-    content: "Nicht vor" oxy_editor(type,datePicker,edit,'@notBefore',format,'yyyy-MM-dd') " und nicht nach " oxy_editor(type,datePicker,edit,'@notAfter',format,'yyyy-MM-dd');
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.30774b394609)}" oxy_editor(type,datePicker,edit,'@notBefore',format,'yyyy-MM-dd') " " "${i18n(css_ediarum.antiquity.edit.css.standard.8b0c71933019)}" " " oxy_editor(type,datePicker,edit,'@notAfter',format,'yyyy-MM-dd');
     -oxy-display-tags: none;
     background-color:transparent!important;
 }
 
 
 profileDesc creation placeName:before {
-    content: "Ort: ";
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.a86509c3ecb8)}" " ";
 }
 
 
@@ -1229,11 +1304,11 @@ profileDesc, langUsage, language{
 }
 
 language:before{
-    content:"\A Schreibsprache: " attr(ident)" - "
+    content:"\A " "${i18n(css_ediarum.antiquity.edit.css.standard.72ae2d665f2c)}" " " attr(ident)" - "
 }
 
 language:empty{
-    -oxy-placeholder-content: "Schreibsprache (Freitext)";
+    -oxy-placeholder-content: "${i18n(css_ediarum.antiquity.edit.css.standard.95d3e51032bb)}";
     -oxy-show-placeholder:always;
 }
 
@@ -1252,7 +1327,7 @@ handDesc{
 }
 
 handDesc:before{
-    content: "Anzahl der Schreiber: "attr(hands);
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.dda702011b59)}" " "attr(hands);
     font-weight: bold!important;
 }
 
@@ -1261,12 +1336,12 @@ handDesc:before{
 
 div head title{
     -oxy-display-tags: none;
-    -oxy-placeholder-content:"Titel eingeben";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.bc1400e668eb)}";
     display: block;
 }
 
 div:not([xml|lang]):before{
-    content: "Schreibsprache: " oxy_editor(type,button,actionID,ANT_div_xml-lang);;
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.72ae2d665f2c)}" " " oxy_editor(type,button,actionID,ANT_div_xml-lang);;
     color:gray;
     background-color:#abbcff
 }
@@ -1274,7 +1349,7 @@ div:not([xml|lang]):before{
 /* ANT_div/@xml:lang */
 
 div[xml|lang]:before{
-    content: "Schreibsprache: " attr(xml|lang);
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.72ae2d665f2c)}" " " attr(xml|lang);
     color:gray;
     font-size: 75%;
 }
@@ -1282,6 +1357,10 @@ div[xml|lang]:before{
 div[xml|lang="syc"]{
 	direction: rtl;
     display: block;
+    font-family: "Estrangelo Edessa";
+}
+
+div[xml|lang="syc"] * {
     font-family: "Estrangelo Edessa";
 }
 
@@ -1296,66 +1375,83 @@ div[type='textpart'][subtype]:before{
 }
 
 div[type='textpart'][subtype='section']:before{
-    content: "Sektion " attr(n);
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.11e2167a4779)}" " " attr(n);
 }
 
 div[type='textpart'][subtype='fragment']:before{
-    content: "Fragment " attr(n);
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.3f19d616ab19)}" " " attr(n);
 }
 
 div div[type='textpart'][subtype='commented']:before{
-    content: "Kommentar " attr(n);
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.19c85a80d321)}" " " attr(n);
 }
 
 div div[type='textpart'][subtype='commentary']:before{
-    content: "vergleichbarer Text " attr(n);
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.94f731dca7ac)}" " " attr(n);
 }
 
 /* weitere Abschnitte (Editionstext) */
 
 div[type='edition'] div[type='textpart'][subtype='commented']:before{
-    content: "Kommentierter Text " attr(n);
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.0574f27818db)}" " " attr(n);
 }
 
 div[type='edition'] div[type='textpart'][subtype='commentary']:before{
-    content: "Kommentierung " attr(n);
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.cf02affe0883)}" " " attr(n);
 }
 
 div[type='textpart'][subtype='book']:before{
-    content: "Buch " attr(n);
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.d3645cfcf470)}" " " attr(n);
 }
 
 div[type='textpart'][subtype='homily']:before{
-    content: "Homilie " attr(n);
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.7e9a6297531b)}" " " attr(n);
+}
+
+div[type='textpart'][subtype='letter']:before{
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.230e0f8d137e)}" " " attr(n);
 }
 
 div[type='textpart'][subtype='chapter']:before{
-    content: "Kapitel " attr(n);
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.d2c2c86260e2)}" " " attr(n);
 }
 
 div[type='textpart'][subtype='subdok']:before{
-    content: "Unterdokument " attr(n);
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.24cbadf30a31)}" " " attr(n);
 }
 
 div[type='textpart'][subtype='praefatio']:before{
-    content: "Praefatio " ;
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.f297f3dbcb1e)}" " " ;
 }
 
 div[type='textpart'][subtype='hypopsalmos']:before{
-    content: "Hypopsalmos ";
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.8d71eb6b3d3a)}" " ";
 }
 
 div[type='textpart'][subtype='hypothesis']:before{
-    content: "Hypothesis ";
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.acadf78430ad)}" " ";
 }
 
 div[type='textpart'][subtype='perioche']:before{
-    content: "Perioche ";
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.2ae2eb8df694)}" " ";
 }
 
 div[type='textpart'][subtype='commented']:before{
-    content: "Kommentar " attr(n);
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.19c85a80d321)}" " " attr(n);
 }
+
+TEI[telota|doctype='edition'] div[type='praefatio'] div[type='section']:after,
+TEI[telota|doctype='edition'] div[subtype='praefatio'] div[type='section']:after{
+    content: oxy_editor(type, button, actionID, ANT_writingSession_edition_praefatio_subsection, transparent, true, color, black, text-align, right)" ";
+    display:block;
+}
+
+TEI[telota|doctype='edition'] div[type='praefatio']:after,
+TEI[telota|doctype='edition'] div[subtype='praefatio']:after{
+    content: oxy_editor(type, button, actionID, ANT_writingSession_edition_praefatio_section, transparent, true, color, black, text-align, right)" ";
+    display:block;
+}
+
 
 TEI[telota|doctype='transcription'] div[type='textpart']:after{
     content: oxy_editor(type, button, actionID, ANT_writingSession_transcription_all, transparent, true, color, black, text-align, right)" ";
@@ -1373,6 +1469,8 @@ g{
     background-color:lightblue;
 }
 
+/* Sonderzeichen */
+
 g[type='diple']{
     /*content:"›";*/
     content:"\203a";
@@ -1384,23 +1482,124 @@ g[type='doubled_diple']{
 }
 
 g[type='paragraphos']{
-    /*content:"—"; = 2014 = Geviertstrich, Gedankenstrich = 2013*/
-    content:"\2014";
+    /*content:"⸏"; = 2014 = Geviertstrich, Gedankenstrich = 2013*/
+    content:"\2E0F";
 }
+
+g[type='asteriskos']{
+    content:"\002A";
+}
+
+g[type='forked_paragraphos']{
+    content:"\2E10";
+}
+
+g[type='reversed_forked_paragraphos']{
+    content:"\2E11";
+}
+
+g[type='reference_mark']{
+    content:"\203B";
+}
+
+g[type='four_dot_mark']{
+    content:"\205B";
+}
+
+g[type='dotted_cross']{
+    content:"\205C";
+}
+
+g[type='editorial_coronis']{
+    content:"\2E0E";
+}
+
+g[type='hypodiastole']{
+    content:"\2E12";
+}
+
+g[type='obelos']{
+    content:"\2013";
+}
+
+g[type='dotted_obelos']{
+    content:"\2E13";
+}
+
+g[type='downwards_ancora']{
+    content:"\2E14";
+}
+
+g[type='upwards_ancora']{
+    content:"\2E15";
+}
+
+g[type='dotted_diple']{
+    content:"\2E16";
+}
+g[type='dagger']{
+    content:"\2020";
+}
+g[type='double_dagger']{
+    content:"\2021";
+}
+
+g[type='middle_dot']{
+    content:"\00B7";
+}
+
+g[type='four_dot_punctuation']{
+    content:"\2058";
+}
+
+g[type='five_dot_punctuation']{
+    content:"\2059";
+}
+
+g[type='greek_capital_dotted_lunate_sigma']{
+    content:"\03FE";
+}
+
+g[type='greek_capital_reversed_dotted_lunate_sigma']{
+    content:"\03FF";
+}
+
+g[type='greek_kai_symbol']{
+    content:"\03D7";
+}
+
+g[type='greek_numeral_sign']{
+    content:"\0374";
+}
+
+g[type='greek_lower_numeral_sign']{
+    content:"\0375";
+}
+
+g[type='greek_small_letter_archaic_koppa']{
+    content:"\03D9";
+}
+
+g[type='greek_small_letter_stigma']{
+    content:"\03DB";
+}
+
+
+
 
 text hi[rend='initial']{
     -oxy-display-tags: none;
     font-weight:bold;
     -oxy-display-tags: none;
     font-size:2.2em;
-    -oxy-placeholder-content:"Initiale"
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.6e2ba30f2907)}"
 }
 
 text hi[rend='ekthesis']{
     font-weight:bold;
     -oxy-display-tags: none;
     font-size:1.6em;
-    -oxy-placeholder-content:"Ekthesis"
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.380107480e73)}"
 }
 
 text hi[rend='rubricated']{
@@ -1408,12 +1607,12 @@ text hi[rend='rubricated']{
     color: red;
     font-weight:bold;
     /*font-size:1.6em;*/
-    -oxy-placeholder-content:"rubrizierter Text"
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.1f4759ed3de0)}"
 }
 
 text hi[rend='superscript']{
     -oxy-display-tags: none;
-    -oxy-placeholder-content:"hochgestellter Text";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.94a25175fb49)}";
     position: relative; 
     top: -0.5em;
     font-size: 0.7em;
@@ -1421,7 +1620,7 @@ text hi[rend='superscript']{
 
 text num{
     -oxy-display-tags: none;
-    -oxy-placeholder-content:"Zahl";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.081285c835a2)}";
 }
 
 text div[xml|lang="grc"] num{
@@ -1439,7 +1638,7 @@ text note[place^='top'],
 text note[place^='bottom'],
 text note[place='margin_inner'],
 text note[place='margin_outer']{
-    -oxy-placeholder-content:"Marginalie eingeben";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.9b85996cec08)}";
     background-color: #FFF5EE;
 }
 
@@ -1460,10 +1659,10 @@ text note[place='margin_outer']{
 }
 
 text note[type='splitter']:before{
-  content: 'Aufteilung: ';
+  content: '${i18n(css_ediarum.antiquity.edit.css.standard.844abd25daf4)}' ' ';
 }
 text note[type='restructure']{
-  content: 'Umstellung: '
+  content: '${i18n(css_ediarum.antiquity.edit.css.standard.736d0a0d15b6)}' ' '
 }
 
 /* Nomina Sacra */
@@ -1498,9 +1697,9 @@ handShift{
 
 /* Metadaten */
 
-biblStruct{
+/* biblStruct{
     display:none;
-}
+} */
 
 
 
@@ -1515,13 +1714,50 @@ TEI[telota|doctype="edition"] cit{
     background-color: #CBCF8F;
 }
 
+quote[xml|id][next]:before {
+    display: block;
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.d789a1e992ad)}" " " attr(xml|id) " " "${i18n(css_ediarum.antiquity.edit.css.standard.ba0bfb5f9e5f)}" " " attr(next);
+    text-align: right;
+    color: #423E2C;
+    font-size: 91%;
+    link: attr(next);
+}
+
+quote[xml|id][prev]:before {
+    display: block;
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.d789a1e992ad)}" " " attr(xml|id) " " "${i18n(css_ediarum.antiquity.edit.css.standard.ba0bfb5f9e5f)}" " " attr(prev);
+    text-align: right;
+    color: #423E2C;
+    font-size: 91%;
+    link: attr(prev);
+}
+
+seg[xml|id][next]:before {
+    display: block;
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.d789a1e992ad)}" " " attr(xml|id) " " "${i18n(css_ediarum.antiquity.edit.css.standard.ba0bfb5f9e5f)}" " " attr(next);
+    text-align: right;
+    color: #423E2C;
+    font-size: 91%;
+    link: attr(next);
+}
+
+seg[xml|id][prev]:before {
+    display: block;
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.d789a1e992ad)}" " " attr(xml|id) " " "${i18n(css_ediarum.antiquity.edit.css.standard.ba0bfb5f9e5f)}" " " attr(prev);
+    text-align: right;
+    color: #423E2C;
+    font-size: 91%;
+    link: attr(prev);
+}
+
 TEI[telota|doctype="edition"] quote,
 TEI[telota|doctype="edition"] cit ref,
 TEI[telota|doctype="edition"] cit quote,
 TEI[telota|doctype="edition"] seg[type="psq"],
 TEI[telota|doctype="edition"] seg[type="allusion"],
 TEI[telota|doctype="edition"] seg[type="similar"],
-TEI[telota|doctype="edition"] seg[type="source"]
+TEI[telota|doctype="edition"] seg[type="source"],
+TEI[telota|doctype="edition"] seg[type="testimonium"]
 {
     background-color:#ffee93;
     padding-left: 10px; 
@@ -1532,7 +1768,7 @@ TEI[telota|doctype="edition"] seg[type="source"]
 /* Zitat */
 
 TEI[telota|doctype="edition"] quote{
-    -oxy-placeholder-content:"[Zitat eintragen]"   
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.497635330c13)}"   
 }
 
 /*Explizites Zitat*/
@@ -1542,17 +1778,17 @@ TEI[telota|doctype="edition"] cit ref{
     padding-left: 10px; 
     padding-right: 10px; 
     padding-bottom: 6px;
-    -oxy-placeholder-content:"[Autor/anführende Phrase des expliziten Zitates]"
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.84df56ab1371)}"
 }
 
 TEI[telota|doctype="edition"] cit quote{
-    -oxy-placeholder-content:"[Explizites Zitat]"!important;
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.727365e47ff0)}"!important;
 }
 
 /* Pseudo-Zitat */
 
 TEI[telota|doctype="edition"] seg[type="psq"]{
-    -oxy-placeholder-content:"[Pseudo-Zitat eintragen]"
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.b4320918e4e5)}"
 }
 
 /* Einschub im Zitat */
@@ -1563,15 +1799,19 @@ TEI[telota|doctype="edition"] seg[type="insertion"]{
 /* Anspielung */
 
 TEI[telota|doctype="edition"] seg[type="allusion"]{
-    -oxy-placeholder-content:"[Text der Anspielung eintragen]"
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.5fee80167fda)}"
 }
 
 TEI[telota|doctype="edition"] seg[type="similar"]{
-    -oxy-placeholder-content:"[Text der Simile eintragen]"
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.44b4e332ada7)}"
 }
 
 TEI[telota|doctype="edition"] seg[type="source"]{
-    -oxy-placeholder-content:"[Text der Quelle eintragen]"
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.2ff0417a098d)}"
+}
+
+TEI[telota|doctype="edition"] seg[type="testimonium"]{
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.b33ac828ba61)}"
 }
 
 /* direkte Rede */
@@ -1604,12 +1844,12 @@ sic:not(:empty):before,sic:not(:empty):after{
 /* Dialoge */
 
 sp speaker{
-    -oxy-placeholder-content:"[sprechende Person in einem Dialog]";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.54b5ae2a11e2)}";
     font-weight:bold;
 }
 
 sp p{
-    -oxy-placeholder-content:"[Dialogtext]";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.9dac16751250)}";
 }
 
 /* Nachweis von Textzeugen */
@@ -1627,28 +1867,28 @@ app[type="witnesses"] rdg[wit]{
 /* Beginn eines Textzeugen */
 
 witStart{
-    content:" Beginn: ";   
+    content:" " "${i18n(css_ediarum.antiquity.edit.css.standard.82180d557ef3)}" " ";   
 }
 
 /* Ende eines Textzeugen */
 
 
 witEnd{
-    content:" Ende: ";
+    content:" " "${i18n(css_ediarum.antiquity.edit.css.standard.265d20a6d85d)}" " ";
 }
 
 /* Beginn einer Lücke eines Textzeugen */
 
 
 lacunaStart{
-    content:" Beginn Lücke: "; 
+    content:" " "${i18n(css_ediarum.antiquity.edit.css.standard.3509de37b50e)}" " "; 
 }
 
 /* Ende einer Lücke eines Textzeugen */
 
 
 lacunaEnd{
-    content:" Ende Lücke: ";  
+    content:" " "${i18n(css_ediarum.antiquity.edit.css.standard.2cf22507dcfe)}" " ";  
 }
 
 
@@ -1679,12 +1919,12 @@ text app[type="variants"] rdg app{
 } 
 
 app[type="variants"][xml|id]:before {
-    content: "Id: " attr(xml|id);
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.ad2b80f250c2)}" " " attr(xml|id);
 }
 
 app[type="variants"][xml|id][next]:before {
     display: block;
-    content: "ID: " attr(xml|id) " | Verkn. mit: " attr(next);
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.d789a1e992ad)}" " " attr(xml|id) " " "${i18n(css_ediarum.antiquity.edit.css.standard.ba0bfb5f9e5f)}" " " attr(next);
     text-align: right;
     color: #423E2C;
     font-size: 91%;
@@ -1693,7 +1933,7 @@ app[type="variants"][xml|id][next]:before {
 
 app[type="variants"][xml|id][prev]:before {
     display: block;
-    content: "ID: " attr(xml|id) " | Verkn. mit: " attr(prev);
+    content: "${i18n(css_ediarum.antiquity.edit.css.standard.d789a1e992ad)}" " " attr(xml|id) " " "${i18n(css_ediarum.antiquity.edit.css.standard.ba0bfb5f9e5f)}" " " attr(prev);
     text-align: right;
     color: #423E2C;
     font-size: 91%;
@@ -1865,90 +2105,106 @@ app[type="variants"] rdg[resp]:after {
 
 /* Ergänzungen für varSeq und hand */
 
-app[type="variants"] rdg[varSeq]:after {
-  content: " "attr(varSeq)". Fassung) ";
+app[type="variants"] rdg[varSeq]:after,
+app[type="variants"] lem[varSeq]:after {
+  content: " ("attr(varSeq)"${i18n(css_ediarum.antiquity.edit.css.standard.b8685dc5a2ff)}" " ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[wit][source][resp][varSeq]:after {
-  content: " (" attr(wit)"; " attr(source) attr(resp)"; "attr(varSeq)". Fassung) ";
+app[type="variants"] rdg[wit][source][resp][varSeq]:after,
+app[type="variants"] lem[wit][source][resp][varSeq]:after {
+  content: " (" attr(wit)"; " attr(source) attr(resp)"; "attr(varSeq)"${i18n(css_ediarum.antiquity.edit.css.standard.b8685dc5a2ff)}" " ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[wit][source][varSeq]:after {
-  content: " (" attr(wit)"; " attr(source)"; "attr(varSeq)". Fassung) ";
+app[type="variants"] rdg[wit][source][varSeq]:after,
+app[type="variants"] lem[wit][source][varSeq]:after {
+  content: " (" attr(wit)"; " attr(source)"; "attr(varSeq)"${i18n(css_ediarum.antiquity.edit.css.standard.b8685dc5a2ff)}" " ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[wit][resp][varSeq]:after {
-  content: " (" attr(wit)"; " attr(resp)"; "attr(varSeq)". Fassung) ";
+app[type="variants"] rdg[wit][resp][varSeq]:after,
+app[type="variants"] lem[wit][resp][varSeq]:after {
+  content: " (" attr(wit)"; " attr(resp)"; "attr(varSeq)"${i18n(css_ediarum.antiquity.edit.css.standard.b8685dc5a2ff)}" " ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[source][resp][varSeq]:after {
-  content: " (" attr(resp)"; " attr(source)"; "attr(varSeq)". Fassung) ";
+app[type="variants"] rdg[source][resp][varSeq]:after,
+app[type="variants"] lem[source][resp][varSeq]:after {
+  content: " (" attr(resp)"; " attr(source)"; "attr(varSeq)"${i18n(css_ediarum.antiquity.edit.css.standard.b8685dc5a2ff)}" " ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[wit][varSeq]:after {
-  content: " (" attr(wit)"; "attr(varSeq)". Fassung) ";
+app[type="variants"] rdg[wit][varSeq]:after,
+app[type="variants"] lem[wit][varSeq]:after {
+  content: " (" attr(wit)"; "attr(varSeq)"${i18n(css_ediarum.antiquity.edit.css.standard.b8685dc5a2ff)}" " ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[source][varSeq]:after {
-  content: " (" attr(source)"; "attr(varSeq)". Fassung) ";
+app[type="variants"] rdg[source][varSeq]:after,
+app[type="variants"] lem[source][varSeq]:after {
+  content: " (" attr(source)"; "attr(varSeq)"${i18n(css_ediarum.antiquity.edit.css.standard.b8685dc5a2ff)}" " ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[resp][varSeq]:after {
-  content: " (" attr(resp)"; "attr(varSeq)". Fassung) ";
+app[type="variants"] rdg[resp][varSeq]:after,
+app[type="variants"] lem[resp][varSeq]:after {
+  content: " (" attr(resp)"; "attr(varSeq)"${i18n(css_ediarum.antiquity.edit.css.standard.b8685dc5a2ff)}" " ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[wit][source][resp][varSeq][hand]:after {
-  content: " (" attr(wit)"; " attr(source) attr(resp)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
+app[type="variants"] rdg[wit][source][resp][varSeq][hand]:after,
+app[type="variants"] lem[wit][source][resp][varSeq][hand]:after {
+  content: " (" attr(wit)"; " attr(source) attr(resp)"; "attr(varSeq)"${i18n(css_ediarum.antiquity.edit.css.standard.6273c5e68b9a)}" " " attr(hand) ") ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[wit][source][varSeq][hand]:after {
-  content: " (" attr(wit)"; " attr(source)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
+app[type="variants"] rdg[wit][source][varSeq][hand]:after,
+app[type="variants"] lem[wit][source][varSeq][hand]:after {
+  content: " (" attr(wit)"; " attr(source)"; "attr(varSeq)"${i18n(css_ediarum.antiquity.edit.css.standard.6273c5e68b9a)}" " " attr(hand) ") ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[wit][resp][varSeq][hand]:after {
-  content: " (" attr(wit)"; " attr(resp)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
+app[type="variants"] rdg[wit][resp][varSeq][hand]:after,
+app[type="variants"] lem[wit][resp][varSeq][hand]:after {
+  content: " (" attr(wit)"; " attr(resp)"; "attr(varSeq)"${i18n(css_ediarum.antiquity.edit.css.standard.6273c5e68b9a)}" " " attr(hand) ") ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[source][resp][varSeq][hand]:after {
-  content: " (" attr(resp)"; " attr(source)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
+app[type="variants"] rdg[source][resp][varSeq][hand]:after,
+app[type="variants"] lem[source][resp][varSeq][hand]:after {
+  content: " (" attr(resp)"; " attr(source)"; "attr(varSeq)"${i18n(css_ediarum.antiquity.edit.css.standard.6273c5e68b9a)}" " " attr(hand) ") ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[wit][varSeq][hand]:after {
-  content: " (" attr(wit)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
+app[type="variants"] rdg[wit][varSeq][hand]:after,
+app[type="variants"] lem[wit][varSeq][hand]:after {
+  content: " (" attr(wit)"; "attr(varSeq)"${i18n(css_ediarum.antiquity.edit.css.standard.6273c5e68b9a)}" " " attr(hand) ") ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[source][varSeq][hand]:after {
-  content: " (" attr(source)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
+app[type="variants"] rdg[source][varSeq][hand]:after,
+app[type="variants"] lem[source][varSeq][hand]:after {
+  content: " (" attr(source)"; "attr(varSeq)"${i18n(css_ediarum.antiquity.edit.css.standard.6273c5e68b9a)}" " " attr(hand) ") ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[resp][varSeq][hand]:after {
-  content: " (" attr(resp)"; "attr(varSeq)". Fassung, " attr(hand) ") ";
+app[type="variants"] rdg[resp][varSeq][hand]:after,
+app[type="variants"] lem[resp][varSeq][hand]:after {
+  content: " (" attr(resp)"; "attr(varSeq)"${i18n(css_ediarum.antiquity.edit.css.standard.6273c5e68b9a)}" " " attr(hand) ") ";
   font-size: 81%;
 }
 
-app[type="variants"] rdg[varSeq][hand]:after {
-  content: " ("attr(varSeq)". Fassung, " attr(hand) ") ";
+app[type="variants"] rdg[varSeq][hand]:after,
+app[type="variants"] lem[varSeq][hand]:after {
+  content: " ("attr(varSeq)"${i18n(css_ediarum.antiquity.edit.css.standard.6273c5e68b9a)}" " " attr(hand) ") ";
   font-size: 81%;
 }
 
 /* Kommentierung der Variante note */
 
 app[type="variants"] note[corresp]{
-    -oxy-placeholder-content:"[Variante kommentieren]";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.4c227b37270b)}";
     -oxy-show-placeholder:always;
     color: #423E2C;
     background-color: #D6D2C2;
@@ -1961,12 +2217,36 @@ app[type="variants"] note[corresp]:before{
 }
 
 app[type="variants"] note{
-    -oxy-placeholder-content:"[Variantenapparat kommentieren]";
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.a78389d839c0)}";
     -oxy-show-placeholder:always;
     color: #423E2C;
     background-color: #D6D2C2;
 }
 
+/* Inhaltlicher Kommentar */
+
+text note[type='commentary']{
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.standard.b871893a608f)}";
+    -oxy-show-placeholder:always;
+    color: #2C3E42;
+    background-color: #C2D2D6;
+}
+
+text note[type='commentary']:before{
+    content:" " "${i18n(css_ediarum.antiquity.edit.css.standard.b871893a608f)}" " ";
+    font-size: 81%;
+}
+
+witDetail {
+    -oxy-display-tags: none;
+}
+
+/* Orthographische Variante */
+
+rdg[cause="orthographic"]{
+    content: " [orthographic] ";
+    /* font-size: 81%; */
+}
 
 /* Hinzufügung */
 
@@ -1986,24 +2266,30 @@ rdg[type="omission"]{
 /* Homoioteleuton */
 
 rdg[cause="homoioteleuton"]{
-    content:" [om. - Homoioteleuton] ";
+    content:" " "${i18n(css_ediarum.antiquity.edit.css.standard.7683eea82cbb)}" " ";
     /* font-size: 81%; */
 }
 
 /* Homoiarkton */
 
 rdg[cause="homoiarkton"]{
-    content:" [om. - Homoiarkton] ";
+    content:" " "${i18n(css_ediarum.antiquity.edit.css.standard.f412b6c858ce)}" " ";
     /* font-size: 81%; */
 }
 
 /* saut du même */
 
 rdg[cause="saut_du_meme"]{
-    content:" [om. - saut du même] ";
+    content:" " "${i18n(css_ediarum.antiquity.edit.css.standard.bf895b91c4cf)}" " ";
     /* font-size: 81%; */
 }
 
+/* Dittographie */
+
+rdg[cause="dittography"]{
+    content: " " "${i18n(css_ediarum.antiquity.edit.css.standard.72576685a3f0)}" " ";
+    /* font-size: 81%; */
+}
 
 /* Löschung */
 
@@ -2020,27 +2306,27 @@ rdg[type="deletion"]{
 /* Nicht lesbarer Text */
 
 rdg[type="illegible"]{
-    content:" [illegible] ";
+    content:" " "${i18n(css_ediarum.antiquity.edit.css.standard.460f229043e8)}" " ";
     /* font-size: 81%; */
 }
 
 /* Lücke (Beschädigung) */
 rdg[type="damage"]{
-    content:" [damage] ";
+    content:" " "${i18n(css_ediarum.antiquity.edit.css.standard.45d514939573)}" " ";
     /* font-size: 81%; */
 }
 
 /* Lücke (freigelassen) */
 
 rdg[type="fenestra"]{
-    content:" [fenestra] ";
+    content:" " "${i18n(css_ediarum.antiquity.edit.css.standard.1f0275f52900)}" " ";
     /* font-size: 81%; */
 }
 
 /* Umstellung */
 
 rdg[type="transposition"]{
-    content:" [transp.] ";
+    content:" " "${i18n(css_ediarum.antiquity.edit.css.standard.aed352a4109c)}" " ";
     /* font-size: 81%;     */
 }
 
