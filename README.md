@@ -1,12 +1,12 @@
 # ediarum.ANTIQUITY.edit
 
-Version: 0.9.0
+Version: 1.0.0
 
-© 2020-2025 by Berlin-Brandenburg Academey of Sciences and Humanities
+© 2020-2026 by Berlin-Brandenburg Academy of Sciences and Humanities
 
 Part of ediarum (https://www.ediarum.org, ediarum@bbaw.de)
 
-Developed by TELOTA (https://www.bbaw.de/telota, telota@bbaw.de), a DH working group of the Berlin-Brandenburg Academey of Sciences and Humanities.
+Developed by TELOTA (https://www.bbaw.de/telota, telota@bbaw.de), a DH working group of the Berlin-Brandenburg Academy of Sciences and Humanities.
 
 Ediarum Core Team:
 
@@ -18,15 +18,17 @@ Developer of ediarum.ANTIQUITY.edit:
 
 * Johannes Ioannu
 * Steven Sobkowski
-* Nadine Arndt
+* Lena-Luise Stahn
 
 Former Developers/Contributors:
 
+* Nadine Arndt
 * Ursula Kundert
 * Elke Zinsmeister
 
 Contributors:
 
+* Martina Gödel
 * Annette von Stockhausen
 
 ## Cite this software
@@ -35,7 +37,17 @@ If you use this software, please cite it using the metadata in the file CITATION
 
 ## What does it do?
 
-ediarum.ANTIQUITY.edit is an oXygen framework designed for the Author mode of the oXygen XML-Editor (http://www.oxygenxml.com). It is optimized for oXygen XML version 25.0. With the help of ediarum.ANTIQUITY.edit, scholars can create and edit TEI-XML based transcriptions of historical documents. It has been tailored to the requirements of editing texts from antiquity, late antiquity and the Byzantine period. The data model is based on the PTA-Schema (Patristic Text Archive), a subset of the TEI guidelines.
+ediarum.ANTIQUITY.edit is an oXygen framework designed for the Author mode of the oXygen XML-Editor (http://www.oxygenxml.com). It is optimized for oXygen XML version 27.1. With the help of ediarum.ANTIQUITY.edit, scholars can create and edit TEI-XML based transcriptions of historical documents. It has been tailored to the requirements of editing texts from antiquity, late antiquity and the Byzantine period. The data model is defined in [ediarum.ANTIQUITY.data-model](https://github.com/ediarum/ediarum.ANTIQUITY.data-model), which is based on the PTA-Schema (Patristic Text Archive), a subset of the TEI guidelines.
+
+## What's brand new in 1.0.0
+
+* English user interface (the TEI data written by the framework stays German, see [Known limitations](#known-limitations))
+* Schema: revised RNG of ediarum.ANTIQUITY.data-model 1.0.0, incl. embedded Schematron rules
+* eScriptorium import (toolbar "Editionsfeatures"), based on the revised ediarum.JAR ⟨version⟩
+* New view "Metadatenansicht" to edit the encodingDesc
+* Revised file templates and header actions (persons, revision history, approval)
+* Revised special characters and symbols; Syriac font Estrangelo Edessa
+* Reorganised menus and toolbars, new keyboard shortcuts (see the shortcut overview PDF)
 
 ## Components
 
@@ -48,14 +60,28 @@ components:
 * icons for the toolbar
 * resources, i.e. XSLT-Stylesheets
 * XML file templates
+* translations of the user interface (i18n/translation.xml, German and English)
+* keyboard shortcut overview (PDF)
 
 ## Documentation and installation
 
-See the manual of ediarum.ANTIQUITY.edit in the [ediarum.ANTIQUITY.data.model documentation](https://www.ediarum.org/docs/ediarum.ANTIQUITY.data-model/) (de).
+See the manual in the [ediarum.ANTIQUITY.data-model documentation](https://www.ediarum.org/docs/ediarum.ANTIQUITY.data-model/) (German; it still describes version 0.9.0 and will be updated).
 
-Information for developers can be found in [https://www.ediarum.org/docs/set-up/](https://www.ediarum.org/docs/set-up/), especially the [Basic-Setup](https://www.ediarum.org/docs/set-up/DE/topics/setup/basis-setup.html) (de).
+Install the framework as an oXygen add-on or copy it into an oXygen frameworks folder. Projects are meant to keep a copy of a released version and extend it with their own framework extension (.exf) instead of changing the framework itself.
+
+Information for developers: [https://www.ediarum.org/docs/set-up/](https://www.ediarum.org/docs/set-up/), especially the [Basic-Setup](https://www.ediarum.org/docs/set-up/DE/topics/setup/basis-setup.html) (de).
 
 Further information: https://www.ediarum.org.
+
+## eScriptorium import
+
+The toolbar "Editionsfeatures" imports transcriptions from an eScriptorium instance. The instance URL, the API token and the post-processing script are set in the import dialog and stored in the oXygen preferences, not in the framework. The optional post-processing script is project-specific; ediarum.ANTIQUITY.edit does not ship one.
+
+## Known limitations
+
+* The user interface is available in German and English, but the TEI data the framework writes (selection values, default values, templates) stays German.
+* The manual is currently only available in German and describes version 0.9.0.
+* The action `ANT_add_@cause` is not used in the framework itself; it is offered for project extensions.
 
 ## License
 
@@ -76,12 +102,12 @@ along with ediarum.ANTIQUITY.edit.  If not, see <http://www.gnu.org/licenses/>.
 ## Third party licences
 
 ediarum.ANTIQUITY.edit includes and makes use of software from third parties, which are 
-licensed seperately. 
+licensed separately. 
 
 ### tei.jar
 
 The oXygen framework ediarum.ANTIQUITY.edit makes partly use of the oXygen TEI P5-Framework 
-(all files with copryright statement of Syncro Soft SRL and the file tei.jar), which 
+(all files with copyright statement of Syncro Soft SRL and the file tei.jar), which 
 is distributed under the New BSD License (http://opensource.org/licenses/BSD-3-Clause):
 
 Copyright 2011 Syncro Soft SRL, Romania. All rights reserved.
@@ -116,4 +142,4 @@ License: Dual-licensed: Creative Commons Attribution-ShareAlike 3.0 Unported Lic
 
 ### Fonts
 
-ediarum.ANTIQUITY.edit contains the fonts BRILL and IFAOGrec. You'll find their respective licences in the font directory.
+ediarum.ANTIQUITY.edit contains the fonts BRILL, IFAOGrec and Estrangelo Edessa (SyrCOM). You'll find their respective licences in the font directory.
