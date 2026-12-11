@@ -8,14 +8,14 @@ authors:
     - family-names: Ioannu
       given-names: Johannes
       orcid: "https://orcid.org/0009-0000-3952-0730"
-    - family-names: Sobkowski	
-      given-names: Steven 
+    - family-names: Sobkowski
+      given-names: Steven
       orcid: "https://orcid.org/0009-0006-5098-2550"
-    - family-names: Arndt	
-      given-names: Nadine 
+    - family-names: Arndt
+      given-names: Nadine
       orcid: "https://orcid.org/0000-0002-2257-7236"
-    - family-names: Fechner	
-      given-names: Martin 
+    - family-names: Fechner
+      given-names: Martin
       orcid: "https://orcid.org/0000-0001-9233-0653"
     - family-names: Wierzoch
       given-names: Jan
@@ -33,21 +33,21 @@ abstract: >-
 license: GPL-3.0
 version: 0.9.0
 date-released: '2025-06-13'
-references: 
+references:
   - authors:
       - given-names: Martin
         family-names: Fechner
         orcid: 'https://orcid.org/0000-0001-9233-0653'
     title: "ediarum.JAR"
     type: software
-    repository-code: "https://github.com/ediarum/ediarum.JAR" 
+    repository-code: "https://github.com/ediarum/ediarum.JAR"
     version: 3.1.0
   - authors:
     - given-names: Annette
       name-particle: von
       family-names: Stockhausen
       orcid: 'https://orcid.org/0000-0001-5382-6322'
-    title: "Patristisches Textarchiv (PTA) – TEI-Schema"
+    title: "Patristisches Textarchiv (PTA) â€“ TEI-Schema"
     type: dataset
-    repository-code: "https://github.com/PatristicTextArchive/Schema" 
+    repository-code: "https://github.com/PatristicTextArchive/Schema"
     version: 3.0

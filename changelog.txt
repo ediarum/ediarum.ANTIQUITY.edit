@@ -1,22 +1,22 @@
 CHANGELOG ediarum.ANTIQUITY.edit
 ------------------------------------------------------------------------------------------------
-0.9.0 vom 13.06.2025 (Auswahl, für Details siehe git-History)
+0.9.0 vom 13.06.2025 (Auswahl, fÃ¼r Details siehe git-History)
 
-	* Lösche obsolete Features
-	* Neue Features zum Variantenapparat (z.B. Variante kommentieren, Umstellungen, geschachtelte Varianten, Überlappungen)
+	* LÃ¶sche obsolete Features
+	* Neue Features zum Variantenapparat (z.B. Variante kommentieren, Umstellungen, geschachtelte Varianten, Ãœberlappungen)
 	* witDetail[@wit] wird note[@corresp]
 	* Neues Feature: Editionsstatus	
-	* CSS Anpassungen (z.B. neues Farbschema für den Variantenapparat)
+	* CSS Anpassungen (z.B. neues Farbschema fÃ¼r den Variantenapparat)
 	* Bug fixes und Optimierungen
-	* Workaorund-Features für 1-Zeiler-Texte (nur ein <p/>)
-	* Shortcutübersicht
+	* Workaorund-Features fÃ¼r 1-Zeiler-Texte (nur ein <p/>)
+	* ShortcutÃ¼bersicht
 
 0.6.0. vom 30.12.2024
 
 	* Umbenennung in ediarum.ANTIQUITY.edit, inkl. Anpassungen
-	* Lösung PTA-sepzifischer Features
-	* Robustere Gestaltung vorhandener Features, z.B. Textklassen hinzufügen
-	* Ergänzung kleinerer Features, z.B. Hochstellen, Zahlen
+	* LÃ¶sung PTA-sepzifischer Features
+	* Robustere Gestaltung vorhandener Features, z.B. Textklassen hinzufÃ¼gen
+	* ErgÃ¤nzung kleinerer Features, z.B. Hochstellen, Zahlen
 
 
 0.5.8. vom 30.05.2023
