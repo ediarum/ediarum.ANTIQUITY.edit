@@ -81,6 +81,7 @@ The toolbar "Editionsfeatures" imports transcriptions from an eScriptorium insta
 ## Known limitations
 
 * The user interface is available in German and English, but the TEI data the framework writes (selection values, default values, templates) stays German.
+* The English user interface was machine-translated from German with the ediarum translation helper, a Python tool, using the language model Qwen (hosted by the TELOTA KI Lab at the BBAW), and partly reviewed. Errors in wording are possible; the German texts are authoritative.
 * The manual is currently only available in German and describes version 0.9.0.
 * The action `ANT_add_@cause` is not used in the framework itself; it is offered for project extensions.
 

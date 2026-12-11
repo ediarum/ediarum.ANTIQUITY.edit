@@ -44,7 +44,7 @@ encodingDesc {
 
 encodingDesc:before {
     display: block;
-    content: "Kodierungsrichtlinien";
+    content: "${i18n(css_ediarum.antiquity.edit.css.metadata_view.740483e1991b)}";
     font-weight: bold;
     font-size: 1.2em;
     color: #465E7A;
@@ -83,13 +83,13 @@ encodingDesc refsDecl {
 }
 
 encodingDesc refsDecl:before {
-    content: "Referenzsystem: " attr(xml|id) attr(n);
+    content: "${i18n(css_ediarum.antiquity.edit.css.metadata_view.2e9c683728c9)}" " " attr(xml|id) attr(n);
 }
 
 /* group heading once, at the first refsDecl (Oxygen: :before(2) sits above :before) */
 encodingDesc variantEncoding + refsDecl:before(2) {
     display: block;
-    content: "Referenzsysteme";
+    content: "${i18n(css_ediarum.antiquity.edit.css.metadata_view.66a2ba4c9b8f)}";
     font-weight: bold;
     color: #465E7A;
     margin-bottom: 0.2em;
@@ -117,7 +117,7 @@ encodingDesc classDecl {
 }
 
 encodingDesc classDecl:before {
-    content: "Klassifikationen";
+    content: "${i18n(css_ediarum.antiquity.edit.css.metadata_view.702691465671)}";
     font-weight: bold;
     color: #465E7A;
 }
@@ -159,7 +159,7 @@ encodingDesc editorialDecl {
 
 encodingDesc editorialDecl:before {
     display: block;
-    content: "Editionsrichtlinien";
+    content: "${i18n(css_ediarum.antiquity.edit.css.metadata_view.d9631e3f3a6a)}";
     font-weight: bold;
     color: #465E7A;
     margin-bottom: 0.3em;
@@ -182,15 +182,15 @@ encodingDesc punctuation:before {
 }
 
 encodingDesc interpretation:before {
-    content: "Auszeichnung";
+    content: "${i18n(css_ediarum.antiquity.edit.css.metadata_view.1f0f1c953a28)}";
 }
 
 encodingDesc normalization:before {
-    content: "Normalisierung";
+    content: "${i18n(css_ediarum.antiquity.edit.css.metadata_view.9055a128cb15)}";
 }
 
 encodingDesc punctuation:before {
-    content: "Interpunktion";
+    content: "${i18n(css_ediarum.antiquity.edit.css.metadata_view.f7b466fcac44)}";
 }
 
 encodingDesc normalization,
@@ -214,11 +214,11 @@ encodingDesc interpretation p {
 encodingDesc interpretation p[ana]:before {
     display: block;
     color: gray;
-    content: "Status: "
+    content: "${i18n(css_ediarum.antiquity.edit.css.metadata_view.11dc9e195292)}" " "
         oxy_popup(
             edit, "@ana",
             values, "fully-annotated, partially-annotated, not-annotated, fully-identified, partially-identified, not-identified",
-            labels, "vollständig ausgezeichnet, teilweise ausgezeichnet, nicht ausgezeichnet, vollständig identifiziert, teilweise identifiziert, nicht identifiziert",
+            labels, "${i18n(css_ediarum.antiquity.edit.css.metadata_view.0121e4384c46)}",
             resultSeparator, " ",
             selectionMode, "multiple",
             columns, 40,
@@ -227,11 +227,11 @@ encodingDesc interpretation p[ana]:before {
 }
 
 encodingDesc interpretation p[ana][xml|id="text-analysis"]:before {
-    content: "Status: "
+    content: "${i18n(css_ediarum.antiquity.edit.css.metadata_view.11dc9e195292)}" " "
         oxy_popup(
             edit, "@ana",
             values, "automatically-tagged, manually-tagged, not-tagged, automatically-analyzed, manually-analyzed, not-analyzed",
-            labels, "automatisch getaggt, manuell getaggt, nicht getaggt, automatisch analysiert, manuell analysiert, nicht analysiert",
+            labels, "${i18n(css_ediarum.antiquity.edit.css.metadata_view.c2bdf0f55cca)}",
             resultSeparator, " ",
             selectionMode, "multiple",
             columns, 40,
@@ -249,6 +249,6 @@ encodingDesc schemaRef {
 }
 
 encodingDesc schemaRef:before {
-    content: "Schema: " attr(key) " (" attr(url) ")";
+    content: "${i18n(css_ediarum.antiquity.edit.css.metadata_view.045f2b8158bd)}" " " attr(key) " (" attr(url) ")";
     color: gray;
 }

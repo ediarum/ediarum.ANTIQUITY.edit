@@ -39,31 +39,31 @@ oxy|processing-instruction[oxy_comment_start]
 /* Zitat */
 
 quote{
-    -oxy-placeholder-content:"[Zitat eintragen]"   
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.plus_quotes.497635330c13)}"   
 }
 
 
 /* Pseudo-Zitat */
 
 seg[type="psq"]{
-    -oxy-placeholder-content:"[Pseudo-Zitat eintragen]"
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.plus_quotes.b4320918e4e5)}"
 }
 /* Anspielung */
 
 seg[type="allusion"]{
-    -oxy-placeholder-content:"[Text der Anspielung eintragen]"
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.plus_quotes.5fee80167fda)}"
 }
 
 seg[type="similar"]{
-    -oxy-placeholder-content:"[Text der Simile eintragen]"
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.plus_quotes.44b4e332ada7)}"
 }
 
 seg[type="source"]{
-    -oxy-placeholder-content:"[Text der Quelle eintragen]"
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.plus_quotes.2ff0417a098d)}"
 }
 
 seg[type="testimonium"]{
-    -oxy-placeholder-content:"[Text des Testimoniums eintragen]"
+    -oxy-placeholder-content:"${i18n(css_ediarum.antiquity.edit.css.plus_quotes.b33ac828ba61)}"
 }
 
 ref[cRef]{
