@@ -1,0 +1,25 @@
+CHANGELOG ediarum.ANTIQUITY.edit (English)
+The German changelog (changelog.txt) is authoritative and contains the full history.
+------------------------------------------------------------------------------------------------
+1.0.0 of 2026-12-17 (selection; see the git history for details)
+
+	* English user interface (TEI data stays German)
+	* Revised RNG from ediarum.ANTIQUITY.data-model 1.0.0, incl. embedded Schematron rules
+	* License of the bundled RNG schema changed from AGPL-3.0-or-later to CC-BY-SA-4.0
+	* eScriptorium import (toolbar "Editionsfeatures"), revised ediarum.jar 3.3.1-91
+	* New view "Metadatenansicht" for editing the encodingDesc
+	* Revised templates and header actions (persons, revision history, approval)
+	* Special characters and symbols revised; Syriac font Estrangelo Edessa
+	* Menus and toolbars reorganised, new shortcuts, new shortcut overview
+	* Many new and revised actions (e.g. variant apparatus, quotes, hands, register and header actions)
+
+0.9.0 of 2025-06-13 (selection; see the git history for details)
+
+	* Removed obsolete features
+	* New variant apparatus features (e.g. comment on a variant, transpositions, nested variants, overlaps)
+	* witDetail[@wit] becomes note[@corresp]
+	* New feature: edition status
+	* CSS adjustments (e.g. new colour scheme for the variant apparatus)
+	* Bug fixes and optimisations
+	* Workaround features for one-line texts (only one <p/>)
+	* Shortcut overview

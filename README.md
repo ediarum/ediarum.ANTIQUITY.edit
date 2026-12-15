@@ -10,8 +10,8 @@ Developed by TELOTA (https://www.bbaw.de/telota, telota@bbaw.de), a DH working g
 
 Ediarum Core Team:
 
-* Nadine Arndt
 * Martin Fechner
+* Lou Klappenbach
 * Jan Wierzoch
 
 Developer of ediarum.ANTIQUITY.edit:
@@ -37,13 +37,13 @@ If you use this software, please cite it using the metadata in the file CITATION
 
 ## What does it do?
 
-ediarum.ANTIQUITY.edit is an oXygen framework designed for the Author mode of the oXygen XML-Editor (http://www.oxygenxml.com). It is optimized for oXygen XML version 27.1. With the help of ediarum.ANTIQUITY.edit, scholars can create and edit TEI-XML based transcriptions of historical documents. It has been tailored to the requirements of editing texts from antiquity, late antiquity and the Byzantine period. The data model is defined in [ediarum.ANTIQUITY.data-model](https://github.com/ediarum/ediarum.ANTIQUITY.data-model), which is based on the PTA-Schema (Patristic Text Archive), a subset of the TEI guidelines.
+ediarum.ANTIQUITY.edit is an oXygen framework designed for the Author mode of the oXygen XML-Editor (http://www.oxygenxml.com). It is optimized for oXygen XML version 27.1. With the help of ediarum.ANTIQUITY.edit, scholars can create and edit TEI-XML based transcriptions of historical documents. It has been tailored to the requirements of editing texts from antiquity, late antiquity and the Byzantine period. The data model is defined in [ediarum.ANTIQUITY.data-model](https://github.com/ediarum/ediarum.ANTIQUITY.data-model). It was originally derived from the Patristic Text Archive (PTA) schema and has since been generalized for use across projects.
 
 ## What's brand new in 1.0.0
 
 * English user interface (the TEI data written by the framework stays German, see [Known limitations](#known-limitations))
 * Schema: revised RNG of ediarum.ANTIQUITY.data-model 1.0.0, incl. embedded Schematron rules
-* eScriptorium import (toolbar "Editionsfeatures"), based on the revised ediarum.JAR ⟨version⟩
+* eScriptorium import (toolbar "Editionsfeatures"), based on the revised ediarum.JAR 3.3.1-91
 * New view "Metadatenansicht" to edit the encodingDesc
 * Revised file templates and header actions (persons, revision history, approval)
 * Revised special characters and symbols; Syriac font Estrangelo Edessa
@@ -104,6 +104,10 @@ along with ediarum.ANTIQUITY.edit.  If not, see <http://www.gnu.org/licenses/>.
 
 ediarum.ANTIQUITY.edit includes and makes use of software from third parties, which are 
 licensed separately. 
+
+### RNG schema
+
+The bundled RNG schema `schemata/ediarum.ANTIQUITY.rng` is generated from ediarum.ANTIQUITY.data-model and is licensed under CC-BY-SA-4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
 
 ### tei.jar
 
