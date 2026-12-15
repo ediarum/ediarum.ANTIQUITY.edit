@@ -31,12 +31,13 @@ abstract: >-
   from antiquity, late antiquity and the Byzantine period.
   It enables easy and convenient transcription and
   annotation of manuscripts or prints in TEI-XML. The data
-  model is defined in ediarum.ANTIQUITY.data-model, which
-  is based on the PTA-Schema (Patristic Text Archive),
-  a subset of the TEI guidelines.
+  model is defined in ediarum.ANTIQUITY.data-model. It was
+  originally derived from the Patristic Text Archive (PTA)
+  schema and has since been generalized for use across
+  projects.
 license: GPL-3.0-or-later
 version: 1.0.0
-date-released: '⟨2026-12-DD⟩'
+date-released: '2026-12-17'
 references:
   - authors:
       - given-names: Martin
@@ -45,7 +46,7 @@ references:
     title: "ediarum.JAR"
     type: software
     repository-code: "https://github.com/ediarum/ediarum.JAR"
-    version: "⟨public version⟩"
+    version: "3.3.1-91"
   - authors:
       - given-names: "Martina"
         family-names: "Gödel"
