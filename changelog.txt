@@ -1,10 +1,12 @@
 CHANGELOG ediarum.ANTIQUITY.edit
+English version (1.0.0 and 0.9.0): see changelog.en.txt
 ------------------------------------------------------------------------------------------------
-1.0.0 vom ⟨TT.MM.2026⟩ (Auswahl, für Details siehe git-History)
+1.0.0 vom 17.12.2026 (Auswahl, für Details siehe git-History)
 
 	* Englische Benutzeroberfläche (TEI-Daten bleiben deutsch)
 	* Überarbeitetes RNG aus ediarum.ANTIQUITY.data-model 1.0.0, inkl. eingebetteter Schematron-Regeln
-	* eScriptorium-Import (Werkzeugleiste "Editionsfeatures"), überarbeitete ediarum.jar ⟨Version⟩
+	* Lizenz des mitgelieferten RNG-Schemas von AGPL-3.0-or-later auf CC-BY-SA-4.0 geändert
+	* eScriptorium-Import (Werkzeugleiste "Editionsfeatures"), überarbeitete ediarum.jar 3.3.1-91
 	* Neue Ansicht "Metadatenansicht" zum Bearbeiten der encodingDesc
 	* Überarbeitete Vorlagen und Header-Aktionen (Personen, Änderungsgeschichte, Freigabe)
 	* Sonderzeichen und Symbole überarbeitet; syrische Schrift Estrangelo Edessa
