@@ -132,7 +132,7 @@
         </taxonomy>
       </classDecl>
       <schemaRef key="ediarum.ANTIQUITY"
-        url="https://gitup.uni-potsdam.de/TELOTA/ediarum/ediarum.ANTIQUITY.data-model/-/raw/develop_odd/Datenmodell/out/ediarum.ANTIQUITY.rng"/>
+        url="https://raw.githubusercontent.com/ediarum/ediarum.ANTIQUITY.data-model/refs/tags/1.0.0/dist/ediarum.ANTIQUITY.rng"/>
     </encodingDesc>
     <profileDesc>
       <creation>
