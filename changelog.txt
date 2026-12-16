@@ -1,7 +1,7 @@
 CHANGELOG ediarum.ANTIQUITY.edit
 English version (1.0.0 and 0.9.0): see changelog.en.txt
 ------------------------------------------------------------------------------------------------
-1.0.0 vom 17.12.2026 (Auswahl, für Details siehe git-History)
+1.0.0 vom 16.12.2026 (Auswahl, für Details siehe git-History)
 
 	* Englische Benutzeroberfläche (TEI-Daten bleiben deutsch)
 	* Überarbeitetes RNG aus ediarum.ANTIQUITY.data-model 1.0.0, inkl. eingebetteter Schematron-Regeln

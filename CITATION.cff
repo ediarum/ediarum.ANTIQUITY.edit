@@ -37,7 +37,7 @@ abstract: >-
   projects.
 license: GPL-3.0-or-later
 version: 1.0.0
-date-released: '2026-12-17'
+date-released: '2026-12-16'
 references:
   - authors:
       - given-names: Martin
@@ -55,6 +55,8 @@ references:
     type: data
     repository-code: "https://github.com/ediarum/ediarum.ANTIQUITY.data-model"
     version: 1.0.0
+    date-released: '2026-12-16'
+    url: "https://github.com/ediarum/ediarum.ANTIQUITY.data-model/releases/tag/1.0.0"
   - authors:
       - given-names: Annette
         name-particle: von

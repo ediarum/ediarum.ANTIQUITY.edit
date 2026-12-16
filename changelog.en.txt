@@ -1,7 +1,7 @@
 CHANGELOG ediarum.ANTIQUITY.edit (English)
 The German changelog (changelog.txt) is authoritative and contains the full history.
 ------------------------------------------------------------------------------------------------
-1.0.0 of 2026-12-17 (selection; see the git history for details)
+1.0.0 of 2026-12-16 (selection; see the git history for details)
 
 	* English user interface (TEI data stays German)
 	* Revised RNG from ediarum.ANTIQUITY.data-model 1.0.0, incl. embedded Schematron rules
